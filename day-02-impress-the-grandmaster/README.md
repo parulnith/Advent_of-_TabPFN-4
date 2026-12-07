@@ -1,8 +1,8 @@
-# Autofit Discord Bot (Powered by Free Gemini + TabPFN-4)
+# Autofit Discord Bot (Free Gemini + TabPFN-4)
 
 > Submission for Prior Labs' **Impress the Grandmaster** challenge (**Track B — In the Wild**: Discord Bot + LLM Provider Port).
 
-Run **Prior Labs Autofit** directly from a Discord server—**without Claude Code or an Anthropic API key**. Drop a CSV (or pull one straight from Kaggle), watch live experiments in a dedicated thread, steer Autofit with plain replies, click through an interactive in-Discord report or open the live HTML page in one click, and score or predict new data right in the thread.
+Run **Prior Labs Autofit** directly from a Discord server—**without opening Claude Code or needing an Anthropic API key**. Drop a CSV (or pull a dataset straight from Kaggle), watch live experiments in a dedicated thread, steer Autofit with plain replies, browse an interactive report or open the live HTML page in one click, and score or predict new data right in the thread.
 
 ---
 
@@ -10,18 +10,18 @@ Run **Prior Labs Autofit** directly from a Discord server—**without Claude Cod
 
 1. **Upload a CSV (`/autofit`) or Pull from Kaggle (`/kaggle`):**
    - Profiles the table automatically, auto-drops ID/constant columns, flags likely leakage, and opens a dedicated Discord thread.
-   - `/kaggle` downloads Kaggle datasets (`owner/slug`) or competitions (`competition-slug`) directly—bypassing Discord's file size limit—and saves a 20% holdout split (`score`) or `test.csv` (`predict`) automatically.
+   - `/kaggle` pulls Kaggle datasets (`owner/slug`) or competitions (`competition-slug`) directly—bypassing Discord's 10 MB upload limit—and saves a 20% holdout split (`score`) or `test.csv` (`predict`) automatically.
 2. **Live Scoreboard & One-Click Live Report:**
-   - One pinned scoreboard updates automatically (`Baseline → Best → Ensemble`).
-   - Built-in web server powers a clickable **`🌐 Live Report`** button on the scoreboard and **`🌐 Open Full HTML Report`** on the final summary.
+   - One pinned scoreboard updates automatically while Autofit runs.
+   - A built-in web server powers clickable **`🌐 Live Report`** and **`🌐 Open Full HTML Report`** buttons directly inside Discord.
 3. **Steer & Review in Thread:**
-   - Reply `steer: <domain insight>` anywhere in the thread to guide the next experiment and see Autofit's reply.
+   - Reply `steer: <domain insight>` anywhere in the thread to guide the next experiment and see Autofit's response.
    - Optional **Review Mode** adds **`[✅ Approve]` `[✏️ Edit]` `[⏭️ Skip]`** buttons right in Discord.
-4. **In-Discord Visual Report & Post-Training Predictions:**
-   - Posts a dark-mode **3-panel Visual Report Card PNG** (progression curve, gain/loss vs. baseline, ensemble weights), a **5-tab interactive `/report` viewer** (`Overview`, `Experiments`, `Ensemble`, `Winning Diff`, `What Failed`), and attaches Autofit's official `autofit-report-<session>.html`.
+4. **In-Discord Visual Report & Predictions:**
+   - Posts a dark-mode **3-panel Visual Report Card PNG**, an interactive **5-tab `/report` viewer** (`Overview`, `Experiments`, `Ensemble`, `Winning Diff`, `What Failed`), and attaches Autofit's official `autofit-report-<session>.html` (see an example run in [`examples/autofit-report-021758-gemini.html`](examples/autofit-report-021758-gemini.html)).
    - Reply `predict` (or drop a CSV) → returns `predictions.csv` + **Top-5 High-Risk Alerts**.
-   - Reply `score` (or drop labeled test data) → compares **Autofit vs. Plain TabPFN** on unseen rows.
-   - Run `/compare <id1> <id2>` to compare Unsteered vs. Steered sessions side by side.
+   - Reply `score` (or drop labeled test data) → runs `autofit score` on unseen rows.
+   - Run `/compare <id1> <id2>` to compare two sessions side by side.
 
 ---
 
@@ -34,7 +34,7 @@ Run **Prior Labs Autofit** directly from a Discord server—**without Claude Cod
 
 ## Quick Start
 
-### 1. Create a Discord Bot (2 minutes)
+### 1. Create a Discord Bot
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** → **Bot** → copy the token and enable **Message Content Intent**.
 2. Under **OAuth2 → URL Generator**, select `bot` + `applications.commands` with permissions to send messages, create/send in threads, manage messages, attach files, and add reactions, then invite it to your server.
 
@@ -55,36 +55,25 @@ Fill in `.env`:
 # Live Discord Bot on Free Gemini 2.5 Flash + TabPFN-4
 uv run python -m src.main --provider gemini --model gemini-2.5-flash
 
-# Or preview the Discord UX locally with zero API calls
+# Preview the Discord UX locally with zero API calls
 uv run python -m src.main --mock --step-interval 4
 
-# Or run the standalone Autofit CLI on Free Gemini (no Discord)
+# Standalone Autofit CLI on Free Gemini (without Discord)
 uv run python -m src.autofit_cli start examples/sample_telco_train.csv --target churn --max-iterations 5
 ```
 
 ---
 
-## Live Run Results (Free Gemini 2.5 Flash + TabPFN-4)
+## Discord Bot Trade-offs & Porting Notes
 
-| Session | Dataset | Baseline (TabPFN-4) | Best Single | Final Ensemble | Errors | Session Report |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `021758` | `sample_telco_train.csv` (450 rows, 8-fold CV) | `0.7392` | `0.7392` | **`0.7395`** (`+0.0003`) | `0 / 4` | [`autofit-report-021758-gemini.html`](examples/autofit-report-021758-gemini.html) |
+- **Discord platform limits (and how we worked around them):**
+  - *4,096-character embed limit:* Long `train.py` code diffs are truncated cleanly inside Discord embeds while the full diff stays one click away via **`🌐 Open Full HTML Report`** and the attached HTML report.
+  - *No inline HTML preview:* Discord forces `.html` attachments to download, so we added the inline 3-panel PNG report card, the 5-tab `/report` viewer, and the built-in Live Report web server.
+  - *10 MB file upload cap:* Solved by adding `/kaggle` to pull datasets and competitions directly.
+- **Claude Code plugin vs. Discord bot:**
+  - The native Claude Code plugin is richer for solo terminal sessions (live TUI sidebar and free-form natural-language chat), while the Discord bot focuses on team collaboration, non-technical steering, `/kaggle` imports, and running without Claude Code.
+- **Porting to Gemini without forking Autofit:**
+  - Because Autofit is built as a Claude Code plugin, running it on Gemini required adapting its CLI contract (`--version`, `auth status`, `stream-json`, and `PreToolUse`/`PostToolUse` hooks) in [`src/llm_agent.py`](src/llm_agent.py), passing `via="cli"` for control commands, and adding `429` exponential backoff for Gemini free-tier rate limits.
+  - We initially tested running small local Ollama models on 16 GB RAM, but quantized 7B–14B models struggled with multi-step `train.py` tool calling; switching the same OpenAI-compatible shim to free cloud **Gemini 2.5 Flash** ran cleanly end-to-end.
 
-*(Session `021758` ran end-to-end from Discord in ~2 minutes at \$0 LLM cost, and Gemini's HTML narrative passed all 11 of Autofit's strict fact checks.)*
-
----
-
-## Honest Notes & Upstream Findings
-
-- **What didn't work as well:**
-  - Running small 7B–14B local Ollama models on a 16 GB laptop was unreliable for multi-step `train.py` tool calling; switching our OpenAI-compatible shim to free cloud **Gemini 2.5 Flash** immediately gave 0 failed experiments.
-  - On our small synthetic `sample_telco_train.csv`, plain TabPFN-4 already sat near the Bayes ceiling (`0.7392`), so engineered domain ratios actually dipped slightly (`0.7338`). Larger, messier real-world Kaggle datasets are where feature engineering and steering shine.
-  - The native **Claude Code plugin** still wins for solo terminal work (sidebar TUI and open-ended natural-language chat), while the **Discord bot** shines for team visibility, non-technical steering, `/kaggle` imports, and running without Claude Code.
-- **Upstream Autofit findings:**
-  - Non-Claude runs still print `"written by claude-sonnet-5-5"` on the HTML report due to hardcoded Claude allowlists in `core/agent.py` & `core/report_text.py`.
-  - `session/host.py` restricts `VIA` to a closed tuple, rejecting `via="discord"` / `via="bot"`.
-
-### Further Reading
-- **Porting Details & What Had to Change:** [`writeup/PORTING_NOTES.md`](writeup/PORTING_NOTES.md)
-- **Reproducible Upstream GitHub Issue Draft:** [`writeup/UPSTREAM_ISSUE.md`](writeup/UPSTREAM_ISSUE.md)
-- **Explainer Video Script:** [`writeup/video_script.md`](writeup/video_script.md)
+For full porting details, see [`writeup/PORTING_NOTES.md`](writeup/PORTING_NOTES.md) and [`writeup/video_script.md`](writeup/video_script.md).
