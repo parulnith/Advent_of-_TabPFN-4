@@ -107,17 +107,21 @@ def make_plots():
     fig.savefig(PLOTS_DIR / "01_scaling_and_speed.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 2. Bar chart for the 3 rarest web/injection attacks (TabPFN-4 across 100k -> 500k -> 1M -> 10M)
+    # 2. Bar chart for the 3 rarest web/injection attacks (TabPFN-4 on held-out test set)
     v4_runs = sorted([r for r in results if r["model"] == "tabpfn_4"], key=lambda r: r["n_train"])
-    focus = ["SQL Injection", "Brute Force -XSS", "Brute Force -Web"]
+    test_totals = {"SQL Injection": 18, "Brute Force -XSS": 46, "Brute Force -Web": 123}
+    focus = list(test_totals.keys())
     bar_rows = []
     for run in v4_runs:
         for cls in focus:
+            rec = run["metrics"]["per_class_recall"][cls]
+            tot = test_totals[cls]
+            caught = int(round(rec * tot))
             bar_rows.append({
-                "Attack": cls,
+                "Attack": f"{cls}\n({tot} in test set)",
                 "Training Size": f"{fmt_rows(run['n_train'])} rows",
-                "Caught (%)": run["metrics"]["per_class_recall"][cls] * 100.0,
-                "n": run["metrics"]["train_class_counts"][cls],
+                "Caught (%)": rec * 100.0,
+                "label": f"{rec * 100.0:.0f}%\n({caught}/{tot})",
             })
     bar_df = pd.DataFrame(bar_rows)
 
@@ -125,14 +129,14 @@ def make_plots():
     palette = ["#ef4444", "#f59e0b", "#0ea5e9", "#16a34a"][:len(v4_runs)]
     sns.barplot(data=bar_df, x="Attack", y="Caught (%)", hue="Training Size", palette=palette, ax=ax)
     ax.set_ylim(0, 118)
-    ax.set_ylabel("Attacks Caught on Test Set (%)")
+    ax.set_ylabel("Attacks Caught on Held-Out Test Set (%)")
     ax.set_xlabel("")
-    ax.set_title("Rare Web & Injection Attacks Caught by TabPFN-4 (default) as Data Scales", fontsize=12.5, fontweight="bold", pad=26)
+    ax.set_title("Rare Web & Injection Attacks Caught on Held-Out Test Set (TabPFN-4 default)", fontsize=12.2, fontweight="bold", pad=26)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.09), ncol=len(v4_runs), frameon=True, title=None)
     for i, container in enumerate(ax.containers):
         lbl = f"{fmt_rows(v4_runs[i]['n_train'])} rows"
         sub = bar_df[bar_df["Training Size"] == lbl]
-        ax.bar_label(container, labels=[f"{r['Caught (%)']:.0f}%\n(n={r['n']})" for _, r in sub.iterrows()], fontsize=8.2, padding=3)
+        ax.bar_label(container, labels=sub["label"].tolist(), fontsize=8.2, padding=3)
     plt.tight_layout()
     fig.savefig(PLOTS_DIR / "02_rare_attacks_by_scale.png", bbox_inches="tight")
     plt.close(fig)
