@@ -87,6 +87,8 @@ def main(argv: list[str] | None = None) -> None:
     data_dir = Path(os.environ.get("AUTOFIT_BOT_DATA_DIR", "./bot_data")).expanduser().resolve()
     default_iters = int(os.environ.get("AUTOFIT_DEFAULT_MAX_ITERATIONS", "8"))
     default_cost = float(os.environ.get("AUTOFIT_DEFAULT_MAX_COST_USD", "1.0"))
+    report_port = int(os.environ.get("AUTOFIT_REPORT_PORT", "8765"))
+    report_base_url = os.environ.get("AUTOFIT_REPORT_BASE_URL", "").strip() or None
 
     provider = args.provider
     if args.mock:
@@ -122,6 +124,8 @@ def main(argv: list[str] | None = None) -> None:
         guild_id=guild_id,
         default_max_iterations=default_iters,
         default_max_cost_usd=default_cost,
+        report_port=report_port,
+        report_base_url=report_base_url,
     )
     bot.run(token)
 

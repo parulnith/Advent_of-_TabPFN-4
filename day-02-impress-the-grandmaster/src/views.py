@@ -84,6 +84,7 @@ class SessionControlView(discord.ui.View):
         paused: bool = False,
         review_on: bool = False,
         finished: bool = False,
+        live_url: str | None = None,
     ) -> None:
         super().__init__(timeout=None)
         self.backend = backend
@@ -98,6 +99,15 @@ class SessionControlView(discord.ui.View):
             self.pause_btn.disabled = True
             self.review_btn.disabled = True
             self.stop_btn.disabled = True
+        if live_url:
+            self.add_item(
+                discord.ui.Button(
+                    label="Live Report",
+                    emoji="🌐",
+                    style=discord.ButtonStyle.link,
+                    url=live_url,
+                )
+            )
 
     @discord.ui.button(label="Pause", emoji="⏸️", style=discord.ButtonStyle.secondary)
     async def pause_btn(
@@ -275,6 +285,7 @@ class ReportViewerView(discord.ui.View):
         status: dict[str, Any],
         *,
         chart_filename: str | None = None,
+        report_url: str | None = None,
     ) -> None:
         super().__init__(timeout=None)
         self.backend = backend
@@ -283,6 +294,16 @@ class ReportViewerView(discord.ui.View):
         self.status = status
         self.chart_filename = chart_filename
         self._set_active("overview")
+        if report_url:
+            self.add_item(
+                discord.ui.Button(
+                    label="Open Full HTML Report",
+                    emoji="🌐",
+                    style=discord.ButtonStyle.link,
+                    url=report_url,
+                    row=1,
+                )
+            )
 
     def _set_active(self, active: str) -> None:
         mapping = {

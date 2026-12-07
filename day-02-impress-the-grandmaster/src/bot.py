@@ -34,6 +34,7 @@ from src.embeds import (
 )
 from src.kaggle_loader import KaggleError, download_and_prepare
 from src.profiler import profile_csv
+from src.report_server import ReportServer
 from src.views import ApprovalView, FramingView, ReportViewerView, SessionControlView
 
 logger = logging.getLogger("autofit_bot")
@@ -57,6 +58,8 @@ class AutofitDiscordBot(commands.Bot):
         guild_id: int | None = None,
         default_max_iterations: int = 8,
         default_max_cost_usd: float = 1.0,
+        report_port: int = 8765,
+        report_base_url: str | None = None,
     ) -> None:
         intents = discord.Intents.default()
         intents.message_content = True
@@ -70,9 +73,13 @@ class AutofitDiscordBot(commands.Bot):
         self.guild_id = guild_id
         self.default_max_iterations = default_max_iterations
         self.default_max_cost_usd = default_max_cost_usd
+        self.report_server = ReportServer(
+            backend, port=report_port, public_base_url=report_base_url
+        )
         self._register_commands()
 
     async def setup_hook(self) -> None:
+        await self.report_server.start()
         if self.guild_id:
             guild = discord.Object(id=self.guild_id)
             self.tree.copy_global_to(guild=guild)
@@ -86,6 +93,7 @@ class AutofitDiscordBot(commands.Bot):
     async def close(self) -> None:
         if self.poll_sessions.is_running():
             self.poll_sessions.cancel()
+        await self.report_server.stop()
         await super().close()
 
     async def on_ready(self) -> None:
@@ -199,7 +207,12 @@ class AutofitDiscordBot(commands.Bot):
                 st = await self.backend.status(sid, all_experiments=True)
                 sb_embed = build_scoreboard_embed(st, context=context, is_mock=self.is_mock)
                 ctrl_view = SessionControlView(
-                    self.backend, sid, paused=False, review_on=approval_on, finished=False
+                    self.backend,
+                    sid,
+                    paused=False,
+                    review_on=approval_on,
+                    finished=False,
+                    live_url=self.report_server.live_url(sid),
                 )
                 sb_msg = await thread.send(embed=sb_embed, view=ctrl_view)
                 try:
@@ -332,7 +345,12 @@ class AutofitDiscordBot(commands.Bot):
                 st = await self.backend.status(sid, all_experiments=True)
                 sb_embed = build_scoreboard_embed(st, context=context, is_mock=self.is_mock)
                 ctrl_view = SessionControlView(
-                    self.backend, sid, paused=False, review_on=approval_on, finished=False
+                    self.backend,
+                    sid,
+                    paused=False,
+                    review_on=approval_on,
+                    finished=False,
+                    live_url=self.report_server.live_url(sid),
                 )
                 sb_msg = await thread.send(embed=sb_embed, view=ctrl_view)
                 try:
@@ -695,6 +713,7 @@ class AutofitDiscordBot(commands.Bot):
             res,
             st,
             chart_filename=chart_name,
+            report_url=self.report_server.report_url(session_id),
         )
         return final_embed, files, view
 
@@ -718,6 +737,9 @@ class AutofitDiscordBot(commands.Bot):
             paused=bool(st.get("paused")),
             review_on=bool(controls.get("approval")),
             finished=bool(st.get("finished")),
+            live_url=self.report_server.report_url(rec.session_id)
+            if st.get("finished")
+            else self.report_server.live_url(rec.session_id),
         )
         if rec.scoreboard_message_id:
             try:
