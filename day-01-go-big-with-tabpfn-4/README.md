@@ -40,7 +40,7 @@ TabPFN-3.5 and TabPFN-4 ran through the Prior Labs API. XGBoost ran locally on a
 
 ![Scaling and speed](results/plots/01_scaling_and_speed.png)
 
-| Model | Train rows | Accuracy | Average rare attack recall | Upload / fit | Predict | Total time | Hardware |
+| Model | Train rows | Test accuracy | Test rare recall (avg) | Upload / fit | Predict | Total time | Hardware |
 |---|---:|---:|---:|---:|---:|---:|---|
 | XGBoost | 100,000 | 98.36% | 36.3% | 38.6s | 1.1s | 39.7s | Local CPU (2 cores, x86_64) |
 | TabPFN-3.5 (default) | 100,000 | 98.39% | 41.0% | 1.7s | 52.6s | 54.3s | Prior Labs API (`v3.5_default`) |
