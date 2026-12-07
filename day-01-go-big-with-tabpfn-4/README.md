@@ -22,9 +22,7 @@ I evaluated all three at 100K, 500K and 1M training rows, and extended TabPFN-4 
 
 - **Rare attack detection:** The average recall across the five rarest attacks increased from 50.6% at 100K rows to 83.5% at 10M rows with TabPFN-4. At 1M rows, recall was 81.7% for TabPFN-4, 78.2% for TabPFN-3.5 and 61.1% for XGBoost.
 
-- **SQL injection:** At 100K rows, there were no SQL injection examples in the training data, and TabPFN-4 detected none of the 18 attacks in the test set. At 10M rows, it had access to 53 training examples and correctly detected 13 of the 18 attacks.
-
-- **Overall accuracy:** Accuracy remained around 98.4% across training sizes. Since rare attacks make up a very small proportion of the test set, improvements in detecting them have little effect on overall accuracy.
+- **SQL injection:** At 100K training rows, there were no SQL injection examples in training, and TabPFN-4 detected 0 of the 18 attacks in the held-out test set. At 10M training rows, it saw 53 training examples and detected 13 of the 18 test attacks (while overall test accuracy remained steady around 98.4%).
 
 ![Summary of results](results/plots/summary_card.png)
 
@@ -79,9 +77,7 @@ I measured average recall across the five rarest attack classes:
 - DDOS attack-LOIC-UDP
 - DoS attacks-Slowloris
 
-This gives each of these classes equal weight regardless of how often it occurs.
-
-The test set contains just 18 SQL injection attacks out of 51,529 flows. Correctly detecting 13 additional attacks would improve overall accuracy by only 0.025 percentage points, assuming all other predictions remain unchanged. This is why accuracy alone can miss improvements in rare attack detection on imbalanced datasets.
+This gives each of these five rare classes equal weight on the held-out test set.
 
 ## Try it yourself
 
