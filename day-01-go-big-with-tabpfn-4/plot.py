@@ -47,7 +47,7 @@ def make_plots():
     ticks = [fmt_rows(s) for s in sizes]
 
     panels = [
-        ("rare_caught_pct", "A. Rare Attacks Caught (avg across 5 rarest)", "Caught (%)"),
+        ("rare_caught_pct", "A. Test Rare Recall (avg across 5 rarest)", "Test Recall (%)"),
         ("total_time_s", "B. Reported Fit + Predict Time (lower is faster)", "Time (log scale)"),
     ]
     for ax, (col, title, ylabel) in zip(axes, panels):
@@ -102,7 +102,7 @@ def make_plots():
 
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=len(labels), frameon=True, bbox_to_anchor=(0.5, -0.05))
-    fig.suptitle(f"CSE-CIC-IDS2018: Scaling from {ticks[0]} to {ticks[-1]} Network Flows", fontsize=13.5, fontweight="bold", y=1.02)
+    fig.suptitle(f"CSE-CIC-IDS2018: Scaling Training Rows ({ticks[0]} to {ticks[-1]}) on Fixed 51,529-Row Test Set", fontsize=13.0, fontweight="bold", y=1.02)
     plt.tight_layout(rect=[0, 0.06, 1, 0.98])
     fig.savefig(PLOTS_DIR / "01_scaling_and_speed.png", bbox_inches="tight")
     plt.close(fig)
@@ -119,7 +119,7 @@ def make_plots():
             caught = int(round(rec * tot))
             bar_rows.append({
                 "Attack": f"{cls}\n({tot} in test set)",
-                "Training Size": f"{fmt_rows(run['n_train'])} rows",
+                "Training Size": f"{fmt_rows(run['n_train'])} train",
                 "Caught (%)": rec * 100.0,
                 "label": f"{rec * 100.0:.0f}%\n({caught}/{tot})",
             })
@@ -134,19 +134,19 @@ def make_plots():
     ax.set_title("Rare Web & Injection Attacks Caught on Held-Out Test Set (TabPFN-4 default)", fontsize=12.2, fontweight="bold", pad=26)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.09), ncol=len(v4_runs), frameon=True, title=None)
     for i, container in enumerate(ax.containers):
-        lbl = f"{fmt_rows(v4_runs[i]['n_train'])} rows"
+        lbl = f"{fmt_rows(v4_runs[i]['n_train'])} train"
         sub = bar_df[bar_df["Training Size"] == lbl]
         ax.bar_label(container, labels=sub["label"].tolist(), fontsize=8.2, padding=3)
     plt.tight_layout()
     fig.savefig(PLOTS_DIR / "02_rare_attacks_by_scale.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 3. Head-to-head at 1M (TabPFN-3.5 max) + TabPFN-4 scaled to 10M
+    # 3. Head-to-head trained on 1M (TabPFN-3.5 max) + TabPFN-4 trained on 10M (scored on fixed 51,529-row test set)
     picks = [
-        ("xgboost_tuned", 1_000_000, "XGBoost (hand-tuned)\n2-core CPU, 1M", "#dc2626"),
-        ("tabpfn_3_5", 1_000_000, "TabPFN-3.5 (default)\nAPI, 1M (max)", "#0891b2"),
-        ("tabpfn_4", 1_000_000, "TabPFN-4 (default)\nAPI, 1M", "#60a5fa"),
-        ("tabpfn_4", 10_000_000, "TabPFN-4 (default)\nAPI, 10M", "#2563eb"),
+        ("xgboost_tuned", 1_000_000, "XGBoost (hand-tuned)\n2-core CPU, 1M train", "#dc2626"),
+        ("tabpfn_3_5", 1_000_000, "TabPFN-3.5 (default)\nAPI, 1M train (max)", "#0891b2"),
+        ("tabpfn_4", 1_000_000, "TabPFN-4 (default)\nAPI, 1M train", "#60a5fa"),
+        ("tabpfn_4", 10_000_000, "TabPFN-4 (default)\nAPI, 10M train", "#2563eb"),
     ]
     rows_comp, colors_comp = [], []
     for m, n, lbl, col in picks:
@@ -159,14 +159,14 @@ def make_plots():
             colors_comp.append(col)
     comp_df = pd.DataFrame(rows_comp)
 
-    fig, ax = plt.subplots(figsize=(9.6, 5.0), dpi=180)
+    fig, ax = plt.subplots(figsize=(9.8, 5.0), dpi=180)
     bars = ax.bar(comp_df["Model"], comp_df["Rare attacks caught (%)"], color=colors_comp, width=0.52)
     ax.axvline(2.5, color="#94a3b8", linestyle="--", linewidth=1.3)
-    ax.text(1.0, 99, "Head-to-head on the same 1M rows", ha="center", va="top", fontsize=9.8, fontweight="bold", color="#334155")
-    ax.text(3.0, 99, "Scaled to 10M", ha="center", va="top", fontsize=9.8, fontweight="bold", color="#1d4ed8")
+    ax.text(1.0, 99, "Trained on the same 1M rows", ha="center", va="top", fontsize=9.8, fontweight="bold", color="#334155")
+    ax.text(3.0, 99, "Trained on 10M", ha="center", va="top", fontsize=9.8, fontweight="bold", color="#1d4ed8")
     ax.set_ylim(0, 108)
-    ax.set_ylabel("Rare Attacks Caught (avg %)")
-    ax.set_title("Model Comparison: Same 1M Rows vs TabPFN-4 at 10M (Overall Accuracy ~98.4% for all)", fontweight="bold", pad=14)
+    ax.set_ylabel("Test Rare Recall (avg %)")
+    ax.set_title("Held-Out Test Comparison: Trained on 1M vs 10M Rows (51,529 Test Flows, ~98.4% Acc)", fontweight="bold", pad=14)
     ax.bar_label(bars, fmt="%.1f%%", fontsize=10.5, fontweight="bold", padding=4)
     plt.tight_layout()
     fig.savefig(PLOTS_DIR / "03_model_comparison_best_scale.png", bbox_inches="tight")
