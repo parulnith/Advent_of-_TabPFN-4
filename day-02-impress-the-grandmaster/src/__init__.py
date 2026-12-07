@@ -1,0 +1,1 @@
+"""Autofit Discord Bot package."""

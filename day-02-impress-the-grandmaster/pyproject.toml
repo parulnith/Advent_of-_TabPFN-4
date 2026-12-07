@@ -1,0 +1,27 @@
+[project]
+name = "autofit-discord-bot"
+version = "0.1.0"
+description = "Interactive Discord bot for Prior Labs Autofit — drop a CSV, live-steer experiments in threads, review diffs with buttons, and serve predictions."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "discord.py>=2.4.0",
+    "matplotlib>=3.9.0",
+    "pandas>=2.2.0",
+    "python-dotenv>=1.0.1",
+    "autofit @ git+https://github.com/PriorLabs/autofit.git",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+autofit-bot = "src.main:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

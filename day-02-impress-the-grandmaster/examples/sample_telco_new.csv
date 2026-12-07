@@ -1,0 +1,51 @@
+customer_id,tenure_months,contract_type,monthly_charges,total_charges,support_tickets_90d,autopay_enabled
+CUST-0550,58,Month-to-month,97.05,5578.32,0,1
+CUST-0551,28,Month-to-month,80.6,2327.89,3,0
+CUST-0552,59,Two year,102.77,6089.78,3,0
+CUST-0553,23,Two year,110.4,2538.79,3,0
+CUST-0554,70,Month-to-month,56.31,4005.31,1,0
+CUST-0555,36,Month-to-month,33.15,1199.77,2,1
+CUST-0556,53,One year,45.33,2401.37,2,1
+CUST-0557,63,Two year,64.41,4031.42,0,0
+CUST-0558,57,Month-to-month,110.11,6299.54,2,1
+CUST-0559,61,Month-to-month,59.05,3621.11,5,0
+CUST-0560,39,One year,94.37,3681.02,1,0
+CUST-0561,4,One year,73.64,262.96,0,1
+CUST-0562,36,One year,41.45,1497.4,1,0
+CUST-0563,13,One year,53.87,697.52,1,1
+CUST-0564,64,Month-to-month,83.79,5309.22,1,1
+CUST-0565,17,Two year,85.56,1395.65,2,1
+CUST-0566,17,Two year,64.13,1112.82,3,1
+CUST-0567,18,One year,45.58,716.36,1,0
+CUST-0568,46,Month-to-month,89.97,4146.84,1,0
+CUST-0569,41,Month-to-month,40.2,1629.08,4,0
+CUST-0570,68,One year,109.3,7484.73,1,1
+CUST-0571,30,Month-to-month,41.91,1237.56,0,1
+CUST-0572,21,Two year,34.66,754.24,1,0
+CUST-0573,4,Month-to-month,69.79,263.28,1,0
+CUST-0574,1,One year,71.76,76.31,1,0
+CUST-0575,27,Two year,70.74,1939.45,0,1
+CUST-0576,66,Month-to-month,64.3,4225.3,0,1
+CUST-0577,38,Month-to-month,114.53,4392.0,2,1
+CUST-0578,64,One year,68.77,4361.53,2,1
+CUST-0579,8,One year,68.02,555.94,3,0
+CUST-0580,7,Month-to-month,62.96,477.63,0,1
+CUST-0581,60,One year,31.01,1887.0,4,1
+CUST-0582,8,Two year,78.37,703.62,3,0
+CUST-0583,4,Month-to-month,45.52,151.54,1,1
+CUST-0584,29,Month-to-month,82.38,2333.85,2,0
+CUST-0585,66,Month-to-month,29.58,1912.51,2,1
+CUST-0586,49,Month-to-month,113.32,5579.1,2,1
+CUST-0587,8,Month-to-month,67.21,557.6,1,1
+CUST-0588,60,Month-to-month,105.71,6346.69,4,1
+CUST-0589,60,One year,67.8,4023.08,3,0
+CUST-0590,57,Month-to-month,30.43,1765.18,3,1
+CUST-0591,65,Two year,99.0,6386.01,2,1
+CUST-0592,18,Month-to-month,83.34,1546.48,2,1
+CUST-0593,70,Month-to-month,95.36,6789.5,3,1
+CUST-0594,23,One year,63.54,1476.08,2,0
+CUST-0595,57,Two year,82.41,4720.69,0,1
+CUST-0596,42,Month-to-month,102.06,4266.81,3,1
+CUST-0597,56,Month-to-month,81.8,4508.39,2,0
+CUST-0598,45,Month-to-month,56.29,2508.94,7,1
+CUST-0599,46,Month-to-month,84.63,3849.26,2,1
