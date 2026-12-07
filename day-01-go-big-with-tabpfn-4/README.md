@@ -61,11 +61,11 @@ The TabPFN timings combine client-side upload/fit time with server-reported pred
 
 The table below shows how many examples of the three rarest attacks are available at each training size.
 
-| Attack type | 100K rows | 500K rows | 1M rows | 10M rows |
-|---|---:|---:|---:|---:|
-| SQL Injection | 0 | 1 | 4 | 53 |
-| Brute Force -XSS | 1 | 10 | 13 | 140 |
-| Brute Force -Web | 2 | 18 | 46 | 364 |
+| Attack type | 100K train | 500K train | 1M train | 10M train | Held-out test set |
+|---|---:|---:|---:|---:|---:|
+| SQL Injection | 0 | 1 | 4 | 53 | 18 |
+| Brute Force -XSS | 1 | 10 | 13 | 140 | 46 |
+| Brute Force -Web | 2 | 18 | 46 | 364 | 123 |
 
 ![Rare attacks detected at different training sizes](results/plots/02_rare_attacks_by_scale.png)
 
