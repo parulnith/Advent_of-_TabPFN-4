@@ -4,55 +4,39 @@ This is my entry for **Advent of TabPFN-4 (Day 1, Track 1: Apply it).**
 
 ## Use case
 
-For this challenge, I wanted to explore how TabPFN-4's ability to handle 10 million rows can help with network intrusion detection.
+For this challenge, I wanted to explore how TabPFN-4's ability to handle 10 million rows can help with network intrusion detection. The aim is to identify network traffic associated with different types of cyberattacks, particularly those that occur very rarely.
 
-Most network connections in the CSE-CIC-IDS2018 dataset are normal. Attacks such as SQL injection, cross-site scripting (XSS), and web brute-force attacks are much less frequent. When we sample large datasets to work within a model's row limit, some of these rare but important examples may be lost.
+I used the publicly available [CSE-CIC-IDS2018 dataset](https://registry.opendata.aws/cse-cic-ids2018/), which contains over 16 million network flows. Each flow is labeled as normal traffic or one of 14 attack types. The dataset is highly imbalanced, with very few examples of attacks such as SQL injection and cross-site scripting (XSS). When we sample the data down to fit within a model's row limit, we may lose some of these examples altogether.
 
-I used all 10 million rows from the prepared training pool with TabPFN-4's default settings. Compared with using 100K rows, the average recall across the five rarest attack types increased from **50.6% to 83.5%**, while overall accuracy remained around 98.4%. For SQL injection, the number of correctly detected attacks increased from **0 out of 18 to 13 out of 18**.
+I compared three models:
+
+- XGBoost with a few manually selected parameters and no extensive hyperparameter tuning.
+- TabPFN-3.5 with default settings.
+- TabPFN-4 with default settings.
+
+I evaluated all three at 100K, 500K and 1M training rows, and extended TabPFN-4 to 10M rows. The idea was to see how increasing the training data affects both detection performance and runtime.
+
+## Key findings
+
+- **Speed:** At 1M rows, TabPFN-4 took 74.4 seconds compared with 29.4 minutes for TabPFN-3.5, making it approximately 24 times faster in this experiment. TabPFN-4 also processed 10M training rows in 26.4 minutes, less time than TabPFN-3.5 took at 1M rows.
+
+- **Rare attack detection:** The average recall across the five rarest attacks increased from 50.6% at 100K rows to 83.5% at 10M rows with TabPFN-4. At 1M rows, recall was 81.7% for TabPFN-4, 78.2% for TabPFN-3.5 and 61.1% for XGBoost.
+
+- **SQL injection:** At 100K rows, there were no SQL injection examples in the training data, and TabPFN-4 detected none of the 18 attacks in the test set. At 10M rows, it had access to 53 training examples and correctly detected 13 of the 18 attacks.
+
+- **Overall accuracy:** Accuracy remained around 98.4% across training sizes. Since rare attacks make up a very small proportion of the test set, improvements in detecting them have little effect on overall accuracy.
 
 ![Summary of results](results/plots/summary_card.png)
 
-## Dataset and data preparation
+## Dataset and experimental setup
 
-I used the publicly available [CSE-CIC-IDS2018 dataset](https://registry.opendata.aws/cse-cic-ids2018/), developed by the Communications Security Establishment (CSE) and the Canadian Institute for Cybersecurity (CIC).
+I cleaned the 10 CSV files using DuckDB, retained 70 numeric features and created a stratified 80/20 split (seed 42). I used a training pool capped at 10M rows and the same fixed test set of 51,529 flows for every experiment. The test set includes 40,000 randomly selected held-out flows and additional examples from each class to retain rare attacks.
 
-The dataset contains 10 daily CSV files (approximately 6.9 GB) and 16,232,942 network flows after cleaning. Each row represents a network flow with features such as destination port, protocol, flow duration, packet counts, packet sizes, inter-arrival times, and TCP flags. Each flow is labeled as benign traffic or one of 14 attack types.
-
-The preprocessing script downloads the files and uses DuckDB to clean them. It removes duplicate header rows, converts infinity and NaN strings to missing values, and drops IP addresses, flow IDs, timestamps, and eight all-zero columns, leaving 70 numeric features.
-
-I created a stratified 80/20 split with a random seed of 42 and capped the shuffled training pool at 10 million rows. The fixed test set contains 51,529 rows, including 40,000 randomly selected held-out flows and up to 1,000 additional held-out flows per class.
-
-The table below shows how often the three rarest attacks appear at different training sizes.
-
-| Attack type | In 100k rows | In 500k rows | In 1M rows | In 10M rows |
-|---|---:|---:|---:|---:|
-| SQL Injection | 0 | 1 | 4 | 53 |
-| Brute Force -XSS | 1 | 10 | 13 | 140 |
-| Brute Force -Web | 2 | 18 | 46 | 364 |
-
-Even with a million training rows, there are only four examples of SQL injection. At 10 million rows, the model has access to 53 examples.
-
-## Experimental setup
-
-I compared TabPFN-4, TabPFN-3.5, and XGBoost at 100K, 500K, and 1M training rows. I also evaluated TabPFN-4 at 10M rows, since TabPFN-3.5 supports up to 1M rows.
-
-Both TabPFN models used the Prior Labs API with default settings. XGBoost ran locally on a 2-core CPU with 200 trees, a maximum depth of 8, and `max_delta_step=1`.
-
-All models were evaluated on the same held-out test set. Alongside overall accuracy, I measured the average recall across the five rarest attack classes: SQL Injection, Brute Force -XSS, Brute Force -Web, DDOS attack-LOIC-UDP, and DoS attacks-Slowloris.
+TabPFN-3.5 and TabPFN-4 ran through the Prior Labs API. XGBoost ran locally on a 2-core CPU with 200 trees, a maximum depth of 8 and `max_delta_step=1`.
 
 ## Results
 
-### Detecting rare attacks
-
-![Rare attacks detected at different training sizes](results/plots/02_rare_attacks_by_scale.png)
-
-As the training size increases from 100K to 10M rows, average recall across the five rarest attack types increases from 50.6% to 83.5%. For SQL injection, TabPFN-4 correctly detects 0 out of 18 attacks at 100K rows, 7 out of 18 at 1M rows, and 13 out of 18 at 10M rows.
-
-Interestingly, overall accuracy remains close to 98.4%. This is because the dataset is highly imbalanced. The test set contains only 18 SQL injection attacks out of 51,529 flows. Correctly detecting 13 additional attacks would increase overall accuracy by just 0.025 percentage points if all other predictions remained unchanged.
-
-Average recall across the five rarest classes gives each of those classes equal weight, regardless of how often it occurs. This makes it easier to see the improvement in detecting rare attacks, which is particularly important in this use case.
-
-### Model comparison
+### Speed and model comparison
 
 ![Scaling and speed](results/plots/01_scaling_and_speed.png)
 
@@ -69,20 +53,42 @@ Average recall across the five rarest classes gives each of those classes equal 
 | TabPFN-4 (default) | 1,000,000 | 98.41% | 81.7% | 15.2s | 59.2s | 74.4s | Prior Labs API (`v4_default`) |
 | **TabPFN-4 (default)** | **10,000,000** | **98.42%** | **83.5%** | **99.9s** | **1,482.2s** | **26.4 min** | Prior Labs API (`v4_default`) |
 
-At 1M rows, TabPFN-4 is approximately 24 times faster than TabPFN-3.5 in this setup, taking 74.4 seconds compared with 29.4 minutes. Its average rare attack recall is also higher (81.7% compared with 78.2% for TabPFN-3.5 and 61.1% for XGBoost).
-
-TabPFN-4 processes 10M rows in 26.4 minutes, which is less time than TabPFN-3.5 takes to process 1M rows.
-
 ![Model comparison](results/plots/03_model_comparison_best_scale.png)
 
-For the hosted models, the timings combine client-side upload/fit time with server-reported prediction time. XGBoost fit and prediction times were measured locally on Ubuntu 24.04 with a 2-core CPU and approximately 8 GB RAM.
+The TabPFN timings combine client-side upload/fit time with server-reported prediction time. XGBoost fit and prediction times were measured locally on Ubuntu 24.04 with a 2-core CPU and approximately 8 GB RAM.
+
+### Detecting rare attacks
+
+The table below shows how many examples of the three rarest attacks are available at each training size.
+
+| Attack type | 100K rows | 500K rows | 1M rows | 10M rows |
+|---|---:|---:|---:|---:|
+| SQL Injection | 0 | 1 | 4 | 53 |
+| Brute Force -XSS | 1 | 10 | 13 | 140 |
+| Brute Force -Web | 2 | 18 | 46 | 364 |
+
+![Rare attacks detected at different training sizes](results/plots/02_rare_attacks_by_scale.png)
+
+Even with 1M training rows, there are only four examples of SQL injection. At 10M rows, there are 53. The number of SQL injection attacks correctly detected by TabPFN-4 increases from 0 out of 18 at 100K rows to 7 out of 18 at 1M rows and 13 out of 18 at 10M rows.
+
+I measured average recall across the five rarest attack classes:
+
+- SQL Injection
+- Brute Force -XSS
+- Brute Force -Web
+- DDOS attack-LOIC-UDP
+- DoS attacks-Slowloris
+
+This gives each of these classes equal weight regardless of how often it occurs.
+
+The test set contains just 18 SQL injection attacks out of 51,529 flows. Correctly detecting 13 additional attacks would improve overall accuracy by only 0.025 percentage points, assuming all other predictions remain unchanged. This is why accuracy alone can miss improvements in rare attack detection on imbalanced datasets.
 
 ## Try it yourself
 
-- [walkthrough.ipynb](walkthrough.ipynb) contains data samples, TabPFN code, saved results, and visualizations. No API key is needed to explore the saved results.
-- [preprocess.py](preprocess.py) downloads and prepares the data.
-- [run.py](run.py) runs the model comparisons.
-- [results/summary.csv](results/summary.csv) and [results/benchmark_results.json](results/benchmark_results.json) contain the saved results.
+- [`walkthrough.ipynb`](walkthrough.ipynb) contains data samples, TabPFN code, saved results, and visualizations. No API key is needed to explore the saved results.
+- [`preprocess.py`](preprocess.py) downloads and prepares the data.
+- [`run.py`](run.py) runs the model comparisons.
+- [`results/summary.csv`](results/summary.csv) and [`results/benchmark_results.json`](results/benchmark_results.json) contain the saved results.
 
 To rerun the experiments:
 
@@ -91,10 +97,6 @@ pip install -r requirements.txt
 export PRIORLABS_API_KEY="your_prior_labs_api_key"
 python run.py --fresh
 ```
-
-## Final thoughts
-
-What I found particularly interesting in this experiment was that increasing the training data had very little impact on overall accuracy, but made a considerable difference in detecting rare attacks. TabPFN-4's ability to work with 10 million rows allows us to retain more examples of these attacks, without having to downsample the data as aggressively. All of this was achieved with default model settings.
 
 ## Dataset reference
 
