@@ -96,8 +96,6 @@ python run.py --fresh
 
 What I found particularly interesting in this experiment was that increasing the training data had very little impact on overall accuracy, but made a considerable difference in detecting rare attacks. TabPFN-4's ability to work with 10 million rows allows us to retain more examples of these attacks, without having to downsample the data as aggressively. All of this was achieved with default model settings.
 
-## References
+## Dataset reference
 
-- **CSE-CIC-IDS2018 Dataset:** Communications Security Establishment (CSE) and Canadian Institute for Cybersecurity (CIC), University of New Brunswick. Accessed from [AWS Open Data Registry](https://registry.opendata.aws/cse-cic-ids2018/) ([UNB CIC dataset page](https://www.unb.ca/cic/datasets/ids-2018.html)). Paper: Iman Sharafaldin, Arash Habibi Lashkari, and Ali A. Ghorbani, *"Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization"*, ICISSP 2018.
-- **TabPFN and TabPFN-4:** Noah Hollmann et al., *"Accurate predictions on small data with a tabular foundation model"*, Nature 637, 319-326 (2025). Prior Labs, [*TabPFN-4 Technical Preview*](https://priorlabs.ai/technical-reports/tabpfn-4-preview) and [*Get Started with TabPFN-4* cookbook](https://docs.priorlabs.ai/cookbook/tabpfn_4_vs_baselines) (2026).
-- **XGBoost:** Tianqi Chen and Carlos Guestrin, *"XGBoost: A Scalable Tree Boosting System"*, KDD 2016.
+- **CSE-CIC-IDS2018:** Communications Security Establishment (CSE) and Canadian Institute for Cybersecurity (CIC), University of New Brunswick. Accessed from [AWS Open Data Registry](https://registry.opendata.aws/cse-cic-ids2018/) ([UNB CIC dataset page](https://www.unb.ca/cic/datasets/ids-2018.html)). Iman Sharafaldin, Arash Habibi Lashkari, and Ali A. Ghorbani, *"Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization"*, ICISSP 2018.
