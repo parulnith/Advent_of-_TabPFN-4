@@ -33,6 +33,7 @@ from src.embeds import (
     build_scoreboard_embed,
 )
 from src.kaggle_loader import KaggleError, download_and_prepare
+from src.manager_brief import build_manager_brief
 from src.profiler import profile_csv
 from src.report_server import ReportServer
 from src.views import ApprovalView, FramingView, ReportViewerView, SessionControlView
@@ -519,6 +520,48 @@ class AutofitDiscordBot(commands.Bot):
             await self._handle_predict(interaction.followup.send, rec, data)
 
         @self.tree.command(
+            name="brief",
+            description="Download a clean Manager / Executive Brief (print-to-PDF HTML + Markdown).",
+        )
+        @app_commands.describe(session_id="Optional session ID (defaults to this thread or latest session)")
+        async def brief_cmd(
+            interaction: discord.Interaction, session_id: str | None = None
+        ) -> None:
+            await interaction.response.defer()
+            rec = self.store.get(interaction.channel_id or 0)
+            sid = session_id or (rec.session_id if rec else None)
+            if not sid:
+                try:
+                    sessions_list = await self.backend.list_sessions()
+                    if sessions_list:
+                        sid = str(sessions_list[0]["session_id"])
+                except Exception:  # noqa: BLE001
+                    sid = None
+            if not sid:
+                await interaction.followup.send("No Autofit session found yet.")
+                return
+            try:
+                st = await self.backend.status(sid, all_experiments=True)
+                res = await self.backend.results(sid)
+                html_path, md_path, blurb = await asyncio.to_thread(
+                    build_manager_brief,
+                    st,
+                    res,
+                    output_dir=self.data_dir / "briefs",
+                    context=rec.context if rec else None,
+                )
+                await interaction.followup.send(
+                    content=blurb,
+                    files=[
+                        discord.File(html_path, filename=html_path.name),
+                        discord.File(md_path, filename=md_path.name),
+                    ],
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.exception("Failed to build /brief for %s", sid)
+                await interaction.followup.send(f"❌ Could not build manager brief: {exc}")
+
+        @self.tree.command(
             name="report",
             description="Open the interactive in-Discord visual report for this thread (or a session ID).",
         )
@@ -598,10 +641,31 @@ class AutofitDiscordBot(commands.Bot):
         lowered = text.lower()
         if lowered in ("report", "!report"):
             try:
-                embed, files, view = await self._build_report_bundle(rec.session_id)
+                embed, files, view = await self._build_report_bundle(rec.session_id, context=rec.context)
                 await message.reply(embed=embed, files=files, view=view)
             except Exception as exc:  # noqa: BLE001
                 await message.reply(f"❌ Could not build report: {exc}")
+            return
+        if lowered in ("brief", "!brief"):
+            try:
+                st = await self.backend.status(rec.session_id, all_experiments=True)
+                res = await self.backend.results(rec.session_id)
+                html_path, md_path, blurb = await asyncio.to_thread(
+                    build_manager_brief,
+                    st,
+                    res,
+                    output_dir=self.data_dir / "briefs",
+                    context=rec.context,
+                )
+                await message.reply(
+                    content=blurb,
+                    files=[
+                        discord.File(html_path, filename=html_path.name),
+                        discord.File(md_path, filename=md_path.name),
+                    ],
+                )
+            except Exception as exc:  # noqa: BLE001
+                await message.reply(f"❌ Could not build manager brief: {exc}")
             return
 
         # 2. CSV dropped directly into thread for `predict` or `score`
@@ -682,7 +746,7 @@ class AutofitDiscordBot(commands.Bot):
         await self.wait_until_ready()
 
     async def _build_report_bundle(
-        self, session_id: str
+        self, session_id: str, *, context: str | None = None
     ) -> tuple[discord.Embed, list[discord.File], ReportViewerView]:
         """Build the inline visual Report Card PNG + interactive multi-tab Report Viewer."""
         st = await self.backend.status(session_id, all_experiments=True)
@@ -714,6 +778,8 @@ class AutofitDiscordBot(commands.Bot):
             st,
             chart_filename=chart_name,
             report_url=self.report_server.report_url(session_id),
+            brief_dir=self.data_dir / "briefs",
+            context=context,
         )
         return final_embed, files, view
 
@@ -788,7 +854,9 @@ class AutofitDiscordBot(commands.Bot):
         # 5. Finalize when session finishes
         if st.get("finished") and not rec.notified_finished:
             rec.notified_finished = True
-            final_embed, files, report_view = await self._build_report_bundle(rec.session_id)
+            final_embed, files, report_view = await self._build_report_bundle(
+                rec.session_id, context=rec.context
+            )
             await thread.send(embed=final_embed, files=files, view=report_view)
 
         rec.last_phase = str(st.get("phase") or "")

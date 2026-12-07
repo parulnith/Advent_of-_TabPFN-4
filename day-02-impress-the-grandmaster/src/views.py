@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 from typing import Any
 
 import discord
@@ -15,6 +16,7 @@ from src.embeds import (
     build_report_experiments_embed,
     build_report_failures_embed,
 )
+from src.manager_brief import build_manager_brief
 
 
 class FramingView(discord.ui.View):
@@ -286,6 +288,8 @@ class ReportViewerView(discord.ui.View):
         *,
         chart_filename: str | None = None,
         report_url: str | None = None,
+        brief_dir: Path | None = None,
+        context: str | None = None,
     ) -> None:
         super().__init__(timeout=None)
         self.backend = backend
@@ -293,6 +297,8 @@ class ReportViewerView(discord.ui.View):
         self.results = results
         self.status = status
         self.chart_filename = chart_filename
+        self.brief_dir = brief_dir
+        self.context = context
         self._set_active("overview")
         if report_url:
             self.add_item(
@@ -378,3 +384,31 @@ class ReportViewerView(discord.ui.View):
         self._set_active("failures")
         embed = build_report_failures_embed(self.results, self.status)
         await interaction.response.edit_message(embed=embed, view=self)
+
+    @discord.ui.button(
+        label="Download Manager Brief",
+        emoji="📧",
+        style=discord.ButtonStyle.success,
+        row=1,
+    )
+    async def manager_brief_btn(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ) -> None:
+        await interaction.response.defer()
+        import asyncio
+
+        out_dir = self.brief_dir or Path("./bot_data/briefs")
+        html_path, md_path, blurb = await asyncio.to_thread(
+            build_manager_brief,
+            self.status,
+            self.results,
+            output_dir=out_dir,
+            context=self.context,
+        )
+        await interaction.followup.send(
+            content=blurb,
+            files=[
+                discord.File(html_path, filename=html_path.name),
+                discord.File(md_path, filename=md_path.name),
+            ],
+        )

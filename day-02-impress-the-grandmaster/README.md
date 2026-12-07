@@ -11,7 +11,7 @@ Drop a CSV (or pull one from Kaggle), watch live experiments in a thread, steer 
 - **`/autofit`** — Upload a CSV (plus optional lookup table) → profiles columns, flags leaks, opens a thread, and starts Autofit.
 - **`/kaggle`** — Pull any Kaggle dataset (`owner/slug`) or competition directly into Discord (no 10 MB upload limit), with automatic 80/20 holdout splitting.
 - **Steer & review live** — Reply `steer: <idea>` in the thread, or turn on Review Mode for **`[Approve]` `[Edit]` `[Skip]`** buttons.
-- **View reports without downloading** — Click **`🌐 Live Report`** / **`🌐 Open Full HTML Report`**, or browse the inline 3-panel chart and 5-tab **`/report`** viewer.
+- **View & share reports** — Click **`🌐 Live Report`** / **`🌐 Open Full HTML Report`**, browse the inline 3-panel chart + 5-tab **`/report`** viewer, or click **`📧 Download Manager Brief`** (`/brief`) for a clean print-to-PDF HTML + Markdown executive summary ready to email to managers.
 - **Use the model right away** — Reply `predict` for `predictions.csv` + **Top-5 High-Risk Alerts**, reply `score` for unseen test evaluation, or run `/compare` on two sessions.
 
 ---
