@@ -13,7 +13,6 @@ I built an **Autofit Discord Bot** using Autofit's Python session controller (`a
   - **Kaggle datasets** (e.g., `/kaggle source: blastchar/telco-customer-churn target: Churn`) are downloaded directly and automatically split 80/20 so you can reply `score` or `predict` in the thread with zero file uploads.
   - **Kaggle competitions** (e.g., `/kaggle source: playground-series-s6e12 target: attrition max_rows: 15000`) pull `train.csv` and `test.csv` directly, support optional `max_rows` sampling for fast runs, and pair with `src.kaggle_submit` to format a ready-to-upload `submission.csv`.
 - **Compare two sessions side by side (`/compare`):** Easily compare two runs (like before and after steering) in one Discord card.
-- **Top-5 highest-risk alerts (`/predict`):** Along with the `predictions.csv` file, the bot highlights the top 5 highest-scoring rows right in the thread.
 - **In-Discord report viewer & shareable summary (`/report`, `/summary`):** Adds a 5-tab report view inside Discord, a clickable link to open the live/full HTML report, and a clean downloadable HTML/Markdown summary you can share with others.
 - **Run with Claude, Gemini, or mock mode:** Works with Claude (`--provider claude`), Gemini (`--provider gemini`), or `--mock` to test the Discord flow without any API keys.
 
