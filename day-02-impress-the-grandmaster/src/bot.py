@@ -34,7 +34,7 @@ from src.embeds import (
 )
 from src.kaggle_loader import KaggleError, download_and_prepare
 from src.llm_agent import rewrite_report_attribution
-from src.manager_brief import build_manager_brief
+from src.manager_brief import build_shareable_report
 from src.profiler import profile_csv
 from src.report_server import ReportServer
 from src.views import ApprovalView, FramingView, ReportViewerView, SessionControlView
@@ -521,11 +521,11 @@ class AutofitDiscordBot(commands.Bot):
             await self._handle_predict(interaction.followup.send, rec, data)
 
         @self.tree.command(
-            name="brief",
-            description="Download a clean Manager / Executive Brief (print-to-PDF HTML + Markdown).",
+            name="summary",
+            description="Download a clean shareable Session Report (HTML + Markdown) for anyone to read.",
         )
         @app_commands.describe(session_id="Optional session ID (defaults to this thread or latest session)")
-        async def brief_cmd(
+        async def summary_cmd(
             interaction: discord.Interaction, session_id: str | None = None
         ) -> None:
             await interaction.response.defer()
@@ -545,10 +545,10 @@ class AutofitDiscordBot(commands.Bot):
                 st = await self.backend.status(sid, all_experiments=True)
                 res = await self.backend.results(sid)
                 html_path, md_path, blurb = await asyncio.to_thread(
-                    build_manager_brief,
+                    build_shareable_report,
                     st,
                     res,
-                    output_dir=self.data_dir / "briefs",
+                    output_dir=self.data_dir / "reports_shareable",
                     context=rec.context if rec else None,
                 )
                 await interaction.followup.send(
@@ -559,8 +559,8 @@ class AutofitDiscordBot(commands.Bot):
                     ],
                 )
             except Exception as exc:  # noqa: BLE001
-                logger.exception("Failed to build /brief for %s", sid)
-                await interaction.followup.send(f"❌ Could not build manager brief: {exc}")
+                logger.exception("Failed to build /summary for %s", sid)
+                await interaction.followup.send(f"❌ Could not build shareable report: {exc}")
 
         @self.tree.command(
             name="report",
@@ -647,15 +647,15 @@ class AutofitDiscordBot(commands.Bot):
             except Exception as exc:  # noqa: BLE001
                 await message.reply(f"❌ Could not build report: {exc}")
             return
-        if lowered in ("brief", "!brief"):
+        if lowered in ("summary", "!summary", "brief", "!brief"):
             try:
                 st = await self.backend.status(rec.session_id, all_experiments=True)
                 res = await self.backend.results(rec.session_id)
                 html_path, md_path, blurb = await asyncio.to_thread(
-                    build_manager_brief,
+                    build_shareable_report,
                     st,
                     res,
-                    output_dir=self.data_dir / "briefs",
+                    output_dir=self.data_dir / "reports_shareable",
                     context=rec.context,
                 )
                 await message.reply(
@@ -666,7 +666,7 @@ class AutofitDiscordBot(commands.Bot):
                     ],
                 )
             except Exception as exc:  # noqa: BLE001
-                await message.reply(f"❌ Could not build manager brief: {exc}")
+                await message.reply(f"❌ Could not build shareable report: {exc}")
             return
 
         # 2. CSV dropped directly into thread for `predict` or `score`

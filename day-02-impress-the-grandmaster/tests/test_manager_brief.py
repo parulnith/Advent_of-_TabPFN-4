@@ -1,13 +1,13 @@
-"""Tests for the Manager / Executive Brief (print-to-PDF HTML + Markdown)."""
+"""Tests for the Shareable Session Summary Report (HTML + Markdown)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from src.manager_brief import build_manager_brief
+from src.manager_brief import build_shareable_report
 
 
-def test_build_manager_brief_outputs_self_contained_html_and_markdown(tmp_path: Path) -> None:
+def test_build_shareable_report_outputs_self_contained_html_and_markdown(tmp_path: Path) -> None:
     status = {
         "session_id": "abc999",
         "data": "/tmp/telco_churn.csv",
@@ -44,24 +44,27 @@ def test_build_manager_brief_outputs_self_contained_html_and_markdown(tmp_path: 
         "agent_closing": "Domain ratios drove the main gain; frequency encoding was excluded.",
     }
 
-    html_path, md_path, blurb = build_manager_brief(
+    html_path, md_path, blurb = build_shareable_report(
         status,
         results,
         output_dir=tmp_path,
-        context="Quarterly customer retention initiative",
+        context="Customer retention analysis",
     )
 
-    assert html_path.is_file()
-    assert md_path.is_file()
+    assert html_path.name == "session-summary-abc999.html"
+    assert md_path.name == "session-summary-abc999.md"
     html_txt = html_path.read_text(encoding="utf-8")
     md_txt = md_path.read_text(encoding="utf-8")
 
     assert "data:image/png;base64," in html_txt
+    assert "Copy Markdown" in html_txt
     assert "Print / Save as PDF" in html_txt
-    assert "Quarterly customer retention initiative" in html_txt
-    assert "Team Domain Steering" in html_txt
-    assert "0.8365" in html_txt
+    assert "What Helped" in html_txt
+    assert "What Didn't Help" in html_txt
+    assert "Reuse This Model" in html_txt
+    assert "Customer retention analysis" in html_txt
+    assert "Manager" not in html_txt
 
-    assert "# Executive Model Brief" in md_txt
+    assert "# Autofit Session Report" in md_txt
     assert "user_tenure_ratios" in md_txt
     assert "0.8365" in blurb

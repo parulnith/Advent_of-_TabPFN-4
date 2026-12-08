@@ -16,7 +16,7 @@ from src.embeds import (
     build_report_experiments_embed,
     build_report_failures_embed,
 )
-from src.manager_brief import build_manager_brief
+from src.manager_brief import build_shareable_report
 
 
 class FramingView(discord.ui.View):
@@ -386,8 +386,8 @@ class ReportViewerView(discord.ui.View):
         await interaction.response.edit_message(embed=embed, view=self)
 
     @discord.ui.button(
-        label="Download Manager Brief",
-        emoji="📧",
+        label="Download Shareable Report",
+        emoji="📄",
         style=discord.ButtonStyle.success,
         row=1,
     )
@@ -397,9 +397,9 @@ class ReportViewerView(discord.ui.View):
         await interaction.response.defer()
         import asyncio
 
-        out_dir = self.brief_dir or Path("./bot_data/briefs")
+        out_dir = self.brief_dir or Path("./bot_data/reports_shareable")
         html_path, md_path, blurb = await asyncio.to_thread(
-            build_manager_brief,
+            build_shareable_report,
             self.status,
             self.results,
             output_dir=out_dir,
