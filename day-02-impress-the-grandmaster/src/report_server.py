@@ -9,6 +9,7 @@ from typing import Any
 from aiohttp import web
 
 from src.autofit_bridge import AutofitBackend
+from src.llm_agent import rewrite_report_attribution
 
 logger = logging.getLogger("autofit_bot.report_server")
 
@@ -93,6 +94,7 @@ class ReportServer:
         for raw_path in candidates:
             if raw_path and Path(str(raw_path)).is_file():
                 html = Path(str(raw_path)).read_text(encoding="utf-8", errors="replace")
+                html = rewrite_report_attribution(html)
                 return web.Response(
                     text=html,
                     content_type="text/html",

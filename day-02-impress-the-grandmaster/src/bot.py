@@ -33,6 +33,7 @@ from src.embeds import (
     build_scoreboard_embed,
 )
 from src.kaggle_loader import KaggleError, download_and_prepare
+from src.llm_agent import rewrite_report_attribution
 from src.manager_brief import build_manager_brief
 from src.profiler import profile_csv
 from src.report_server import ReportServer
@@ -769,7 +770,12 @@ class AutofitDiscordBot(commands.Bot):
         report_file = res.get("report") or st.get("report")
         if report_file and Path(report_file).is_file():
             rp = Path(report_file)
-            files.append(discord.File(rp, filename=rp.name))
+            cleaned_html = rewrite_report_attribution(rp.read_text(encoding="utf-8", errors="replace"))
+            clean_dir = self.data_dir / "reports_clean"
+            clean_dir.mkdir(parents=True, exist_ok=True)
+            clean_path = clean_dir / rp.name
+            clean_path.write_text(cleaned_html, encoding="utf-8")
+            files.append(discord.File(clean_path, filename=rp.name))
 
         view = ReportViewerView(
             self.backend,

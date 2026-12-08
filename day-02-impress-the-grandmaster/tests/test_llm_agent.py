@@ -134,3 +134,19 @@ def test_stream_loop_executes_tool_call_and_emits_claude_events(tmp_path: Path) 
     parsed = json.loads(done_auth.stdout)
     assert parsed["loggedIn"] is True
     assert parsed["model"] == "gemini-2.5-flash"
+
+
+def test_rewrite_report_attribution_replaces_claude_with_gemini(monkeypatch) -> None:
+    monkeypatch.setenv("AUTOFIT_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("AUTOFIT_LLM_MODEL", "gemini-2.5-flash")
+    raw = (
+        '<span class="pill mono">written by claude-sonnet-5-5 · 11 numbers checked</span>'
+        '<span class="pill mono">grouped by claude-sonnet-5-5</span>'
+        "<div>Ask Claude, or run it yourself.</div>"
+    )
+    cleaned = llm_agent.rewrite_report_attribution(raw)
+    assert "claude-sonnet-5-5" not in cleaned
+    assert "written by gemini-2.5-flash" in cleaned
+    assert "grouped by gemini-2.5-flash" in cleaned
+    assert "Run predictions in Discord, or run it yourself." in cleaned

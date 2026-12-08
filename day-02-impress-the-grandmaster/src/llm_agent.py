@@ -183,6 +183,24 @@ def resolve_llm_config() -> tuple[str, str, str]:
     return GEMINI_OPENAI_BASE_URL, "", explicit_model or DEFAULT_GEMINI_MODEL
 
 
+_CLAUDE_REPORT_MODEL_RE = re.compile(r"claude-[a-z0-9.-]+", re.IGNORECASE)
+
+
+def rewrite_report_attribution(html_text: str, model_name: str | None = None) -> str:
+    """Replace hardcoded Claude attribution in Autofit HTML reports with the actual LLM used."""
+    provider = os.environ.get("AUTOFIT_PROVIDER", "").strip().lower()
+    if provider == "claude":
+        return html_text
+    if not model_name:
+        _, api_key, resolved = resolve_llm_config()
+        if not api_key and not os.environ.get("AUTOFIT_LLM_BASE_URL"):
+            return html_text
+        model_name = resolved
+    updated = _CLAUDE_REPORT_MODEL_RE.sub(model_name, html_text)
+    updated = updated.replace("Ask Claude, or run it yourself.", "Run predictions in Discord, or run it yourself.")
+    return updated
+
+
 def install_claude_shim(shim_dir: Path, project_root: Path) -> Path:
     """Write an executable `claude` wrapper in `shim_dir` pointing at `src.llm_agent`.
 
