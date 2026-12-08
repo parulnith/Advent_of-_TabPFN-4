@@ -1,29 +1,30 @@
-# Autofit Discord Bot (Free Gemini + TabPFN-4)
+# Autofit Discord Bot
 
-Run **Prior Labs Autofit** directly in Discord—**no Claude Code or Anthropic API key required**.
-
-Drop a CSV (or pull one from Kaggle), watch live experiments in a thread, steer Autofit with plain replies, open the live HTML report in one click, and run predictions right in chat.
+Run **Prior Labs Autofit** directly inside Discord. Upload a CSV file (or pull one straight from Kaggle), watch experiments run in a thread, steer them, view reports, and get predictions—without opening a terminal.
 
 ---
 
-## What You Can Do in Discord
+## Why Discord?
 
-- **`/autofit`** — Upload a CSV (plus optional lookup table) → profiles columns, flags leaks, opens a thread, and starts Autofit.
-- **`/kaggle`** — Pull any Kaggle dataset (`owner/slug`) or competition directly into Discord (no 10 MB upload limit), with automatic 80/20 holdout splitting.
-- **Steer & review live** — Reply `steer: <idea>` in the thread, or turn on Review Mode for **`[Approve]` `[Edit]` `[Skip]`** buttons.
-- **View & share reports** — Click **`🌐 Live Report`** / **`🌐 Open Full HTML Report`**, browse the inline 3-panel chart + 5-tab **`/report`** viewer, or click **`📄 Download Shareable Report`** (`/summary`) for a self-contained HTML + Markdown summary anyone can read, copy, or print to PDF.
-- **Use the model right away** — Reply `predict` for `predictions.csv` + **Top-5 High-Risk Alerts**, reply `score` for unseen test evaluation, or run `/compare` on two sessions.
-
----
-
-## Autofit Interface Used
-
-- **`autofit.session.control`** (Python session controller driving unmodified `PriorLabs/autofit`).
-- **`src/llm_agent.py`** — Zero-fork `claude` CLI shim running Autofit's agent loop on **Google Gemini 2.5 Flash (free tier)** or any OpenAI-compatible API, while keeping Autofit's own steering hooks.
+The native **Claude Code plugin** is more detailed and lets you chat freely in natural language. This Discord bot is **not** meant to replace it—instead, it is a quick, lightweight way to:
+- **Test a file right away** in chat without setting up a notebook or terminal.
+- **Collaborate with teammates** (even non-technical ones) in a single thread per model.
+- **Pull Kaggle datasets and competitions directly**, which also avoids Discord's 10 MB file upload limit.
 
 ---
 
-## Quick Start
+## Features & Slash Commands
+
+- **`/autofit`** — Upload a CSV file. The bot checks the columns, drops ID/constant columns, opens a new thread, and starts Autofit.
+- **`/kaggle`** — Pull any **Kaggle dataset** (`owner/dataset-name`) or **Kaggle competition** (`competition-name`) directly into Discord. Datasets are automatically split 80/20 so you can score on unseen data right away.
+- **Live Scoreboard & Steering** — One pinned message updates as experiments finish. Reply `steer: <your idea>` in the thread to guide the next experiment.
+- **Review Mode** — Optional **Approve / Edit / Skip** buttons before each experiment runs.
+- **Reports** — Click **Live Report** or **Open Full HTML Report**, browse **`/report`** directly inside Discord, or use **`/summary`** to download a clean HTML/Markdown report anyone can read.
+- **Predictions & Compare** — Reply `predict` to get a predictions CSV + Top-5 highest-risk rows, reply `score` to test on held-out data, or run **`/compare`** to compare two sessions side by side.
+
+---
+
+## How to Run It
 
 ### 1. Install
 ```bash
@@ -31,30 +32,44 @@ uv sync
 cp .env.example .env
 ```
 
-### 2. Add Keys to `.env`
+### 2. Add Your Keys to `.env`
 ```dotenv
-DISCORD_BOT_TOKEN=...     # Discord Developer Portal (enable Message Content Intent)
-DISCORD_GUILD_ID=...      # Optional: instant slash-command sync
-TABPFN_TOKEN=...          # https://platform.priorlabs.ai/account/api-keys
-GEMINI_API_KEY=...        # Free: https://aistudio.google.com/apikey
-KAGGLE_USERNAME=...       # Optional: for /kaggle (or KAGGLE_API_TOKEN)
+DISCORD_BOT_TOKEN=...     # From Discord Developer Portal (enable Message Content Intent)
+DISCORD_GUILD_ID=...      # Optional: makes slash commands appear right away
+TABPFN_TOKEN=...          # From https://platform.priorlabs.ai/account/api-keys
+
+# Choose your LLM key (Claude or Gemini):
+ANTHROPIC_API_KEY=...     # If using Claude (set AUTOFIT_PROVIDER=claude)
+# GEMINI_API_KEY=...      # Or use a free Gemini key (set AUTOFIT_PROVIDER=gemini)
+
+# Optional (for /kaggle):
+KAGGLE_USERNAME=...
 KAGGLE_KEY=...
 ```
 
-### 3. Run
+### 3. Start the Bot
 ```bash
-# Live Discord bot on Free Gemini + TabPFN-4
-uv run python -m src.main --provider gemini --model gemini-2.5-flash
+# With Claude
+uv run python -m src.main --provider claude
 
-# Local preview with zero API calls
-uv run python -m src.main --mock --step-interval 4
+# Or with Gemini
+uv run python -m src.main --provider gemini
+
+# Or test the Discord buttons locally without any API keys
+uv run python -m src.main --mock
 ```
 
 ---
 
-## Sample Report & Notes
+## Interface Used & Sample Report
 
-- **Example live Gemini + TabPFN-4 session report:** [`examples/autofit-report-021758-gemini.html`](examples/autofit-report-021758-gemini.html)
-- **Discord trade-offs:** Discord caps embed diffs at 4,096 chars, won't render `.html` inline, and caps uploads at 10 MB—solved here with trimmed diffs + clickable Live Report links, inline PNG + 5-tab `/report`, and `/kaggle`.
-- **Full write-up (including where Discord fits vs. the Claude Code plugin):** [`writeup/WRITEUP.md`](writeup/WRITEUP.md)
-- **Porting details:** [`writeup/PORTING_NOTES.md`](writeup/PORTING_NOTES.md)
+- **Autofit interface:** Python session controller (`autofit.session.control`) driving `PriorLabs/autofit`.
+- **Example Autofit session report:** [`examples/autofit-report-021758-gemini.html`](examples/autofit-report-021758-gemini.html)
+
+---
+
+## Limitations to Know
+
+- **Not as conversational as the Claude plugin:** In Discord, you use slash commands (`/autofit`, `/kaggle`, `/report`, `/compare`) and simple replies (`steer:`, `predict`, `score`) instead of open-ended chat.
+- **Discord character limit:** Discord limits embed messages to 4,096 characters, so long code diffs are shortened in chat (the full diff is always available in the HTML report).
+- **No inline HTML preview:** Discord doesn't display `.html` files directly, so the bot adds an inline chart, a clickable report link, and a tabbed `/report` view.
