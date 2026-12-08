@@ -2,42 +2,52 @@
 
 This is my *Track B* submission for Prior Labs' **Impress the Grandmaster** challenge.
 
-I built an **Autofit Discord Bot** on top of Autofit's Python session controller (`autofit.session.control`) so you can run **Autofit** directly inside Discord. It can :
-
-
----
-
-## Why Discord?
-
-While the native **Claude Code plugin** is great for deep solo work in a terminal, a Discord bot makes it super fast to:
-- **Drop a CSV and test an idea right away** without opening a notebook or terminal.
-- **Collaborate with teammates** (even non-technical ones) in one thread per model.
-- **Pull Kaggle datasets and competitions directly** without hitting Discord's 10 MB file upload limit.
+I built an **Autofit Discord Bot** on top of Autofit's Python session controller (`autofit.session.control`) so you can run **Autofit** directly inside Discord. You drop a CSV (or pull one from Kaggle), watch experiments run in a thread, steer or approve them in chat, view reports without leaving Discord, and run predictions right away.
 
 ---
 
-## Features & Slash Commands
+## What's Added Beyond the Original Autofit Plugin
 
-### 1. Starting a Session
-- **`/autofit`** — Upload a CSV file (and an optional second lookup CSV). The bot profiles the table, drops ID/constant columns, warns about potential leakage, opens a dedicated thread, and gives you **Start Autofit** or **Start with Review Mode** buttons.
-- **`/kaggle`** — Pull any **Kaggle dataset** (`owner/dataset-name`) or **Kaggle competition** (`competition-name`) directly into Discord—no manual download and no 10 MB upload limit. For Kaggle datasets, it automatically creates an 80/20 holdout split so you can score on unseen data right away.
+- **Direct Kaggle imports (`/kaggle`):** Pull Kaggle datasets (`owner/dataset-name`) or competitions directly into Discord without hitting Discord's 10 MB upload limit. Datasets are automatically split 80/20 so you can score on unseen rows right away.
+- **Side-by-side session comparison (`/compare`):** Compare two Autofit runs (for example, unsteered vs. steered) directly in chat.
+- **Pre-flight data checks:** Before starting a run, the bot profiles the CSV, drops obvious ID/constant columns, and warns about potential leakage.
+- **In-Discord reports & shareable summaries (`/report`, `/summary`):** Because Discord doesn't render `.html` files inline, the bot adds an inline 3-panel chart, a 5-tab report view, a clickable link to the live/full HTML report, and a clean downloadable HTML/Markdown summary you can share with others.
+- **Top-5 high-risk alerts on `/predict`:** Along with `predictions.csv`, the bot highlights the top 5 highest-scoring rows right in the thread.
+- **Works with Claude or Gemini:** Supports native Claude (`--provider claude`) as well as Gemini (`--provider gemini`), plus a `--mock` mode to test the Discord flow without API keys.
 
-### 2. Watching, Steering & Reviewing Live
-- **Pinned Live Scoreboard** — One message updates automatically as experiments run, with buttons to **Pause/Resume**, toggle **Review Mode**, view the **Latest Diff**, **Stop**, or click **Live Report** to open Autofit's live page in your browser.
-- **Live Steering (`steer: ...`)** — Reply `steer: <your idea>` right inside the thread to guide the next experiment.
-- **Review Mode** — Pauses before each experiment with the code diff and **Approve / Edit / Skip** buttons right in Discord.
+---
 
-### 3. Inspecting, Comparing & Sharing Results
-- **`/report`** *(or reply `report`)* — Shows an inline 3-panel chart, a clickable **Open Full HTML Report** button, and 5 interactive tabs right inside Discord (`Overview`, `Experiments`, `Ensemble`, `Winning Diff`, `What Failed`).
-- **`/summary`** *(or reply `summary`)* — Downloads a clean, shareable HTML + Markdown report (with *Copy Markdown* and *Print / Save as PDF*) that anyone can read.
-- **`/diff`** — Shows the code diff for any experiment.
-- **`/compare`** — Compares two sessions side by side (great for unsteered vs. steered runs).
-- **`/continue`** — Extends a finished session with more experiments and optional notes.
+## Why a Discord Bot Is Useful
 
-### 4. Using the Trained Model & Utilities
-- **`/predict`** *(or reply `predict` with a CSV)* — Generates `predictions.csv` plus a **Top-5 High-Risk Alerts** card right in the thread.
-- **`/score`** *(or reply `score` with a labeled test CSV)* — Compares the final Autofit model against plain TabPFN on unseen rows.
-- **`/sessions`** & **`/doctor`** — Lists recent sessions and checks that your TabPFN and bot setup are healthy.
+This is **not** meant to replace the native Claude Code plugin—the plugin is much better if you want to chat freely in natural language or do deeper work in a terminal.
+
+Instead, a Discord bot is useful when you want to:
+- **Quickly test a file** right in chat without opening a notebook or terminal.
+- **Collaborate with teammates** (including non-technical folks) in one thread per model, where anyone can watch progress, steer with domain ideas, and read a clean summary.
+- **Pull public Kaggle datasets** directly for fast prototyping without downloading and uploading files.
+
+---
+
+## Slash Commands & Features
+
+### Starting a Run
+- **`/autofit`** — Upload a CSV (plus an optional second lookup CSV) to profile columns, open a thread, and start Autofit (autonomous or with Review Mode).
+- **`/kaggle`** — Pull a Kaggle dataset or competition directly into a new thread.
+
+### Watching, Steering & Reviewing Live
+- **Pinned Live Scoreboard** — One message updates automatically as experiments run, with buttons to **Pause/Resume**, toggle **Review Mode**, view the **Latest Diff**, **Stop**, or open the **Live Report** link.
+- **`steer: <your idea>`** — Reply in the thread anytime to guide the next experiment.
+- **Review Mode** — Pauses before each experiment with the code diff and **Approve / Edit / Skip** buttons.
+
+### Reports, Predictions & Utilities
+- **`/report`** *(or reply `report`)* — Inline chart, 5-tab report view (`Overview`, `Experiments`, `Ensemble`, `Winning Diff`, `What Failed`), and clickable **Open Full HTML Report** button.
+- **`/summary`** *(or reply `summary`)* — Download a clean HTML + Markdown session summary (with *Copy Markdown* and *Print / Save as PDF*).
+- **`/diff`** — View the code diff for any experiment.
+- **`/compare`** — Compare two sessions side by side.
+- **`/continue`** — Run more experiments on an existing session.
+- **`/predict`** *(or reply `predict`)* — Get `predictions.csv` + Top-5 highest-risk rows.
+- **`/score`** *(or reply `score`)* — Evaluate the model against plain TabPFN on a labeled test CSV.
+- **`/sessions`** & **`/doctor`** — List recent sessions and check setup health.
 
 ---
 
@@ -72,14 +82,14 @@ uv run python -m src.main --provider claude
 # Or with Gemini
 uv run python -m src.main --provider gemini
 
-# Or test the Discord UX locally without any API keys
+# Or test locally without any API keys
 uv run python -m src.main --mock
 ```
 
 ---
 
-## Limitations
+## Sample Report & Limitations
 
-- **Not a full replacement for the Claude plugin:** In Discord, you use slash commands and short replies (`steer:`, `predict`, `score`) instead of open-ended natural-language chat.
-- **Discord character limit:** Discord limits embed messages to 4,096 characters, so long code diffs are shortened in chat (the full diff is always available in the HTML report).
-- **No inline HTML preview:** Discord doesn't display `.html` files directly, so the bot adds an inline chart, a clickable report link, and the tabbed `/report` view.
+- **Sample Autofit session report:** [`examples/autofit-report-021758-gemini.html`](examples/autofit-report-021758-gemini.html)
+- **Slash commands only:** Unlike the Claude plugin, you use slash commands and short replies (`steer:`, `predict`, `score`) instead of open-ended chat.
+- **Discord character limit:** Discord caps embed descriptions at 4,096 characters, so long code diffs are shortened in chat (the full diff is always in the HTML report).
