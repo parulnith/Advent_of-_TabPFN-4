@@ -1,8 +1,9 @@
 # Autofit Discord Bot
 
-This is my Track B submission for Prior Labs' **Impress the Grandmaster** challenge.
+This is my *Track B* submission for Prior Labs' **Impress the Grandmaster** challenge.
 
-I built the **Autofit Discord Bot** on top of Autofit's Python session controller (`autofit.session.control`) so you can run **TabPFN-4** and **Autofit** directly inside Discord.
+I built an **Autofit Discord Bot** on top of Autofit's Python session controller (`autofit.session.control`) so you can run **Autofit** directly inside Discord. It can :
+
 
 ---
 
@@ -77,9 +78,8 @@ uv run python -m src.main --mock
 
 ---
 
-## Sample Report & Honest Limitations
+## Limitations
 
-- **Example Autofit session report:** [`examples/autofit-report-021758-gemini.html`](examples/autofit-report-021758-gemini.html)
 - **Not a full replacement for the Claude plugin:** In Discord, you use slash commands and short replies (`steer:`, `predict`, `score`) instead of open-ended natural-language chat.
 - **Discord character limit:** Discord limits embed messages to 4,096 characters, so long code diffs are shortened in chat (the full diff is always available in the HTML report).
 - **No inline HTML preview:** Discord doesn't display `.html` files directly, so the bot adds an inline chart, a clickable report link, and the tabbed `/report` view.
