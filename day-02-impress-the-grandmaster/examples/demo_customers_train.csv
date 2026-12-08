@@ -1,0 +1,1201 @@
+customer_id,signup_date,tenure_months,contract_type,plan_tier,monthly_charges,total_spend,cancellation_reason,churn
+CUST-10000,2024-11-14,24,Month-to-month,Basic,136.91,3379.51,,0
+CUST-10001,2024-05-14,31,Month-to-month,Basic,127.74,3869.26,,0
+CUST-10002,2022-03-11,57,Two year,Basic,57.33,3500.39,,0
+CUST-10003,2026-07-31,4,Month-to-month,Basic,142.17,562.96,Poor support,1
+CUST-10004,2023-08-04,40,Month-to-month,Enterprise,142.13,5281.89,,0
+CUST-10005,2022-04-09,56,Two year,Basic,142.53,8007.26,Switched competitor,1
+CUST-10006,2025-01-16,22,One year,Basic,74.3,1678.73,Too expensive,1
+CUST-10007,2026-03-20,8,Month-to-month,Basic,71.26,544.46,Poor support,1
+CUST-10008,2024-06-17,29,Two year,Enterprise,85.71,2301.94,,0
+CUST-10009,2022-09-01,51,Month-to-month,Basic,92.6,4967.75,,0
+CUST-10010,2025-12-21,11,Month-to-month,Pro,30.29,352.71,,0
+CUST-10011,2025-02-01,22,Month-to-month,Basic,51.82,1057.76,,0
+CUST-10012,2023-08-27,39,Month-to-month,Basic,72.63,3041.51,Switched competitor,1
+CUST-10013,2022-08-04,52,Month-to-month,Pro,102.9,5472.62,,0
+CUST-10014,2023-05-17,43,Month-to-month,Pro,79.19,3201.39,,0
+CUST-10015,2024-09-18,26,Month-to-month,Basic,49.0,1184.45,,0
+CUST-10016,2024-07-04,29,Month-to-month,Pro,60.8,1881.4,,0
+CUST-10017,2025-12-01,12,Month-to-month,Pro,42.14,515.47,Poor support,1
+CUST-10018,2024-08-20,27,One year,Basic,81.35,2357.56,,0
+CUST-10019,2025-11-12,12,Month-to-month,Basic,34.07,394.34,,0
+CUST-10020,2022-02-16,58,Month-to-month,Basic,134.24,7528.22,Poor support,1
+CUST-10021,2023-03-29,44,Month-to-month,Basic,141.67,5965.28,Switched competitor,1
+CUST-10022,2026-07-18,4,Month-to-month,Basic,87.27,341.97,,0
+CUST-10023,2026-10-21,1,Month-to-month,Basic,103.7,105.56,Too expensive,1
+CUST-10024,2024-04-26,31,Month-to-month,Pro,123.63,4082.36,,0
+CUST-10025,2025-02-19,21,Two year,Basic,105.27,2085.73,,0
+CUST-10026,2024-06-14,30,Month-to-month,Basic,101.84,3123.3,,0
+CUST-10027,2025-06-13,17,Month-to-month,Pro,41.56,672.26,Switched competitor,1
+CUST-10028,2023-03-15,45,Month-to-month,Basic,140.63,5923.25,,0
+CUST-10029,2024-07-17,28,Two year,Pro,139.57,4021.7,,0
+CUST-10030,2024-05-23,30,Two year,Pro,96.84,2692.16,,0
+CUST-10031,2024-10-27,25,Two year,Basic,66.28,1578.81,,0
+CUST-10032,2023-01-10,47,Two year,Pro,112.82,4975.31,,0
+CUST-10033,2025-11-25,12,Two year,Basic,124.15,1485.73,Too expensive,1
+CUST-10034,2026-06-10,5,One year,Pro,84.96,403.67,Too expensive,1
+CUST-10035,2024-07-24,28,Two year,Pro,145.75,4148.93,,0
+CUST-10036,2023-02-06,46,One year,Basic,82.78,3706.69,,0
+CUST-10037,2022-12-30,47,Month-to-month,Basic,101.27,5038.25,,0
+CUST-10038,2022-02-08,58,Month-to-month,Enterprise,86.14,5097.76,Switched competitor,1
+CUST-10039,2026-07-13,4,Month-to-month,Basic,125.13,539.31,,0
+CUST-10040,2023-04-14,44,Month-to-month,Pro,50.92,2376.07,,0
+CUST-10041,2025-05-25,18,One year,Pro,79.08,1512.8,,0
+CUST-10042,2023-06-09,42,One year,Basic,99.12,4202.41,,0
+CUST-10043,2023-04-03,44,Two year,Pro,74.66,3509.69,,0
+CUST-10044,2025-08-13,15,Month-to-month,Pro,83.07,1189.34,,0
+CUST-10045,2023-05-25,42,Month-to-month,Enterprise,63.64,2635.25,,0
+CUST-10046,2024-11-25,24,One year,Basic,77.89,1825.42,Poor support,1
+CUST-10047,2023-06-13,42,Month-to-month,Basic,121.12,4753.42,,0
+CUST-10048,2026-02-11,9,Month-to-month,Basic,135.89,1237.83,,0
+CUST-10049,2022-10-22,50,Month-to-month,Basic,79.53,4232.42,,0
+CUST-10050,2023-12-11,36,Month-to-month,Pro,92.65,3374.4,,0
+CUST-10051,2026-04-20,7,Month-to-month,Basic,112.94,774.6,Too expensive,1
+CUST-10052,2024-05-22,30,One year,Basic,100.36,3087.82,Too expensive,1
+CUST-10053,2024-08-26,27,Month-to-month,Pro,110.98,2852.92,Poor support,1
+CUST-10054,2023-03-08,45,Month-to-month,Basic,138.95,6676.24,,0
+CUST-10055,2023-05-09,43,Two year,Basic,130.16,5856.21,,0
+CUST-10056,2024-03-15,33,Two year,Pro,115.34,3981.72,Switched competitor,1
+CUST-10057,2024-03-09,33,Month-to-month,Pro,121.26,3683.74,,0
+CUST-10058,2025-04-23,19,Two year,Basic,139.68,2803.48,,0
+CUST-10059,2024-08-11,28,Month-to-month,Pro,124.9,3628.07,,0
+CUST-10060,2026-08-26,3,Month-to-month,Pro,136.43,441.32,Too expensive,1
+CUST-10061,2024-08-04,28,Month-to-month,Pro,129.48,3366.15,,0
+CUST-10062,2023-11-10,37,One year,Basic,34.62,1209.53,,0
+CUST-10063,2022-03-05,57,Month-to-month,Basic,90.98,4932.46,,0
+CUST-10064,2023-11-04,37,Month-to-month,Basic,79.57,3062.29,,0
+CUST-10065,2023-04-16,44,Month-to-month,Basic,49.27,2270.47,Poor support,1
+CUST-10066,2025-05-09,19,Month-to-month,Pro,79.82,1491.39,,0
+CUST-10067,2026-08-25,3,Month-to-month,Pro,138.05,384.15,Switched competitor,1
+CUST-10068,2024-02-19,33,Month-to-month,Pro,91.88,3169.55,Too expensive,1
+CUST-10069,2026-04-26,7,Month-to-month,Basic,136.81,997.09,,0
+CUST-10070,2026-06-25,5,Month-to-month,Pro,89.32,426.15,,0
+CUST-10071,2024-06-14,30,Month-to-month,Basic,133.06,3993.58,Poor support,1
+CUST-10072,2024-05-10,31,One year,Basic,102.49,3241.47,,0
+CUST-10073,2026-02-25,9,One year,Basic,76.32,640.28,,0
+CUST-10074,2024-11-05,25,One year,Basic,54.03,1250.98,,0
+CUST-10075,2024-04-19,31,Two year,Pro,116.28,3720.39,,0
+CUST-10076,2022-07-28,52,Two year,Basic,103.69,5239.86,,0
+CUST-10077,2026-07-03,5,Month-to-month,Basic,102.3,537.14,Too expensive,1
+CUST-10078,2022-08-17,52,Month-to-month,Basic,48.44,2673.4,,0
+CUST-10079,2022-12-27,47,One year,Pro,61.16,2763.45,,0
+CUST-10080,2025-03-24,20,One year,Basic,105.4,2101.82,,0
+CUST-10081,2023-06-05,42,Month-to-month,Pro,147.75,6020.37,,0
+CUST-10082,2025-04-23,19,Two year,Basic,116.49,2128.57,,0
+CUST-10083,2025-06-02,18,One year,Basic,114.32,2168.87,,0
+CUST-10084,2026-08-27,3,Month-to-month,Enterprise,89.33,253.17,,0
+CUST-10085,2023-01-07,47,Month-to-month,Pro,67.47,3171.74,Switched competitor,1
+CUST-10086,2024-12-06,24,One year,Basic,40.43,1033.86,,0
+CUST-10087,2022-02-11,58,One year,Pro,91.49,4946.61,Poor support,1
+CUST-10088,2022-01-16,59,Month-to-month,Pro,36.65,2182.2,Poor support,1
+CUST-10089,2022-05-07,55,Two year,Basic,100.14,5350.49,,0
+CUST-10090,2025-06-05,18,Two year,Basic,83.2,1440.89,,0
+CUST-10091,2026-02-18,9,Two year,Basic,92.06,879.34,,0
+CUST-10092,2025-12-24,11,Month-to-month,Basic,33.25,383.52,,0
+CUST-10093,2025-10-26,13,Month-to-month,Basic,46.26,604.75,Poor support,1
+CUST-10094,2024-02-12,34,Month-to-month,Basic,85.8,3140.89,,0
+CUST-10095,2023-07-28,40,One year,Basic,119.86,4466.91,,0
+CUST-10096,2023-12-03,36,One year,Pro,52.63,1773.73,,0
+CUST-10097,2024-04-25,31,Month-to-month,Pro,52.01,1628.74,,0
+CUST-10098,2023-11-29,36,Month-to-month,Enterprise,47.79,1774.21,,0
+CUST-10099,2026-04-11,7,Month-to-month,Basic,39.82,269.57,,0
+CUST-10100,2022-03-10,57,Month-to-month,Basic,94.3,5619.19,,0
+CUST-10101,2022-02-09,58,Month-to-month,Basic,114.11,6737.74,,0
+CUST-10102,2023-08-31,39,Month-to-month,Pro,95.34,3755.51,,0
+CUST-10103,2022-09-26,50,One year,Basic,100.19,5327.09,,0
+CUST-10104,2026-05-30,6,Month-to-month,Basic,82.33,470.59,,0
+CUST-10105,2024-04-01,32,Two year,Basic,88.99,2785.17,,0
+CUST-10106,2022-07-04,53,Two year,Basic,93.35,5026.32,,0
+CUST-10107,2022-01-16,59,Month-to-month,Pro,89.69,5707.39,,0
+CUST-10108,2022-10-18,50,One year,Basic,78.71,3952.29,,0
+CUST-10109,2022-06-25,54,One year,Pro,78.86,3937.81,,0
+CUST-10110,2026-10-15,1,One year,Basic,106.68,104.56,Too expensive,1
+CUST-10111,2025-12-22,11,Month-to-month,Pro,126.82,1324.1,,0
+CUST-10112,2024-08-31,27,One year,Basic,92.03,2381.84,,0
+CUST-10113,2022-02-25,58,Month-to-month,Basic,53.53,3135.28,,0
+CUST-10114,2025-07-17,16,Two year,Basic,120.5,1844.91,,0
+CUST-10115,2025-05-27,18,Month-to-month,Pro,38.42,730.68,Switched competitor,1
+CUST-10116,2025-10-28,13,One year,Basic,66.79,868.67,,0
+CUST-10117,2024-09-20,26,One year,Basic,41.91,1108.17,,0
+CUST-10118,2023-08-11,40,Month-to-month,Pro,77.41,3277.68,Poor support,1
+CUST-10119,2023-01-10,47,One year,Basic,121.75,6040.02,,0
+CUST-10120,2023-03-02,45,Month-to-month,Pro,40.65,1782.96,,0
+CUST-10121,2026-07-19,4,Two year,Pro,32.3,133.8,Switched competitor,1
+CUST-10122,2026-05-08,6,Month-to-month,Basic,29.68,175.49,,0
+CUST-10123,2022-04-08,56,Month-to-month,Pro,111.61,6165.02,,0
+CUST-10124,2023-01-04,47,One year,Pro,77.56,3424.01,,0
+CUST-10125,2022-11-19,49,One year,Enterprise,84.33,4329.74,,0
+CUST-10126,2026-05-22,6,Month-to-month,Enterprise,110.84,614.79,Switched competitor,1
+CUST-10127,2022-02-25,58,Month-to-month,Basic,147.48,8025.76,,0
+CUST-10128,2023-07-09,41,Month-to-month,Pro,57.71,2438.44,Poor support,1
+CUST-10129,2022-05-19,55,Month-to-month,Pro,35.06,1854.24,,0
+CUST-10130,2025-05-19,18,Month-to-month,Basic,88.21,1546.74,,0
+CUST-10131,2025-06-07,18,Two year,Basic,91.03,1678.36,,0
+CUST-10132,2022-06-16,54,Month-to-month,Pro,78.36,4386.54,,0
+CUST-10133,2024-12-08,24,Two year,Basic,124.8,3080.9,,0
+CUST-10134,2022-11-03,49,One year,Pro,63.87,3138.2,,0
+CUST-10135,2024-08-27,27,Month-to-month,Enterprise,115.35,3267.8,,0
+CUST-10136,2023-04-19,44,Month-to-month,Basic,38.58,1663.27,,0
+CUST-10137,2026-10-05,1,One year,Basic,70.3,74.84,Poor support,1
+CUST-10138,2024-05-25,30,Month-to-month,Enterprise,142.93,4503.58,,0
+CUST-10139,2023-07-11,41,Month-to-month,Pro,49.18,2034.99,,0
+CUST-10140,2024-10-22,25,Two year,Pro,147.81,3535.59,,0
+CUST-10141,2026-10-08,1,Month-to-month,Pro,36.94,39.66,,0
+CUST-10142,2025-09-22,14,Two year,Pro,143.95,2028.63,,0
+CUST-10143,2025-06-09,18,Month-to-month,Enterprise,47.53,885.49,,0
+CUST-10144,2023-07-24,40,Month-to-month,Basic,67.61,2795.77,Switched competitor,1
+CUST-10145,2024-09-11,27,One year,Basic,65.48,1755.35,,0
+CUST-10146,2024-04-28,31,Month-to-month,Enterprise,100.35,3350.28,,0
+CUST-10147,2025-12-22,11,Month-to-month,Pro,96.45,998.0,,0
+CUST-10148,2026-10-23,1,Two year,Pro,125.68,134.72,Too expensive,1
+CUST-10149,2023-01-17,47,Two year,Pro,140.0,7064.81,,0
+CUST-10150,2023-11-06,37,Month-to-month,Basic,71.79,2725.21,,0
+CUST-10151,2024-01-30,34,One year,Pro,57.46,2011.16,Poor support,1
+CUST-10152,2024-11-20,24,One year,Pro,97.35,2167.75,,0
+CUST-10153,2024-02-07,34,One year,Basic,104.71,3295.51,,0
+CUST-10154,2023-07-06,41,One year,Basic,78.95,3152.92,,0
+CUST-10155,2023-11-01,37,One year,Basic,90.5,3418.92,,0
+CUST-10156,2023-03-18,45,Month-to-month,Basic,136.81,6230.7,,0
+CUST-10157,2024-06-12,30,Month-to-month,Basic,62.21,1977.24,,0
+CUST-10158,2026-03-30,8,One year,Pro,118.55,1006.84,,0
+CUST-10159,2023-12-16,36,Month-to-month,Pro,47.93,1794.29,,0
+CUST-10160,2025-05-02,19,One year,Pro,141.1,2573.97,,0
+CUST-10161,2023-11-16,37,Month-to-month,Pro,112.98,4033.0,Too expensive,1
+CUST-10162,2026-02-26,9,One year,Pro,32.13,278.7,,0
+CUST-10163,2025-10-16,13,Two year,Basic,103.3,1448.34,,0
+CUST-10164,2022-03-16,57,Two year,Pro,140.1,8008.25,Poor support,1
+CUST-10165,2026-02-20,9,Month-to-month,Basic,67.45,584.35,,0
+CUST-10166,2024-03-02,33,Month-to-month,Basic,88.42,2874.95,,0
+CUST-10167,2024-09-21,26,Month-to-month,Basic,92.74,2388.85,,0
+CUST-10168,2025-06-01,18,Month-to-month,Basic,71.62,1245.38,,0
+CUST-10169,2022-05-30,54,Month-to-month,Basic,130.63,6883.49,,0
+CUST-10170,2023-01-16,47,Month-to-month,Basic,87.12,4071.37,Too expensive,1
+CUST-10171,2022-01-05,59,Two year,Basic,133.23,7261.68,,0
+CUST-10172,2025-02-20,21,One year,Basic,82.0,1750.3,,0
+CUST-10173,2022-04-11,56,Month-to-month,Basic,60.38,3170.97,,0
+CUST-10174,2026-02-20,9,Month-to-month,Enterprise,39.37,379.6,,0
+CUST-10175,2022-02-15,58,Month-to-month,Enterprise,95.98,5754.59,,0
+CUST-10176,2024-04-24,31,Month-to-month,Enterprise,40.42,1197.25,,0
+CUST-10177,2025-12-13,11,One year,Pro,47.22,482.69,,0
+CUST-10178,2024-09-29,26,Two year,Basic,39.99,962.78,,0
+CUST-10179,2025-12-16,11,One year,Pro,74.34,771.96,,0
+CUST-10180,2026-02-19,9,Month-to-month,Basic,44.37,408.29,Switched competitor,1
+CUST-10181,2024-09-17,26,Month-to-month,Basic,91.66,2333.47,,0
+CUST-10182,2024-04-02,32,Month-to-month,Basic,63.08,2167.87,,0
+CUST-10183,2023-01-16,47,Two year,Pro,46.61,2150.85,,0
+CUST-10184,2026-07-12,4,Two year,Basic,130.71,489.36,Too expensive,1
+CUST-10185,2026-05-12,6,One year,Pro,75.72,439.21,,0
+CUST-10186,2024-11-26,24,One year,Enterprise,105.77,2625.01,,0
+CUST-10187,2023-04-26,43,Two year,Pro,81.53,3587.32,,0
+CUST-10188,2023-05-06,43,Two year,Pro,141.76,5684.5,,0
+CUST-10189,2025-02-21,21,Month-to-month,Pro,101.92,1995.05,,0
+CUST-10190,2022-08-03,52,Two year,Pro,93.51,4477.46,,0
+CUST-10191,2026-02-02,10,Two year,Pro,42.18,398.39,Poor support,1
+CUST-10192,2025-05-06,19,One year,Pro,75.48,1373.83,,0
+CUST-10193,2022-06-05,54,Month-to-month,Pro,144.41,7809.28,,0
+CUST-10194,2026-09-10,2,Month-to-month,Basic,94.62,178.83,Switched competitor,1
+CUST-10195,2023-07-12,41,Month-to-month,Pro,93.69,3860.91,Switched competitor,1
+CUST-10196,2022-04-30,55,Month-to-month,Basic,85.19,5001.77,,0
+CUST-10197,2022-08-13,52,One year,Basic,107.55,5237.23,,0
+CUST-10198,2023-11-01,37,Two year,Basic,99.89,3802.7,Poor support,1
+CUST-10199,2026-02-12,9,Month-to-month,Enterprise,128.25,1134.99,,0
+CUST-10200,2026-01-21,10,One year,Pro,31.17,292.2,,0
+CUST-10201,2024-11-07,25,Two year,Basic,138.27,3235.27,Too expensive,1
+CUST-10202,2024-05-21,30,Two year,Basic,65.61,1931.96,,0
+CUST-10203,2022-11-09,49,Month-to-month,Pro,36.22,1916.59,,0
+CUST-10204,2024-02-14,34,Month-to-month,Basic,64.39,2273.95,Switched competitor,1
+CUST-10205,2025-04-14,19,One year,Pro,136.14,2666.55,,0
+CUST-10206,2026-05-18,6,Month-to-month,Basic,119.04,684.14,,0
+CUST-10207,2022-02-04,58,One year,Basic,65.9,3869.98,,0
+CUST-10208,2023-01-17,47,Month-to-month,Basic,92.12,4021.93,,0
+CUST-10209,2023-01-14,47,One year,Pro,86.15,4138.47,,0
+CUST-10210,2023-07-20,41,Month-to-month,Enterprise,145.47,6032.89,,0
+CUST-10211,2023-09-01,39,Month-to-month,Basic,76.82,3068.91,,0
+CUST-10212,2026-04-20,7,Two year,Enterprise,59.95,425.36,,0
+CUST-10213,2023-06-18,42,One year,Pro,53.92,2239.63,,0
+CUST-10214,2024-05-14,31,Month-to-month,Basic,127.2,3901.61,,0
+CUST-10215,2022-06-25,54,Month-to-month,Basic,32.94,1673.3,,0
+CUST-10216,2025-08-18,15,Month-to-month,Basic,103.97,1546.83,,0
+CUST-10217,2024-10-11,26,Month-to-month,Basic,145.79,3685.09,,0
+CUST-10218,2025-11-15,12,One year,Basic,67.03,841.27,,0
+CUST-10219,2026-08-22,3,Month-to-month,Enterprise,99.83,290.2,,0
+CUST-10220,2026-08-23,3,Month-to-month,Pro,52.7,163.93,Too expensive,1
+CUST-10221,2023-04-14,44,Two year,Basic,136.3,5993.92,,0
+CUST-10222,2025-06-20,17,Month-to-month,Pro,85.18,1469.25,,0
+CUST-10223,2024-08-27,27,Month-to-month,Enterprise,125.92,3392.5,Too expensive,1
+CUST-10224,2023-06-18,42,Month-to-month,Pro,64.54,2925.85,Switched competitor,1
+CUST-10225,2023-01-27,46,Month-to-month,Basic,137.05,6530.04,Switched competitor,1
+CUST-10226,2025-12-01,12,One year,Enterprise,50.55,572.35,,0
+CUST-10227,2022-04-08,56,One year,Basic,86.06,4638.45,,0
+CUST-10228,2026-09-25,2,Month-to-month,Basic,142.19,270.7,Too expensive,1
+CUST-10229,2023-09-04,39,One year,Basic,114.91,4661.92,,0
+CUST-10230,2024-01-20,34,Month-to-month,Enterprise,114.74,4059.14,,0
+CUST-10231,2024-02-18,33,One year,Basic,49.34,1534.58,,0
+CUST-10232,2025-12-21,11,Month-to-month,Pro,133.65,1501.74,,0
+CUST-10233,2026-05-02,7,One year,Pro,113.54,764.58,,0
+CUST-10234,2026-10-07,1,Two year,Pro,44.24,45.61,,0
+CUST-10235,2022-01-10,59,Month-to-month,Pro,57.95,3241.97,,0
+CUST-10236,2025-09-06,15,Month-to-month,Enterprise,51.18,820.03,,0
+CUST-10237,2024-06-26,29,One year,Pro,71.44,2153.51,,0
+CUST-10238,2026-03-16,8,Month-to-month,Basic,80.67,604.28,,0
+CUST-10239,2023-03-26,44,One year,Enterprise,121.66,5112.06,,0
+CUST-10240,2024-03-25,32,Month-to-month,Pro,100.37,3213.28,,0
+CUST-10241,2026-05-15,6,Month-to-month,Pro,54.87,327.79,Too expensive,1
+CUST-10242,2026-03-21,8,One year,Basic,127.31,980.98,Switched competitor,1
+CUST-10243,2023-05-08,43,Month-to-month,Basic,85.77,3756.01,,0
+CUST-10244,2023-04-05,44,Month-to-month,Pro,92.69,3852.95,,0
+CUST-10245,2024-06-06,30,One year,Basic,109.42,3458.73,Poor support,1
+CUST-10246,2024-07-24,28,One year,Pro,82.16,2481.57,,0
+CUST-10247,2023-09-30,38,One year,Basic,42.23,1503.71,,0
+CUST-10248,2023-07-15,41,One year,Basic,143.6,6117.45,,0
+CUST-10249,2025-05-31,18,Month-to-month,Basic,139.73,2341.16,,0
+CUST-10250,2023-04-30,43,One year,Basic,120.94,5483.29,,0
+CUST-10251,2026-01-16,10,Two year,Basic,49.47,524.83,,0
+CUST-10252,2023-09-18,39,Two year,Basic,141.82,5329.94,Too expensive,1
+CUST-10253,2023-11-08,37,Month-to-month,Enterprise,73.15,2882.51,,0
+CUST-10254,2023-07-08,41,One year,Basic,112.4,4570.89,,0
+CUST-10255,2022-04-14,56,One year,Pro,38.56,2084.09,,0
+CUST-10256,2022-05-04,55,Month-to-month,Basic,76.22,3903.92,Too expensive,1
+CUST-10257,2025-04-17,19,One year,Basic,121.11,2129.2,,0
+CUST-10258,2022-09-06,51,Month-to-month,Enterprise,42.21,2292.99,,0
+CUST-10259,2022-09-12,51,Month-to-month,Basic,98.71,5105.14,,0
+CUST-10260,2022-11-15,49,Two year,Basic,71.46,3733.43,,0
+CUST-10261,2026-01-01,11,Two year,Basic,77.96,830.55,,0
+CUST-10262,2024-06-10,30,Two year,Basic,136.12,4301.53,,0
+CUST-10263,2023-11-05,37,Two year,Basic,55.15,1908.87,,0
+CUST-10264,2026-03-06,9,One year,Pro,102.06,906.61,,0
+CUST-10265,2022-04-10,56,Month-to-month,Pro,41.21,2125.32,,0
+CUST-10266,2025-08-02,16,One year,Basic,56.36,884.13,,0
+CUST-10267,2023-03-17,45,Two year,Pro,125.74,5787.48,,0
+CUST-10268,2024-07-01,29,Two year,Pro,102.03,3153.6,,0
+CUST-10269,2022-05-17,55,Month-to-month,Basic,72.69,3899.53,Poor support,1
+CUST-10270,2024-05-03,31,Month-to-month,Basic,63.92,1842.37,,0
+CUST-10271,2024-02-03,34,One year,Basic,101.21,3388.53,,0
+CUST-10272,2022-09-27,50,One year,Pro,104.01,5139.14,,0
+CUST-10273,2022-01-25,59,Month-to-month,Basic,36.71,2111.52,Too expensive,1
+CUST-10274,2024-08-03,28,Month-to-month,Pro,88.48,2624.94,,0
+CUST-10275,2023-10-27,37,Two year,Basic,94.18,3699.36,,0
+CUST-10276,2025-06-23,17,Two year,Pro,119.09,2125.78,,0
+CUST-10277,2023-06-17,42,One year,Basic,69.45,2947.32,,0
+CUST-10278,2024-09-18,26,Month-to-month,Basic,81.86,1977.16,,0
+CUST-10279,2024-06-05,30,One year,Basic,133.98,4190.75,,0
+CUST-10280,2025-01-22,22,Month-to-month,Pro,147.28,3463.89,,0
+CUST-10281,2022-07-02,53,Month-to-month,Basic,143.09,7622.99,Switched competitor,1
+CUST-10282,2023-02-06,46,Two year,Pro,60.51,2884.41,,0
+CUST-10283,2026-06-01,6,Month-to-month,Basic,129.15,727.92,Poor support,1
+CUST-10284,2024-10-04,26,Two year,Basic,35.5,971.69,,0
+CUST-10285,2025-04-29,19,One year,Pro,93.47,1848.52,,0
+CUST-10286,2023-09-30,38,One year,Basic,114.7,4161.85,,0
+CUST-10287,2026-10-02,2,Month-to-month,Enterprise,66.08,126.09,,0
+CUST-10288,2022-03-19,57,One year,Basic,84.85,4956.83,,0
+CUST-10289,2023-07-26,40,Month-to-month,Basic,117.87,4694.81,,0
+CUST-10290,2026-02-21,9,Two year,Pro,113.05,1052.67,,0
+CUST-10291,2022-08-29,51,One year,Basic,111.17,5723.36,,0
+CUST-10292,2026-02-07,9,Month-to-month,Basic,84.55,798.93,Poor support,1
+CUST-10293,2023-10-28,37,Month-to-month,Basic,32.14,1252.28,Switched competitor,1
+CUST-10294,2023-04-04,44,One year,Basic,117.74,4923.28,,0
+CUST-10295,2026-01-31,10,Month-to-month,Pro,34.45,355.94,,0
+CUST-10296,2024-04-30,31,Month-to-month,Pro,113.73,3415.68,,0
+CUST-10297,2022-03-05,57,One year,Basic,41.2,2415.83,,0
+CUST-10298,2026-10-17,1,Month-to-month,Basic,111.67,107.55,Too expensive,1
+CUST-10299,2024-03-09,33,Month-to-month,Basic,133.85,4426.52,,0
+CUST-10300,2025-03-15,20,Month-to-month,Basic,33.79,729.23,,0
+CUST-10301,2024-05-18,30,Month-to-month,Basic,123.79,3866.88,,0
+CUST-10302,2024-04-28,31,Month-to-month,Enterprise,57.32,1854.89,,0
+CUST-10303,2023-11-04,37,Month-to-month,Pro,54.6,1882.67,,0
+CUST-10304,2026-01-26,10,Two year,Pro,125.59,1254.53,Too expensive,1
+CUST-10305,2023-01-12,47,Month-to-month,Basic,65.13,3013.84,,0
+CUST-10306,2026-10-09,1,One year,Basic,44.57,46.74,,0
+CUST-10307,2024-04-19,31,Month-to-month,Basic,93.89,3053.1,,0
+CUST-10308,2025-11-26,12,Month-to-month,Pro,84.03,930.11,Switched competitor,1
+CUST-10309,2026-04-13,7,Month-to-month,Pro,33.53,230.08,,0
+CUST-10310,2022-04-17,56,Two year,Basic,65.52,3717.09,,0
+CUST-10311,2022-04-23,56,One year,Pro,91.71,5227.53,,0
+CUST-10312,2022-07-17,53,One year,Basic,137.87,7125.36,,0
+CUST-10313,2026-03-06,9,Two year,Enterprise,101.33,856.86,,0
+CUST-10314,2024-06-03,30,One year,Pro,56.14,1726.12,,0
+CUST-10315,2024-07-29,28,Two year,Enterprise,140.37,4163.22,,0
+CUST-10316,2022-03-24,57,Month-to-month,Enterprise,144.03,8092.31,Too expensive,1
+CUST-10317,2025-01-27,22,Month-to-month,Basic,86.29,1850.74,,0
+CUST-10318,2022-01-13,59,One year,Enterprise,69.64,3814.71,,0
+CUST-10319,2024-01-16,35,Month-to-month,Pro,35.38,1221.18,,0
+CUST-10320,2025-12-14,11,Month-to-month,Pro,31.87,322.89,,0
+CUST-10321,2026-02-04,10,Month-to-month,Pro,122.06,1296.75,Poor support,1
+CUST-10322,2025-02-17,21,One year,Pro,60.75,1361.64,,0
+CUST-10323,2023-02-14,46,Month-to-month,Pro,38.19,1657.56,Switched competitor,1
+CUST-10324,2024-05-18,30,Month-to-month,Enterprise,87.59,2757.91,,0
+CUST-10325,2023-05-29,42,One year,Basic,37.85,1493.95,,0
+CUST-10326,2023-02-15,46,Month-to-month,Pro,65.35,2912.66,,0
+CUST-10327,2026-05-20,6,Two year,Basic,109.41,662.09,,0
+CUST-10328,2026-10-15,1,Two year,Basic,58.06,58.58,,0
+CUST-10329,2026-06-29,5,Month-to-month,Pro,139.1,668.05,Poor support,1
+CUST-10330,2023-01-26,46,Two year,Enterprise,93.43,4399.12,,0
+CUST-10331,2026-04-19,7,Two year,Basic,146.53,1050.22,,0
+CUST-10332,2024-08-16,27,Month-to-month,Basic,62.7,1677.42,,0
+CUST-10333,2023-09-29,38,Month-to-month,Pro,139.45,4917.87,Poor support,1
+CUST-10334,2024-09-30,26,Month-to-month,Pro,81.68,2211.53,Poor support,1
+CUST-10335,2022-09-03,51,Two year,Pro,69.92,3718.58,,0
+CUST-10336,2023-05-16,43,One year,Pro,142.58,6279.82,,0
+CUST-10337,2023-12-17,36,Month-to-month,Basic,105.15,3693.23,,0
+CUST-10338,2026-07-29,4,Month-to-month,Basic,127.33,526.8,Too expensive,1
+CUST-10339,2022-03-23,57,One year,Basic,131.09,7257.83,,0
+CUST-10340,2023-02-07,46,Two year,Pro,61.06,2758.49,,0
+CUST-10341,2023-06-07,42,One year,Pro,40.62,1687.63,,0
+CUST-10342,2026-07-28,4,Month-to-month,Enterprise,111.73,468.72,Poor support,1
+CUST-10343,2025-02-27,21,One year,Pro,62.18,1215.38,,0
+CUST-10344,2026-07-22,4,One year,Basic,58.65,223.43,Too expensive,1
+CUST-10345,2024-08-21,27,Two year,Basic,58.14,1579.42,,0
+CUST-10346,2024-11-01,25,Month-to-month,Enterprise,76.23,1794.56,,0
+CUST-10347,2022-10-26,49,Month-to-month,Enterprise,66.95,3050.19,,0
+CUST-10348,2023-08-27,39,One year,Basic,56.51,2082.94,,0
+CUST-10349,2022-12-18,48,Two year,Basic,66.12,3382.56,,0
+CUST-10350,2022-11-22,49,Month-to-month,Pro,81.57,3715.81,,0
+CUST-10351,2023-03-04,45,Two year,Pro,30.51,1409.34,,0
+CUST-10352,2025-01-31,22,Month-to-month,Pro,95.0,2210.0,Switched competitor,1
+CUST-10353,2023-11-10,37,Month-to-month,Pro,47.35,1663.16,,0
+CUST-10354,2025-11-16,12,One year,Basic,88.52,1058.26,,0
+CUST-10355,2023-06-26,41,Month-to-month,Basic,143.4,5780.42,Poor support,1
+CUST-10356,2022-08-23,52,Month-to-month,Pro,36.75,1848.44,Poor support,1
+CUST-10357,2026-01-18,10,Two year,Basic,127.73,1278.22,,0
+CUST-10358,2026-10-22,1,One year,Basic,78.31,75.22,Switched competitor,1
+CUST-10359,2026-03-30,8,Month-to-month,Basic,118.93,1011.83,Too expensive,1
+CUST-10360,2022-06-01,54,Month-to-month,Pro,129.72,6748.38,,0
+CUST-10361,2025-05-31,18,One year,Enterprise,100.05,1931.27,,0
+CUST-10362,2022-08-08,52,One year,Pro,97.41,5461.69,Switched competitor,1
+CUST-10363,2026-04-15,7,Month-to-month,Basic,136.39,949.05,Poor support,1
+CUST-10364,2023-06-08,42,One year,Pro,49.05,1996.52,,0
+CUST-10365,2023-06-05,42,Month-to-month,Pro,79.61,3410.74,,0
+CUST-10366,2023-09-07,39,One year,Enterprise,98.01,3528.21,Too expensive,1
+CUST-10367,2024-04-21,31,Month-to-month,Basic,46.32,1521.06,,0
+CUST-10368,2023-10-24,37,One year,Pro,42.72,1694.21,,0
+CUST-10369,2023-12-07,36,Month-to-month,Basic,32.27,1191.18,,0
+CUST-10370,2023-06-15,42,Month-to-month,Pro,144.62,6139.71,,0
+CUST-10371,2024-10-11,26,Month-to-month,Basic,81.22,2092.37,,0
+CUST-10372,2023-12-07,36,Month-to-month,Enterprise,46.97,1745.32,,0
+CUST-10373,2024-10-21,25,Two year,Basic,114.51,3008.25,,0
+CUST-10374,2024-01-08,35,Two year,Basic,61.29,2043.98,,0
+CUST-10375,2024-10-20,25,One year,Basic,42.3,1069.69,,0
+CUST-10376,2023-05-29,42,Month-to-month,Basic,107.89,4262.39,,0
+CUST-10377,2022-01-06,59,One year,Pro,34.46,2142.0,,0
+CUST-10378,2024-07-17,28,Month-to-month,Pro,44.83,1352.83,,0
+CUST-10379,2024-04-25,31,Two year,Enterprise,61.87,1958.79,,0
+CUST-10380,2022-05-06,55,Month-to-month,Basic,66.13,3865.59,,0
+CUST-10381,2024-04-06,32,Month-to-month,Basic,119.17,3812.84,Too expensive,1
+CUST-10382,2024-02-01,34,Month-to-month,Pro,144.48,5199.11,,0
+CUST-10383,2026-10-02,2,Month-to-month,Basic,68.23,133.25,,0
+CUST-10384,2022-01-10,59,Two year,Pro,128.4,7416.81,Switched competitor,1
+CUST-10385,2023-07-15,41,Month-to-month,Enterprise,109.13,4562.81,,0
+CUST-10386,2022-09-05,51,Month-to-month,Pro,76.49,4020.96,Too expensive,1
+CUST-10387,2024-01-11,35,One year,Pro,123.14,4574.68,,0
+CUST-10388,2023-12-31,35,One year,Basic,111.65,3699.62,,0
+CUST-10389,2026-06-17,5,Month-to-month,Basic,127.14,669.92,,0
+CUST-10390,2024-07-24,28,One year,Enterprise,142.44,3758.32,,0
+CUST-10391,2022-07-20,53,Month-to-month,Basic,38.61,2176.99,,0
+CUST-10392,2026-01-09,10,Two year,Basic,40.91,384.38,,0
+CUST-10393,2025-06-18,17,Month-to-month,Basic,56.68,902.18,Too expensive,1
+CUST-10394,2023-10-09,38,Month-to-month,Pro,142.57,5649.5,,0
+CUST-10395,2023-06-14,42,One year,Basic,57.55,2502.29,,0
+CUST-10396,2022-07-05,53,Two year,Basic,44.32,2518.96,,0
+CUST-10397,2023-12-07,36,Month-to-month,Basic,40.8,1370.59,,0
+CUST-10398,2026-09-24,2,Two year,Basic,141.15,274.02,,0
+CUST-10399,2022-01-08,59,One year,Pro,122.81,7072.02,Too expensive,1
+CUST-10400,2022-08-22,52,One year,Enterprise,57.11,2750.4,,0
+CUST-10401,2022-09-28,50,Two year,Basic,108.58,5435.4,,0
+CUST-10402,2023-05-21,43,One year,Pro,111.62,4930.22,,0
+CUST-10403,2022-08-04,52,Month-to-month,Pro,105.16,5756.04,,0
+CUST-10404,2022-01-13,59,One year,Pro,70.32,4200.12,,0
+CUST-10405,2025-12-26,11,One year,Basic,40.07,459.65,,0
+CUST-10406,2025-04-02,20,One year,Pro,36.35,729.32,,0
+CUST-10407,2023-04-18,44,Two year,Pro,115.14,4718.08,,0
+CUST-10408,2024-10-26,25,Month-to-month,Basic,139.63,3358.48,,0
+CUST-10409,2022-06-09,54,One year,Basic,115.55,5821.53,Too expensive,1
+CUST-10410,2026-08-24,3,Month-to-month,Pro,129.75,371.92,Switched competitor,1
+CUST-10411,2022-01-11,59,Month-to-month,Enterprise,111.35,6141.78,,0
+CUST-10412,2025-12-13,11,Month-to-month,Pro,43.29,499.34,,0
+CUST-10413,2023-02-03,46,Month-to-month,Basic,63.38,3002.55,,0
+CUST-10414,2023-02-27,45,Month-to-month,Pro,80.89,3436.74,Too expensive,1
+CUST-10415,2025-11-24,12,One year,Enterprise,40.73,463.96,,0
+CUST-10416,2024-11-16,24,One year,Basic,32.09,813.2,Too expensive,1
+CUST-10417,2024-05-04,31,Month-to-month,Pro,45.38,1496.52,,0
+CUST-10418,2024-03-12,33,One year,Basic,63.06,2130.19,,0
+CUST-10419,2026-07-28,4,Month-to-month,Enterprise,137.25,568.79,,0
+CUST-10420,2022-04-14,56,One year,Enterprise,100.62,5999.54,,0
+CUST-10421,2023-11-23,36,Month-to-month,Enterprise,30.52,1111.52,,0
+CUST-10422,2022-04-19,56,Two year,Pro,68.23,3516.01,,0
+CUST-10423,2026-07-11,4,Month-to-month,Pro,144.15,567.62,Too expensive,1
+CUST-10424,2024-12-10,24,One year,Enterprise,61.48,1483.98,,0
+CUST-10425,2024-12-09,24,Month-to-month,Pro,144.5,3649.56,,0
+CUST-10426,2025-08-16,15,Month-to-month,Pro,37.19,557.89,,0
+CUST-10427,2023-12-02,36,Month-to-month,Pro,74.18,2806.02,,0
+CUST-10428,2023-03-02,45,Two year,Basic,147.41,7148.02,,0
+CUST-10429,2023-01-29,46,Two year,Pro,142.63,6199.91,,0
+CUST-10430,2023-10-24,37,Two year,Pro,31.71,1131.47,,0
+CUST-10431,2026-08-15,3,Month-to-month,Basic,39.76,116.06,Switched competitor,1
+CUST-10432,2023-10-10,38,One year,Enterprise,38.29,1503.32,,0
+CUST-10433,2026-05-18,6,Month-to-month,Pro,56.1,352.88,Too expensive,1
+CUST-10434,2024-07-02,29,Month-to-month,Pro,82.11,2444.02,,0
+CUST-10435,2026-04-13,7,One year,Pro,57.2,368.61,,0
+CUST-10436,2026-09-14,2,One year,Basic,73.86,137.16,Switched competitor,1
+CUST-10437,2026-02-17,9,Two year,Basic,80.99,759.35,,0
+CUST-10438,2022-07-31,52,One year,Pro,75.49,3999.94,,0
+CUST-10439,2026-10-22,1,One year,Basic,30.7,31.98,,0
+CUST-10440,2025-02-01,22,Two year,Basic,72.72,1557.9,,0
+CUST-10441,2024-10-30,25,Month-to-month,Basic,52.56,1321.79,,0
+CUST-10442,2025-10-19,13,Month-to-month,Basic,55.88,741.66,,0
+CUST-10443,2025-01-02,23,Month-to-month,Pro,94.57,2075.0,Poor support,1
+CUST-10444,2026-10-07,1,One year,Pro,54.19,57.24,Too expensive,1
+CUST-10445,2026-07-13,4,Month-to-month,Basic,142.7,549.86,Switched competitor,1
+CUST-10446,2026-09-20,2,Month-to-month,Basic,55.4,111.05,,0
+CUST-10447,2023-01-12,47,Two year,Pro,110.83,5475.41,,0
+CUST-10448,2025-08-27,15,Month-to-month,Basic,139.78,2014.51,,0
+CUST-10449,2023-03-20,45,Month-to-month,Enterprise,135.63,5793.8,,0
+CUST-10450,2026-03-16,8,One year,Basic,93.95,738.24,,0
+CUST-10451,2024-04-08,32,Month-to-month,Basic,122.67,3667.74,,0
+CUST-10452,2023-10-09,38,Month-to-month,Basic,139.85,5378.89,,0
+CUST-10453,2026-05-26,6,One year,Enterprise,30.58,170.25,,0
+CUST-10454,2024-04-12,32,Two year,Enterprise,104.75,3426.57,,0
+CUST-10455,2022-06-23,54,Month-to-month,Basic,148.63,8197.75,,0
+CUST-10456,2023-02-08,46,Month-to-month,Basic,122.99,5221.92,,0
+CUST-10457,2025-05-24,18,Month-to-month,Basic,67.5,1283.84,,0
+CUST-10458,2024-09-21,26,One year,Pro,87.28,2239.15,,0
+CUST-10459,2024-06-28,29,Two year,Basic,32.91,918.73,,0
+CUST-10460,2022-10-29,49,Month-to-month,Basic,140.43,7098.03,,0
+CUST-10461,2023-09-16,39,Month-to-month,Pro,61.36,2329.78,,0
+CUST-10462,2022-11-12,49,Month-to-month,Pro,31.44,1473.09,,0
+CUST-10463,2024-12-08,24,Month-to-month,Basic,129.59,2952.45,,0
+CUST-10464,2024-01-13,35,Month-to-month,Pro,88.54,2876.21,Too expensive,1
+CUST-10465,2024-10-20,25,Month-to-month,Pro,53.83,1375.43,,0
+CUST-10466,2022-11-06,49,Month-to-month,Pro,123.04,6219.48,,0
+CUST-10467,2023-12-04,36,One year,Basic,45.67,1667.64,,0
+CUST-10468,2022-05-09,55,Month-to-month,Pro,119.12,6881.45,,0
+CUST-10469,2026-03-03,9,One year,Enterprise,36.25,345.84,,0
+CUST-10470,2023-12-30,35,Month-to-month,Basic,91.43,3384.98,,0
+CUST-10471,2024-06-03,30,Month-to-month,Basic,118.7,3834.24,,0
+CUST-10472,2023-07-14,41,Month-to-month,Basic,102.55,4144.34,Switched competitor,1
+CUST-10473,2024-11-18,24,Month-to-month,Pro,50.08,1262.02,,0
+CUST-10474,2026-10-10,1,Month-to-month,Basic,132.45,135.53,Too expensive,1
+CUST-10475,2025-05-10,19,One year,Basic,86.94,1575.45,,0
+CUST-10476,2024-11-22,24,Month-to-month,Basic,106.58,2382.55,Poor support,1
+CUST-10477,2025-12-02,12,Two year,Pro,87.07,1002.65,,0
+CUST-10478,2023-02-20,46,Month-to-month,Enterprise,115.59,5338.02,Poor support,1
+CUST-10479,2025-01-20,22,One year,Basic,42.27,951.75,,0
+CUST-10480,2025-12-22,11,Month-to-month,Pro,124.59,1427.91,Too expensive,1
+CUST-10481,2024-05-04,31,One year,Pro,101.77,3389.43,,0
+CUST-10482,2023-08-09,40,Month-to-month,Pro,59.59,2496.21,Too expensive,1
+CUST-10483,2024-04-22,31,Month-to-month,Basic,32.8,940.4,,0
+CUST-10484,2026-04-25,7,Month-to-month,Pro,60.5,450.24,Too expensive,1
+CUST-10485,2025-02-04,22,Two year,Basic,41.78,849.18,,0
+CUST-10486,2025-06-14,17,Month-to-month,Basic,121.52,1942.49,Switched competitor,1
+CUST-10487,2026-02-12,9,One year,Enterprise,39.3,343.39,,0
+CUST-10488,2025-04-01,20,Month-to-month,Pro,87.0,1713.26,,0
+CUST-10489,2023-01-15,47,Month-to-month,Enterprise,33.27,1537.01,,0
+CUST-10490,2023-09-12,39,Month-to-month,Enterprise,97.13,3675.3,,0
+CUST-10491,2026-06-15,5,Month-to-month,Pro,141.22,742.75,,0
+CUST-10492,2024-07-11,29,Month-to-month,Pro,96.94,2789.45,,0
+CUST-10493,2023-01-02,47,Two year,Pro,89.33,3916.44,,0
+CUST-10494,2023-11-20,36,Two year,Enterprise,49.67,1777.93,,0
+CUST-10495,2024-08-26,27,One year,Enterprise,78.22,2219.14,,0
+CUST-10496,2022-12-07,48,Month-to-month,Pro,141.21,6404.24,,0
+CUST-10497,2025-01-28,22,Month-to-month,Pro,48.16,985.28,,0
+CUST-10498,2022-11-10,49,Two year,Pro,53.46,2544.94,,0
+CUST-10499,2022-02-21,58,Month-to-month,Pro,40.53,2526.76,,0
+CUST-10500,2022-10-10,50,Two year,Basic,50.7,2676.75,,0
+CUST-10501,2022-03-06,57,Two year,Enterprise,52.99,3115.11,,0
+CUST-10502,2024-05-25,30,Month-to-month,Basic,114.99,3574.72,,0
+CUST-10503,2026-03-03,9,Two year,Pro,108.63,980.77,,0
+CUST-10504,2022-06-25,54,One year,Basic,95.15,5117.11,,0
+CUST-10505,2022-12-03,48,Month-to-month,Enterprise,107.84,5185.99,,0
+CUST-10506,2026-09-13,2,Month-to-month,Pro,74.88,159.04,,0
+CUST-10507,2024-08-19,27,One year,Enterprise,62.63,1819.66,,0
+CUST-10508,2024-02-09,34,One year,Basic,55.8,1792.97,,0
+CUST-10509,2022-05-04,55,One year,Basic,80.04,4235.98,,0
+CUST-10510,2024-12-01,24,Month-to-month,Pro,42.24,980.01,,0
+CUST-10511,2023-04-08,44,Two year,Basic,51.85,2329.73,,0
+CUST-10512,2025-02-28,21,Month-to-month,Basic,61.1,1296.61,,0
+CUST-10513,2024-06-18,29,Month-to-month,Pro,116.75,3217.4,,0
+CUST-10514,2022-05-15,55,Two year,Enterprise,34.22,1804.32,Poor support,1
+CUST-10515,2024-07-03,29,Two year,Enterprise,69.76,2072.31,,0
+CUST-10516,2025-09-13,14,One year,Basic,31.06,421.78,Poor support,1
+CUST-10517,2023-10-30,37,Month-to-month,Basic,108.25,4205.08,,0
+CUST-10518,2024-12-18,23,Month-to-month,Pro,133.35,3186.77,,0
+CUST-10519,2026-01-26,10,Month-to-month,Basic,82.55,817.86,,0
+CUST-10520,2026-01-10,10,One year,Pro,99.56,919.76,,0
+CUST-10521,2026-05-18,6,One year,Basic,38.07,227.34,,0
+CUST-10522,2022-08-01,52,Two year,Basic,93.22,4777.64,,0
+CUST-10523,2022-11-26,48,One year,Pro,70.27,3407.3,,0
+CUST-10524,2022-04-15,56,Month-to-month,Basic,42.75,2403.38,,0
+CUST-10525,2023-05-01,43,Month-to-month,Basic,60.15,2462.43,,0
+CUST-10526,2024-06-26,29,Two year,Basic,63.22,1717.42,,0
+CUST-10527,2023-01-05,47,One year,Basic,135.09,6041.02,,0
+CUST-10528,2025-03-10,21,Month-to-month,Basic,103.81,2286.0,,0
+CUST-10529,2023-05-12,43,One year,Basic,106.49,4672.07,Switched competitor,1
+CUST-10530,2024-12-03,24,Month-to-month,Basic,55.9,1343.77,,0
+CUST-10531,2022-07-18,53,Two year,Basic,143.01,7672.35,,0
+CUST-10532,2024-06-01,30,Month-to-month,Basic,64.28,1824.07,,0
+CUST-10533,2022-07-30,52,Month-to-month,Pro,63.16,3366.58,,0
+CUST-10534,2023-12-27,35,Month-to-month,Pro,112.2,3864.16,Poor support,1
+CUST-10535,2025-08-02,16,One year,Pro,33.92,506.75,,0
+CUST-10536,2023-08-02,40,Two year,Basic,143.81,5799.49,,0
+CUST-10537,2024-06-02,30,Month-to-month,Pro,61.03,1724.0,,0
+CUST-10538,2024-03-12,33,Month-to-month,Pro,120.35,3662.16,,0
+CUST-10539,2022-06-23,54,Month-to-month,Pro,109.17,5762.67,,0
+CUST-10540,2025-01-22,22,One year,Pro,112.38,2434.03,,0
+CUST-10541,2024-07-08,29,One year,Pro,107.29,2951.03,,0
+CUST-10542,2024-05-21,30,Two year,Basic,115.6,3681.6,,0
+CUST-10543,2022-10-12,50,Month-to-month,Enterprise,72.93,3721.28,,0
+CUST-10544,2023-02-09,46,Month-to-month,Basic,68.64,3017.95,,0
+CUST-10545,2024-06-28,29,Month-to-month,Basic,69.45,2087.7,,0
+CUST-10546,2024-10-24,25,Month-to-month,Basic,99.13,2479.36,,0
+CUST-10547,2026-03-23,8,Month-to-month,Pro,111.28,959.1,Switched competitor,1
+CUST-10548,2025-07-30,16,Month-to-month,Basic,140.49,2118.6,,0
+CUST-10549,2023-06-28,41,One year,Pro,63.42,2663.39,,0
+CUST-10550,2024-12-25,23,Month-to-month,Basic,89.3,2100.52,Poor support,1
+CUST-10551,2024-07-07,29,One year,Pro,69.72,2086.15,,0
+CUST-10552,2024-05-27,30,Two year,Basic,102.38,2836.03,,0
+CUST-10553,2023-08-23,39,Month-to-month,Pro,63.84,2659.17,Too expensive,1
+CUST-10554,2022-06-20,54,One year,Pro,82.87,4416.91,,0
+CUST-10555,2023-09-30,38,Month-to-month,Basic,65.41,2468.13,,0
+CUST-10556,2024-06-04,30,Two year,Enterprise,147.36,4226.96,,0
+CUST-10557,2026-08-01,4,Month-to-month,Pro,33.25,142.22,,0
+CUST-10558,2024-09-02,27,Month-to-month,Basic,102.94,2808.0,,0
+CUST-10559,2025-10-23,13,One year,Basic,50.96,634.43,,0
+CUST-10560,2025-10-27,13,One year,Pro,145.2,1785.36,Too expensive,1
+CUST-10561,2023-12-07,36,Month-to-month,Enterprise,144.85,5483.95,Too expensive,1
+CUST-10562,2023-01-03,47,Month-to-month,Basic,86.98,4357.37,Poor support,1
+CUST-10563,2024-11-24,24,Two year,Basic,86.45,1984.73,,0
+CUST-10564,2024-11-18,24,Two year,Basic,51.85,1327.3,,0
+CUST-10565,2025-06-23,17,One year,Basic,144.22,2534.07,Too expensive,1
+CUST-10566,2023-07-01,41,One year,Enterprise,140.52,5444.36,,0
+CUST-10567,2022-01-03,59,Two year,Basic,112.12,6597.64,,0
+CUST-10568,2022-03-24,57,Month-to-month,Pro,51.81,2869.89,Too expensive,1
+CUST-10569,2026-04-29,7,Two year,Basic,53.27,372.18,,0
+CUST-10570,2022-12-28,47,Month-to-month,Pro,96.4,4555.1,,0
+CUST-10571,2023-11-02,37,Two year,Pro,70.41,2752.08,,0
+CUST-10572,2026-09-21,2,One year,Pro,49.22,91.46,Switched competitor,1
+CUST-10573,2023-09-06,39,Two year,Basic,97.49,3785.45,,0
+CUST-10574,2025-10-05,14,Month-to-month,Basic,49.84,747.46,,0
+CUST-10575,2022-01-14,59,One year,Enterprise,121.75,7545.81,,0
+CUST-10576,2025-01-30,22,Month-to-month,Basic,35.18,826.52,,0
+CUST-10577,2025-03-06,21,Month-to-month,Basic,88.58,1833.29,Switched competitor,1
+CUST-10578,2022-07-03,53,Month-to-month,Enterprise,75.53,4015.9,,0
+CUST-10579,2023-08-30,39,Month-to-month,Basic,131.89,5202.84,Too expensive,1
+CUST-10580,2025-05-29,18,Month-to-month,Pro,103.94,1928.88,Too expensive,1
+CUST-10581,2022-03-26,57,One year,Basic,76.02,4635.53,,0
+CUST-10582,2025-01-26,22,Month-to-month,Pro,55.95,1164.11,Too expensive,1
+CUST-10583,2026-08-10,3,One year,Basic,92.9,262.08,,0
+CUST-10584,2022-11-10,49,Month-to-month,Basic,126.43,6528.69,,0
+CUST-10585,2024-07-19,28,One year,Basic,91.84,2379.18,,0
+CUST-10586,2022-10-01,50,Month-to-month,Pro,74.14,3614.37,Poor support,1
+CUST-10587,2024-09-25,26,Two year,Basic,120.48,3036.56,,0
+CUST-10588,2022-11-29,48,Month-to-month,Pro,50.93,2281.93,,0
+CUST-10589,2025-03-03,21,Month-to-month,Pro,88.65,1971.44,Switched competitor,1
+CUST-10590,2024-03-16,33,One year,Enterprise,111.52,3641.53,,0
+CUST-10591,2025-11-16,12,Month-to-month,Pro,126.55,1431.34,,0
+CUST-10592,2023-05-01,43,Two year,Pro,108.63,4594.09,Poor support,1
+CUST-10593,2025-07-21,16,One year,Pro,58.0,982.71,,0
+CUST-10594,2024-09-29,26,Month-to-month,Basic,96.41,2641.46,Switched competitor,1
+CUST-10595,2026-01-03,11,Month-to-month,Pro,132.21,1358.74,,0
+CUST-10596,2023-07-25,40,Month-to-month,Basic,103.46,4147.5,,0
+CUST-10597,2022-10-10,50,Two year,Basic,126.81,6388.73,,0
+CUST-10598,2024-05-03,31,One year,Pro,91.68,2894.98,,0
+CUST-10599,2025-10-21,13,One year,Pro,31.31,380.71,Switched competitor,1
+CUST-10600,2024-08-01,28,One year,Pro,131.97,3581.69,,0
+CUST-10601,2024-03-28,32,One year,Enterprise,91.94,2906.67,Switched competitor,1
+CUST-10602,2026-03-17,8,Month-to-month,Basic,79.57,650.88,,0
+CUST-10603,2023-04-15,44,Month-to-month,Basic,38.39,1610.55,,0
+CUST-10604,2023-07-28,40,One year,Basic,72.66,2884.06,,0
+CUST-10605,2026-05-30,6,One year,Basic,41.6,256.8,,0
+CUST-10606,2025-02-24,21,Month-to-month,Basic,128.73,2658.85,Poor support,1
+CUST-10607,2025-11-26,12,One year,Basic,105.83,1186.42,,0
+CUST-10608,2026-05-04,7,One year,Basic,91.35,658.83,,0
+CUST-10609,2024-04-08,32,Two year,Pro,90.69,2868.06,Poor support,1
+CUST-10610,2024-01-02,35,Month-to-month,Pro,78.34,2742.47,,0
+CUST-10611,2024-09-17,26,One year,Basic,33.21,882.49,,0
+CUST-10612,2023-10-05,38,Two year,Pro,131.38,5270.81,Switched competitor,1
+CUST-10613,2026-09-28,2,Month-to-month,Pro,104.03,191.47,Switched competitor,1
+CUST-10614,2024-01-27,34,Month-to-month,Basic,108.77,3515.23,,0
+CUST-10615,2024-09-05,27,Month-to-month,Pro,85.89,2210.17,,0
+CUST-10616,2023-02-08,46,One year,Enterprise,37.92,1713.93,,0
+CUST-10617,2026-03-06,9,One year,Pro,54.19,523.5,,0
+CUST-10618,2022-09-07,51,Two year,Enterprise,136.51,7177.45,,0
+CUST-10619,2026-04-11,7,Month-to-month,Enterprise,48.11,333.97,Switched competitor,1
+CUST-10620,2022-09-14,51,Two year,Basic,61.62,3374.18,Switched competitor,1
+CUST-10621,2025-08-23,15,Month-to-month,Enterprise,90.47,1392.47,,0
+CUST-10622,2023-03-07,45,Two year,Basic,90.78,3908.18,,0
+CUST-10623,2022-05-24,55,Two year,Pro,147.98,7853.01,,0
+CUST-10624,2025-04-08,20,Two year,Basic,45.81,854.26,,0
+CUST-10625,2024-10-01,26,One year,Basic,123.11,3293.94,,0
+CUST-10626,2026-02-09,9,Two year,Basic,97.31,925.61,,0
+CUST-10627,2023-11-10,37,Month-to-month,Pro,81.37,3043.53,,0
+CUST-10628,2024-08-30,27,Two year,Basic,120.81,3206.58,,0
+CUST-10629,2023-10-09,38,Two year,Basic,43.15,1539.41,,0
+CUST-10630,2025-04-02,20,Month-to-month,Enterprise,105.2,2050.9,,0
+CUST-10631,2022-11-15,49,One year,Pro,74.84,3897.95,,0
+CUST-10632,2022-08-27,51,Month-to-month,Pro,33.89,1836.98,,0
+CUST-10633,2025-07-29,16,One year,Enterprise,46.82,763.27,,0
+CUST-10634,2022-10-08,50,Month-to-month,Basic,119.48,5981.53,,0
+CUST-10635,2025-04-05,20,Two year,Basic,144.9,2993.75,,0
+CUST-10636,2026-03-28,8,Month-to-month,Pro,63.55,518.8,,0
+CUST-10637,2022-10-02,50,One year,Pro,133.88,6654.24,,0
+CUST-10638,2024-10-12,26,One year,Enterprise,93.49,2337.92,,0
+CUST-10639,2023-06-05,42,One year,Pro,122.63,4844.8,,0
+CUST-10640,2023-12-05,36,One year,Basic,120.98,4014.33,,0
+CUST-10641,2023-08-22,39,Month-to-month,Pro,58.73,2233.95,Too expensive,1
+CUST-10642,2023-04-21,44,Two year,Enterprise,41.69,1852.0,,0
+CUST-10643,2024-02-11,34,Month-to-month,Basic,91.85,3102.93,,0
+CUST-10644,2026-06-21,5,Month-to-month,Pro,119.22,557.02,Switched competitor,1
+CUST-10645,2023-06-20,42,One year,Basic,102.31,4323.17,,0
+CUST-10646,2023-02-04,46,Month-to-month,Basic,68.86,2941.01,,0
+CUST-10647,2023-01-02,47,One year,Basic,83.33,3755.43,,0
+CUST-10648,2022-01-17,59,Month-to-month,Pro,114.89,6527.06,,0
+CUST-10649,2023-01-21,47,One year,Pro,101.13,4455.52,,0
+CUST-10650,2023-06-03,42,Two year,Basic,58.05,2434.21,,0
+CUST-10651,2022-01-18,59,Month-to-month,Basic,80.04,5002.98,Too expensive,1
+CUST-10652,2026-08-12,3,Month-to-month,Basic,141.64,438.46,Switched competitor,1
+CUST-10653,2022-05-20,55,Month-to-month,Basic,72.91,4227.76,,0
+CUST-10654,2025-06-13,17,Month-to-month,Basic,61.31,1078.82,,0
+CUST-10655,2025-08-29,15,One year,Basic,63.1,911.59,Poor support,1
+CUST-10656,2025-08-15,15,One year,Pro,82.88,1161.33,,0
+CUST-10657,2022-11-29,48,Month-to-month,Enterprise,87.41,4248.38,Poor support,1
+CUST-10658,2024-09-28,26,One year,Basic,130.27,3600.92,,0
+CUST-10659,2025-06-29,17,Two year,Pro,48.61,876.73,,0
+CUST-10660,2022-07-11,53,One year,Basic,57.46,3268.77,,0
+CUST-10661,2026-08-28,3,Two year,Basic,98.09,303.5,Too expensive,1
+CUST-10662,2026-02-26,9,Month-to-month,Basic,123.06,1184.01,,0
+CUST-10663,2023-07-12,41,Month-to-month,Pro,56.28,2347.36,,0
+CUST-10664,2023-08-30,39,One year,Basic,55.54,1996.72,,0
+CUST-10665,2022-06-20,54,Month-to-month,Basic,104.46,5821.59,,0
+CUST-10666,2024-07-23,28,One year,Basic,49.3,1272.91,,0
+CUST-10667,2023-04-21,44,Two year,Enterprise,123.64,5148.33,Too expensive,1
+CUST-10668,2024-07-22,28,Month-to-month,Basic,83.09,2455.56,,0
+CUST-10669,2023-01-14,47,Month-to-month,Enterprise,110.11,5565.42,,0
+CUST-10670,2024-08-05,28,One year,Pro,43.6,1183.97,,0
+CUST-10671,2024-06-12,30,Month-to-month,Basic,110.83,3327.11,,0
+CUST-10672,2024-02-23,33,One year,Basic,88.48,3018.27,,0
+CUST-10673,2024-03-24,32,Month-to-month,Basic,91.75,3075.85,,0
+CUST-10674,2025-11-01,13,Month-to-month,Basic,41.51,560.76,,0
+CUST-10675,2026-01-16,10,Month-to-month,Pro,94.32,964.25,Switched competitor,1
+CUST-10676,2025-01-07,23,Month-to-month,Pro,83.65,1901.67,,0
+CUST-10677,2022-02-12,58,Month-to-month,Basic,40.22,2352.22,Poor support,1
+CUST-10678,2026-02-17,9,Month-to-month,Basic,100.01,859.58,,0
+CUST-10679,2022-02-12,58,Month-to-month,Pro,71.58,4375.73,Switched competitor,1
+CUST-10680,2025-08-16,15,Month-to-month,Enterprise,57.62,900.51,,0
+CUST-10681,2022-03-18,57,One year,Basic,62.94,3684.95,,0
+CUST-10682,2025-03-06,21,One year,Enterprise,122.43,2601.31,,0
+CUST-10683,2025-06-27,17,Two year,Basic,148.15,2337.44,,0
+CUST-10684,2026-03-22,8,Month-to-month,Pro,40.54,301.54,,0
+CUST-10685,2024-07-18,28,Month-to-month,Basic,125.3,3685.99,Poor support,1
+CUST-10686,2023-09-26,38,Two year,Pro,30.92,1255.41,,0
+CUST-10687,2026-04-03,8,One year,Pro,31.21,234.32,,0
+CUST-10688,2025-09-20,14,Month-to-month,Pro,31.79,415.74,,0
+CUST-10689,2025-11-29,12,Month-to-month,Basic,104.32,1327.38,,0
+CUST-10690,2022-05-06,55,Month-to-month,Basic,122.0,7203.29,,0
+CUST-10691,2024-03-13,33,One year,Pro,102.92,3233.74,,0
+CUST-10692,2025-05-13,18,Month-to-month,Basic,142.62,2682.48,,0
+CUST-10693,2024-05-11,31,Month-to-month,Pro,128.95,4303.13,,0
+CUST-10694,2025-11-02,13,Two year,Basic,142.55,1876.12,,0
+CUST-10695,2026-09-01,3,Month-to-month,Pro,48.91,150.41,,0
+CUST-10696,2025-11-13,12,One year,Basic,86.5,1006.61,Too expensive,1
+CUST-10697,2023-08-14,40,One year,Enterprise,115.39,4625.19,Poor support,1
+CUST-10698,2024-04-19,31,One year,Enterprise,39.09,1275.73,,0
+CUST-10699,2024-02-19,33,Month-to-month,Basic,72.12,2361.26,,0
+CUST-10700,2026-10-08,1,Month-to-month,Enterprise,30.83,31.72,Switched competitor,1
+CUST-10701,2023-04-06,44,Two year,Pro,41.44,1926.53,,0
+CUST-10702,2022-02-28,57,Month-to-month,Pro,29.02,1526.47,Poor support,1
+CUST-10703,2024-10-26,25,Month-to-month,Basic,117.28,2784.27,,0
+CUST-10704,2026-07-29,4,Month-to-month,Pro,38.83,143.11,,0
+CUST-10705,2026-01-25,10,One year,Pro,99.33,936.89,,0
+CUST-10706,2024-10-07,26,Month-to-month,Basic,78.7,2075.84,,0
+CUST-10707,2024-02-22,33,One year,Basic,105.32,3348.5,Poor support,1
+CUST-10708,2025-06-07,18,One year,Pro,64.26,1064.87,,0
+CUST-10709,2024-01-20,34,Month-to-month,Pro,99.34,3288.73,,0
+CUST-10710,2024-04-27,31,Month-to-month,Enterprise,38.21,1212.7,,0
+CUST-10711,2024-06-18,29,Month-to-month,Enterprise,93.87,2883.86,,0
+CUST-10712,2023-12-13,36,One year,Basic,93.85,3192.36,,0
+CUST-10713,2026-10-26,1,Month-to-month,Pro,96.01,96.85,Switched competitor,1
+CUST-10714,2025-08-23,15,Two year,Pro,141.61,2157.44,,0
+CUST-10715,2026-06-09,5,One year,Basic,148.57,736.55,Poor support,1
+CUST-10716,2026-06-21,5,Two year,Basic,48.62,254.28,,0
+CUST-10717,2025-01-07,23,Month-to-month,Pro,101.55,2179.33,Switched competitor,1
+CUST-10718,2026-05-13,6,One year,Pro,89.29,495.3,,0
+CUST-10719,2026-10-17,1,One year,Basic,89.77,89.42,Switched competitor,1
+CUST-10720,2026-04-08,7,Two year,Pro,41.4,277.41,,0
+CUST-10721,2022-11-25,48,Month-to-month,Enterprise,78.51,3943.51,,0
+CUST-10722,2025-12-31,11,Month-to-month,Basic,109.21,1217.54,Switched competitor,1
+CUST-10723,2022-01-21,59,Month-to-month,Pro,141.79,8494.0,Too expensive,1
+CUST-10724,2024-11-10,25,Month-to-month,Basic,56.79,1526.38,,0
+CUST-10725,2022-04-26,56,Month-to-month,Enterprise,56.29,3034.07,,0
+CUST-10726,2026-06-25,5,Month-to-month,Pro,72.6,340.68,Switched competitor,1
+CUST-10727,2023-01-19,47,One year,Pro,30.33,1518.07,,0
+CUST-10728,2024-09-27,26,Two year,Enterprise,133.69,3529.6,,0
+CUST-10729,2022-09-07,51,One year,Pro,83.55,3988.52,,0
+CUST-10730,2022-02-03,58,Month-to-month,Basic,46.56,2808.69,Too expensive,1
+CUST-10731,2026-10-09,1,One year,Basic,67.91,71.05,,0
+CUST-10732,2026-02-21,9,Two year,Pro,49.32,471.96,Switched competitor,1
+CUST-10733,2025-03-16,20,One year,Pro,134.03,2824.41,Poor support,1
+CUST-10734,2024-08-10,28,Month-to-month,Basic,106.13,3138.3,,0
+CUST-10735,2024-08-09,28,One year,Pro,62.96,1811.14,,0
+CUST-10736,2023-10-23,37,Two year,Pro,97.01,3446.71,,0
+CUST-10737,2024-07-28,28,Month-to-month,Basic,57.27,1520.46,,0
+CUST-10738,2024-02-15,34,Month-to-month,Pro,148.33,5334.13,,0
+CUST-10739,2026-07-10,4,Month-to-month,Pro,90.11,357.17,Switched competitor,1
+CUST-10740,2024-01-14,35,Two year,Basic,120.93,4281.41,,0
+CUST-10741,2022-10-13,50,One year,Basic,105.76,5515.47,,0
+CUST-10742,2025-05-30,18,Month-to-month,Pro,72.05,1219.03,Switched competitor,1
+CUST-10743,2023-01-09,47,Month-to-month,Basic,43.68,2189.03,,0
+CUST-10744,2026-07-24,4,Two year,Enterprise,147.77,620.62,Poor support,1
+CUST-10745,2025-08-28,15,One year,Basic,32.75,515.07,,0
+CUST-10746,2024-05-14,31,One year,Basic,78.92,2394.81,,0
+CUST-10747,2025-07-08,17,Month-to-month,Pro,77.48,1276.48,Too expensive,1
+CUST-10748,2022-12-11,48,Month-to-month,Pro,70.48,3324.18,Too expensive,1
+CUST-10749,2025-05-05,19,Month-to-month,Basic,66.22,1228.73,,0
+CUST-10750,2023-02-01,46,Month-to-month,Pro,110.02,4995.35,Switched competitor,1
+CUST-10751,2026-03-22,8,Month-to-month,Enterprise,81.61,641.09,,0
+CUST-10752,2022-12-20,48,One year,Pro,105.47,5307.83,Switched competitor,1
+CUST-10753,2026-08-08,3,Month-to-month,Pro,115.41,318.62,Too expensive,1
+CUST-10754,2022-12-26,47,Month-to-month,Enterprise,141.07,6874.5,Switched competitor,1
+CUST-10755,2024-06-08,30,Month-to-month,Basic,59.94,1752.37,,0
+CUST-10756,2022-02-12,58,Month-to-month,Basic,124.95,7823.89,Poor support,1
+CUST-10757,2026-04-21,7,Two year,Basic,136.66,992.72,,0
+CUST-10758,2025-08-03,16,Month-to-month,Basic,147.89,2284.7,,0
+CUST-10759,2023-07-31,40,Month-to-month,Pro,99.54,4168.89,,0
+CUST-10760,2023-10-07,38,Month-to-month,Basic,122.48,4566.31,,0
+CUST-10761,2026-09-26,2,Month-to-month,Enterprise,35.09,64.97,,0
+CUST-10762,2025-12-18,11,One year,Basic,94.16,1014.06,,0
+CUST-10763,2025-03-23,20,One year,Basic,39.54,760.29,Poor support,1
+CUST-10764,2023-01-08,47,Month-to-month,Pro,140.37,6615.91,,0
+CUST-10765,2025-05-02,19,Month-to-month,Basic,123.77,2298.49,Too expensive,1
+CUST-10766,2025-08-07,16,Month-to-month,Enterprise,39.07,662.64,,0
+CUST-10767,2026-10-12,1,Month-to-month,Basic,86.23,85.99,Too expensive,1
+CUST-10768,2025-10-28,13,One year,Pro,59.37,756.03,,0
+CUST-10769,2025-04-07,20,Month-to-month,Pro,123.13,2578.4,,0
+CUST-10770,2026-06-14,5,One year,Basic,134.64,693.95,,0
+CUST-10771,2023-12-28,35,Month-to-month,Pro,104.68,3557.58,,0
+CUST-10772,2024-07-19,28,One year,Pro,92.34,2499.48,Poor support,1
+CUST-10773,2023-10-14,38,Two year,Pro,87.63,3468.32,,0
+CUST-10774,2024-06-10,30,One year,Pro,140.97,4327.67,,0
+CUST-10775,2023-06-27,41,Month-to-month,Basic,75.71,3345.24,Poor support,1
+CUST-10776,2022-10-10,50,Month-to-month,Basic,89.2,4337.63,,0
+CUST-10777,2023-11-28,36,Month-to-month,Basic,133.58,4865.2,,0
+CUST-10778,2022-08-23,52,Month-to-month,Pro,37.03,1789.12,,0
+CUST-10779,2023-10-28,37,One year,Basic,86.05,3146.15,,0
+CUST-10780,2023-02-28,45,Month-to-month,Pro,132.98,6311.47,Poor support,1
+CUST-10781,2022-07-18,53,Month-to-month,Basic,76.39,4168.44,,0
+CUST-10782,2023-01-01,47,Month-to-month,Pro,117.07,5422.38,,0
+CUST-10783,2023-05-24,42,Month-to-month,Basic,60.09,2551.67,Too expensive,1
+CUST-10784,2023-06-09,42,One year,Enterprise,59.44,2559.33,,0
+CUST-10785,2026-05-05,7,One year,Enterprise,68.75,494.32,,0
+CUST-10786,2022-02-18,58,Month-to-month,Pro,142.99,7992.58,,0
+CUST-10787,2023-04-21,44,Two year,Enterprise,89.98,3740.3,,0
+CUST-10788,2024-06-11,30,One year,Pro,61.21,1700.5,,0
+CUST-10789,2022-08-13,52,Month-to-month,Basic,92.76,4634.01,Switched competitor,1
+CUST-10790,2023-11-08,37,Month-to-month,Basic,148.22,5350.02,Poor support,1
+CUST-10791,2025-07-05,17,Two year,Pro,79.94,1344.3,,0
+CUST-10792,2022-04-16,56,Two year,Enterprise,135.59,7183.15,,0
+CUST-10793,2024-11-09,25,One year,Basic,83.99,2251.67,Poor support,1
+CUST-10794,2025-11-13,12,Two year,Pro,86.59,1069.91,,0
+CUST-10795,2025-02-06,22,One year,Basic,57.34,1251.66,,0
+CUST-10796,2025-06-25,17,Month-to-month,Pro,72.67,1193.17,,0
+CUST-10797,2023-02-13,46,Month-to-month,Enterprise,116.71,5584.17,Switched competitor,1
+CUST-10798,2025-05-18,18,Month-to-month,Pro,38.06,686.95,,0
+CUST-10799,2025-08-06,16,One year,Pro,36.23,570.15,,0
+CUST-10800,2023-08-11,40,One year,Basic,30.99,1311.22,,0
+CUST-10801,2024-12-21,23,Two year,Enterprise,113.44,2439.32,Poor support,1
+CUST-10802,2024-03-30,32,Two year,Basic,96.0,3049.26,,0
+CUST-10803,2026-10-14,1,Month-to-month,Pro,106.22,101.88,,0
+CUST-10804,2023-06-17,42,Month-to-month,Pro,87.17,3575.57,,0
+CUST-10805,2026-08-13,3,One year,Basic,96.13,307.07,,0
+CUST-10806,2022-04-11,56,One year,Enterprise,84.09,4457.35,,0
+CUST-10807,2024-04-07,32,Month-to-month,Enterprise,140.66,4526.53,,0
+CUST-10808,2023-04-26,43,Month-to-month,Basic,94.9,4115.71,Poor support,1
+CUST-10809,2026-10-10,1,Two year,Basic,34.98,33.43,,0
+CUST-10810,2024-04-28,31,Month-to-month,Pro,93.7,2736.17,,0
+CUST-10811,2023-06-23,41,Two year,Basic,46.57,1808.33,,0
+CUST-10812,2023-08-24,39,One year,Basic,122.87,4671.85,,0
+CUST-10813,2022-02-21,58,Month-to-month,Pro,138.68,7535.2,Poor support,1
+CUST-10814,2026-08-10,3,One year,Basic,99.31,315.16,,0
+CUST-10815,2026-01-22,10,Month-to-month,Basic,56.46,551.05,,0
+CUST-10816,2022-12-06,48,Month-to-month,Enterprise,143.97,7426.77,,0
+CUST-10817,2026-04-12,7,Month-to-month,Pro,30.58,230.92,Switched competitor,1
+CUST-10818,2023-05-19,43,One year,Basic,63.21,2835.64,,0
+CUST-10819,2025-12-22,11,Month-to-month,Basic,133.81,1356.73,,0
+CUST-10820,2024-11-26,24,Month-to-month,Pro,134.21,3018.25,Poor support,1
+CUST-10821,2023-04-08,44,Month-to-month,Basic,119.75,5250.24,Switched competitor,1
+CUST-10822,2023-08-29,39,Month-to-month,Enterprise,108.79,4059.55,,0
+CUST-10823,2023-12-16,36,One year,Pro,97.25,3544.5,,0
+CUST-10824,2023-05-19,43,Month-to-month,Pro,100.9,4171.02,,0
+CUST-10825,2025-04-13,19,Month-to-month,Pro,53.81,1032.84,Poor support,1
+CUST-10826,2023-05-12,43,One year,Basic,122.01,4957.86,,0
+CUST-10827,2025-06-17,17,Month-to-month,Enterprise,81.16,1477.91,,0
+CUST-10828,2025-02-06,22,Two year,Pro,129.5,2923.27,,0
+CUST-10829,2025-01-17,22,One year,Basic,109.97,2416.81,,0
+CUST-10830,2022-04-05,56,Month-to-month,Pro,65.66,3702.47,,0
+CUST-10831,2025-08-18,15,Month-to-month,Basic,69.83,1129.02,Too expensive,1
+CUST-10832,2023-07-13,41,Month-to-month,Basic,125.78,5424.48,Poor support,1
+CUST-10833,2026-09-22,2,Month-to-month,Basic,85.99,164.36,Switched competitor,1
+CUST-10834,2024-09-25,26,One year,Pro,84.56,2284.73,Too expensive,1
+CUST-10835,2026-09-30,2,Month-to-month,Pro,96.54,199.43,Too expensive,1
+CUST-10836,2026-03-26,8,Month-to-month,Pro,91.15,771.78,,0
+CUST-10837,2023-06-01,42,Month-to-month,Pro,119.99,5023.16,,0
+CUST-10838,2023-03-18,45,Month-to-month,Pro,140.11,5814.52,,0
+CUST-10839,2026-09-07,2,One year,Pro,119.57,232.95,,0
+CUST-10840,2024-04-15,32,One year,Pro,76.12,2357.14,,0
+CUST-10841,2023-02-19,46,Month-to-month,Basic,78.2,3420.7,,0
+CUST-10842,2025-11-12,12,Two year,Pro,119.16,1497.61,,0
+CUST-10843,2023-03-16,45,One year,Basic,66.45,2769.38,,0
+CUST-10844,2026-01-28,10,One year,Basic,63.33,653.98,,0
+CUST-10845,2025-12-21,11,Month-to-month,Basic,37.45,396.03,,0
+CUST-10846,2026-07-17,4,Month-to-month,Basic,61.6,252.54,,0
+CUST-10847,2024-02-22,33,Month-to-month,Enterprise,137.46,4186.53,,0
+CUST-10848,2026-07-17,4,Month-to-month,Enterprise,49.01,194.91,,0
+CUST-10849,2023-01-26,46,Two year,Pro,107.78,5063.15,,0
+CUST-10850,2025-03-01,21,One year,Pro,36.02,732.68,,0
+CUST-10851,2026-08-07,3,Month-to-month,Basic,135.2,432.91,Too expensive,1
+CUST-10852,2025-07-25,16,Two year,Pro,144.3,2383.31,,0
+CUST-10853,2022-02-10,58,Month-to-month,Basic,99.89,5814.47,,0
+CUST-10854,2022-02-25,58,Two year,Basic,96.25,5224.8,,0
+CUST-10855,2024-09-10,27,One year,Basic,73.78,1908.76,,0
+CUST-10856,2023-07-23,40,One year,Pro,44.11,1901.74,,0
+CUST-10857,2023-11-04,37,Month-to-month,Pro,52.67,2011.49,,0
+CUST-10858,2023-02-17,46,Month-to-month,Basic,72.83,3598.99,,0
+CUST-10859,2024-07-12,29,Month-to-month,Basic,137.61,4143.09,,0
+CUST-10860,2024-08-07,28,Month-to-month,Pro,143.34,3834.98,Switched competitor,1
+CUST-10861,2024-03-22,32,Two year,Basic,107.45,3207.54,,0
+CUST-10862,2022-03-01,57,Two year,Basic,103.07,5907.14,,0
+CUST-10863,2026-02-04,10,Month-to-month,Basic,105.07,1094.43,Switched competitor,1
+CUST-10864,2022-06-04,54,Two year,Pro,33.49,1780.04,,0
+CUST-10865,2022-05-20,55,One year,Basic,114.83,6720.9,,0
+CUST-10866,2026-07-04,5,One year,Basic,45.31,240.16,,0
+CUST-10867,2026-03-10,8,One year,Basic,133.69,1086.77,Too expensive,1
+CUST-10868,2023-07-07,41,One year,Pro,146.02,6060.37,,0
+CUST-10869,2022-10-11,50,Month-to-month,Basic,91.62,4944.19,,0
+CUST-10870,2024-01-14,35,Month-to-month,Pro,145.15,5054.23,,0
+CUST-10871,2026-02-16,9,Month-to-month,Basic,143.98,1236.44,,0
+CUST-10872,2025-09-07,15,Month-to-month,Basic,118.57,1821.29,,0
+CUST-10873,2022-02-22,58,Month-to-month,Pro,119.99,7167.41,,0
+CUST-10874,2022-03-04,57,One year,Enterprise,144.2,8183.39,,0
+CUST-10875,2025-02-22,21,One year,Basic,54.07,1059.49,,0
+CUST-10876,2022-03-21,57,Month-to-month,Enterprise,125.07,7331.55,,0
+CUST-10877,2024-07-30,28,One year,Basic,143.5,4269.27,,0
+CUST-10878,2022-09-29,50,One year,Basic,129.04,6937.43,Switched competitor,1
+CUST-10879,2023-02-26,45,Month-to-month,Pro,99.23,4500.3,Poor support,1
+CUST-10880,2026-06-27,5,Two year,Basic,128.4,592.55,,0
+CUST-10881,2022-06-21,54,Month-to-month,Pro,111.04,5984.54,,0
+CUST-10882,2024-09-16,26,One year,Basic,41.72,1128.56,,0
+CUST-10883,2025-10-21,13,Month-to-month,Basic,93.55,1282.81,,0
+CUST-10884,2025-04-20,19,One year,Basic,69.27,1329.8,,0
+CUST-10885,2024-07-21,28,One year,Enterprise,63.48,1879.63,,0
+CUST-10886,2026-02-21,9,Two year,Pro,116.56,1122.45,Poor support,1
+CUST-10887,2024-11-03,25,Two year,Basic,110.78,2936.24,,0
+CUST-10888,2022-02-01,58,Month-to-month,Basic,31.4,1806.09,,0
+CUST-10889,2026-11-01,1,One year,Pro,41.48,44.06,,0
+CUST-10890,2022-05-21,55,One year,Enterprise,131.12,7765.45,,0
+CUST-10891,2025-09-23,14,One year,Pro,62.33,824.78,,0
+CUST-10892,2024-05-12,31,Month-to-month,Enterprise,46.8,1398.25,,0
+CUST-10893,2023-05-16,43,Two year,Basic,69.02,3121.93,,0
+CUST-10894,2022-03-01,57,Two year,Basic,137.36,8182.13,Poor support,1
+CUST-10895,2024-04-28,31,One year,Basic,119.2,3760.64,,0
+CUST-10896,2026-02-10,9,Month-to-month,Basic,36.9,322.42,,0
+CUST-10897,2023-10-07,38,One year,Pro,49.83,1942.68,,0
+CUST-10898,2024-07-29,28,Month-to-month,Pro,107.82,2915.45,Poor support,1
+CUST-10899,2026-04-09,7,One year,Pro,71.22,483.62,,0
+CUST-10900,2025-02-20,21,Two year,Enterprise,75.61,1599.61,,0
+CUST-10901,2025-10-02,14,One year,Basic,128.5,1849.24,Switched competitor,1
+CUST-10902,2022-09-26,50,Month-to-month,Basic,81.81,4123.12,,0
+CUST-10903,2024-08-05,28,Month-to-month,Basic,43.68,1195.43,,0
+CUST-10904,2026-01-27,10,Month-to-month,Basic,81.84,825.69,Switched competitor,1
+CUST-10905,2025-05-27,18,Month-to-month,Basic,55.99,1013.02,,0
+CUST-10906,2022-09-16,51,Month-to-month,Pro,73.43,3734.49,,0
+CUST-10907,2023-07-23,40,Month-to-month,Basic,79.79,3301.29,Switched competitor,1
+CUST-10908,2024-06-13,30,Two year,Pro,29.33,825.76,,0
+CUST-10909,2023-04-13,44,Month-to-month,Enterprise,33.13,1511.25,,0
+CUST-10910,2024-11-30,24,Two year,Pro,126.69,3214.66,,0
+CUST-10911,2026-06-23,5,One year,Pro,57.94,284.96,,0
+CUST-10912,2024-03-27,32,One year,Basic,123.8,4197.81,,0
+CUST-10913,2024-02-21,33,Month-to-month,Enterprise,126.97,4239.61,,0
+CUST-10914,2024-12-17,23,Month-to-month,Pro,138.87,3245.17,,0
+CUST-10915,2023-01-03,47,Month-to-month,Basic,109.86,5357.71,Too expensive,1
+CUST-10916,2025-11-12,12,One year,Pro,36.59,440.57,Switched competitor,1
+CUST-10917,2023-09-30,38,One year,Pro,58.46,2115.52,,0
+CUST-10918,2023-05-26,42,One year,Pro,67.48,2875.23,,0
+CUST-10919,2025-08-06,16,Two year,Pro,102.64,1575.31,,0
+CUST-10920,2026-10-24,1,Month-to-month,Basic,131.71,129.74,Too expensive,1
+CUST-10921,2025-11-16,12,Two year,Basic,54.74,657.44,,0
+CUST-10922,2023-01-17,47,Two year,Pro,75.93,3850.96,Too expensive,1
+CUST-10923,2023-08-03,40,Two year,Pro,96.01,3799.63,,0
+CUST-10924,2025-09-12,14,Month-to-month,Basic,81.22,1179.21,Too expensive,1
+CUST-10925,2024-11-05,25,Month-to-month,Pro,114.37,2897.02,Too expensive,1
+CUST-10926,2026-10-19,1,Month-to-month,Basic,147.87,154.14,Switched competitor,1
+CUST-10927,2022-10-16,50,Month-to-month,Pro,62.96,3094.97,,0
+CUST-10928,2022-06-05,54,One year,Pro,114.94,6005.37,,0
+CUST-10929,2022-10-15,50,Month-to-month,Enterprise,59.99,3155.57,,0
+CUST-10930,2024-06-14,30,Month-to-month,Pro,46.5,1402.19,,0
+CUST-10931,2025-08-30,15,Two year,Pro,125.07,1760.41,,0
+CUST-10932,2026-04-20,7,Month-to-month,Pro,69.29,469.55,,0
+CUST-10933,2026-01-01,11,One year,Pro,48.85,496.63,,0
+CUST-10934,2022-07-09,53,Month-to-month,Basic,113.77,6313.51,,0
+CUST-10935,2026-04-24,7,One year,Enterprise,51.94,389.33,,0
+CUST-10936,2022-11-12,49,Two year,Basic,69.91,3271.81,,0
+CUST-10937,2025-09-22,14,One year,Basic,57.96,787.77,,0
+CUST-10938,2026-05-02,7,One year,Pro,104.22,675.18,,0
+CUST-10939,2022-07-07,53,Month-to-month,Basic,145.66,7573.34,,0
+CUST-10940,2022-11-21,49,One year,Basic,63.36,3331.9,,0
+CUST-10941,2023-03-12,45,One year,Pro,99.39,4330.54,Too expensive,1
+CUST-10942,2024-02-23,33,One year,Pro,126.42,4253.37,,0
+CUST-10943,2024-08-04,28,Month-to-month,Pro,72.85,1968.48,,0
+CUST-10944,2026-02-26,9,Month-to-month,Pro,134.71,1253.39,Switched competitor,1
+CUST-10945,2026-10-06,1,One year,Enterprise,32.27,33.97,Switched competitor,1
+CUST-10946,2023-10-27,37,Month-to-month,Pro,49.44,1894.94,,0
+CUST-10947,2022-11-28,48,One year,Pro,71.55,3372.86,,0
+CUST-10948,2022-06-17,54,Month-to-month,Enterprise,121.53,6818.84,Switched competitor,1
+CUST-10949,2023-12-23,35,Month-to-month,Basic,80.95,2824.13,,0
+CUST-10950,2026-01-21,10,Month-to-month,Enterprise,127.88,1351.08,,0
+CUST-10951,2023-07-15,41,Month-to-month,Pro,108.13,4325.86,,0
+CUST-10952,2024-04-11,32,One year,Pro,92.44,3112.1,,0
+CUST-10953,2023-10-09,38,Month-to-month,Pro,79.83,3114.34,,0
+CUST-10954,2025-10-03,14,Month-to-month,Basic,68.76,899.69,,0
+CUST-10955,2026-07-24,4,One year,Pro,116.09,443.94,,0
+CUST-10956,2026-03-28,8,Two year,Basic,113.91,931.13,,0
+CUST-10957,2023-12-07,36,Month-to-month,Enterprise,72.01,2550.45,,0
+CUST-10958,2024-04-07,32,One year,Enterprise,145.28,4852.2,,0
+CUST-10959,2025-05-08,19,One year,Basic,128.14,2324.85,,0
+CUST-10960,2025-10-03,14,One year,Pro,53.74,784.71,,0
+CUST-10961,2022-06-12,54,Month-to-month,Pro,142.59,7380.37,,0
+CUST-10962,2023-01-01,47,Two year,Basic,108.0,4986.68,,0
+CUST-10963,2022-07-09,53,One year,Pro,117.07,6317.87,,0
+CUST-10964,2024-06-21,29,Month-to-month,Basic,39.8,1186.91,Too expensive,1
+CUST-10965,2024-04-30,31,Month-to-month,Enterprise,75.84,2519.41,Poor support,1
+CUST-10966,2024-11-17,24,Month-to-month,Pro,31.79,798.95,,0
+CUST-10967,2025-11-21,12,Two year,Pro,56.97,667.66,,0
+CUST-10968,2025-10-17,13,Month-to-month,Basic,143.63,1960.18,,0
+CUST-10969,2026-05-03,7,One year,Basic,125.81,831.61,,0
+CUST-10970,2023-03-30,44,One year,Pro,94.87,4449.11,,0
+CUST-10971,2023-01-03,47,Two year,Basic,97.05,4447.74,,0
+CUST-10972,2026-09-16,2,One year,Pro,81.89,164.0,,0
+CUST-10973,2023-08-12,40,Month-to-month,Pro,75.3,3220.24,,0
+CUST-10974,2023-03-14,45,Month-to-month,Pro,124.71,5722.64,,0
+CUST-10975,2022-03-03,57,Month-to-month,Basic,81.83,4874.02,,0
+CUST-10976,2024-09-02,27,One year,Pro,115.21,3189.0,,0
+CUST-10977,2023-05-12,43,Two year,Basic,93.33,3796.54,,0
+CUST-10978,2026-01-22,10,Month-to-month,Basic,108.51,1065.91,,0
+CUST-10979,2023-03-07,45,One year,Pro,109.02,4803.2,,0
+CUST-10980,2023-03-30,44,One year,Basic,113.47,4651.73,,0
+CUST-10981,2026-10-23,1,Month-to-month,Enterprise,102.09,106.67,,0
+CUST-10982,2025-03-30,20,Two year,Basic,101.22,1992.74,,0
+CUST-10983,2025-05-20,18,Month-to-month,Enterprise,122.4,2350.64,,0
+CUST-10984,2026-07-31,4,Month-to-month,Basic,93.66,389.29,Too expensive,1
+CUST-10985,2023-04-14,44,Month-to-month,Basic,32.08,1386.54,,0
+CUST-10986,2022-06-20,54,Month-to-month,Pro,53.72,2682.75,,0
+CUST-10987,2022-02-01,58,Two year,Basic,78.27,4847.23,Too expensive,1
+CUST-10988,2024-10-09,26,Month-to-month,Pro,126.8,3065.25,,0
+CUST-10989,2022-03-23,57,Two year,Pro,125.97,7071.83,Switched competitor,1
+CUST-10990,2023-04-25,43,Month-to-month,Basic,63.32,2601.95,,0
+CUST-10991,2026-04-17,7,Month-to-month,Basic,47.09,355.15,Switched competitor,1
+CUST-10992,2022-03-09,57,One year,Enterprise,116.22,7027.23,,0
+CUST-10993,2022-01-02,59,One year,Pro,126.67,7197.84,,0
+CUST-10994,2026-03-21,8,Two year,Basic,129.24,982.78,,0
+CUST-10995,2024-07-28,28,One year,Pro,127.37,3315.5,,0
+CUST-10996,2024-12-30,23,Month-to-month,Enterprise,107.96,2292.06,Poor support,1
+CUST-10997,2024-02-18,33,One year,Basic,139.31,4329.08,,0
+CUST-10998,2023-09-29,38,Two year,Basic,107.24,4040.55,,0
+CUST-10999,2022-09-29,50,One year,Basic,89.89,4443.94,,0
+CUST-11000,2026-07-07,4,One year,Pro,76.49,314.87,,0
+CUST-11001,2025-12-11,11,Month-to-month,Basic,85.08,873.77,,0
+CUST-11002,2025-05-09,19,One year,Basic,102.43,1828.35,,0
+CUST-11003,2025-12-17,11,Two year,Basic,107.5,1193.0,,0
+CUST-11004,2023-08-25,39,Month-to-month,Pro,75.5,2745.6,,0
+CUST-11005,2023-03-14,45,Month-to-month,Basic,43.89,1918.95,,0
+CUST-11006,2022-01-19,59,Two year,Pro,117.34,7400.58,,0
+CUST-11007,2022-02-22,58,One year,Pro,54.38,3000.75,,0
+CUST-11008,2023-07-11,41,One year,Enterprise,56.56,2283.21,,0
+CUST-11009,2022-05-12,55,One year,Basic,38.26,2103.1,Switched competitor,1
+CUST-11010,2024-05-11,31,Two year,Basic,99.66,3151.72,,0
+CUST-11011,2023-05-05,43,Month-to-month,Basic,29.75,1338.54,,0
+CUST-11012,2024-06-13,30,One year,Basic,57.93,1688.1,,0
+CUST-11013,2023-10-15,38,Two year,Basic,62.44,2394.22,,0
+CUST-11014,2025-12-02,12,Two year,Pro,66.69,748.25,,0
+CUST-11015,2024-12-16,23,One year,Enterprise,74.48,1663.37,,0
+CUST-11016,2026-02-01,10,Month-to-month,Basic,57.56,563.44,,0
+CUST-11017,2025-07-19,16,One year,Basic,69.1,1081.28,Switched competitor,1
+CUST-11018,2022-07-06,53,Month-to-month,Basic,108.54,5886.45,Too expensive,1
+CUST-11019,2026-03-25,8,Month-to-month,Pro,99.79,835.76,,0
+CUST-11020,2023-09-24,38,One year,Pro,78.0,3026.83,,0
+CUST-11021,2024-09-05,27,Month-to-month,Enterprise,118.71,3309.95,,0
+CUST-11022,2024-12-10,24,Month-to-month,Basic,63.5,1414.97,Switched competitor,1
+CUST-11023,2025-05-22,18,Two year,Enterprise,105.82,1945.72,,0
+CUST-11024,2025-07-22,16,One year,Pro,113.08,1697.35,,0
+CUST-11025,2022-06-07,54,Month-to-month,Basic,78.52,4433.56,Poor support,1
+CUST-11026,2022-10-17,50,One year,Pro,91.58,4378.97,,0
+CUST-11027,2023-04-27,43,Two year,Enterprise,96.38,3934.11,,0
+CUST-11028,2023-02-14,46,One year,Basic,136.3,6333.56,Too expensive,1
+CUST-11029,2025-03-06,21,Month-to-month,Basic,56.71,1181.07,,0
+CUST-11030,2025-05-04,19,One year,Pro,82.35,1494.48,,0
+CUST-11031,2025-04-16,19,Month-to-month,Pro,90.91,1597.68,,0
+CUST-11032,2025-01-14,22,Month-to-month,Basic,41.75,849.69,,0
+CUST-11033,2024-10-17,25,One year,Basic,58.27,1444.01,,0
+CUST-11034,2024-10-03,26,Two year,Pro,98.85,2497.9,,0
+CUST-11035,2025-12-15,11,Two year,Basic,47.55,485.05,Too expensive,1
+CUST-11036,2022-05-03,55,One year,Basic,70.48,4117.58,,0
+CUST-11037,2022-04-15,56,One year,Basic,125.82,6603.54,,0
+CUST-11038,2024-10-15,25,Month-to-month,Enterprise,115.63,2789.13,,0
+CUST-11039,2025-06-19,17,Month-to-month,Pro,34.33,613.01,,0
+CUST-11040,2024-02-10,34,Two year,Pro,109.53,3839.81,,0
+CUST-11041,2022-09-08,51,Month-to-month,Basic,56.1,2916.97,,0
+CUST-11042,2026-10-10,1,Month-to-month,Pro,59.4,61.83,Poor support,1
+CUST-11043,2023-02-28,45,Month-to-month,Pro,83.97,3821.11,,0
+CUST-11044,2026-04-16,7,Month-to-month,Pro,82.7,571.19,,0
+CUST-11045,2022-08-11,52,Month-to-month,Pro,145.82,8167.83,,0
+CUST-11046,2025-01-03,23,One year,Basic,64.19,1376.53,,0
+CUST-11047,2025-05-04,19,Month-to-month,Basic,110.67,1979.39,,0
+CUST-11048,2024-04-01,32,Two year,Basic,120.65,4126.71,,0
+CUST-11049,2024-07-17,28,Two year,Basic,29.55,812.76,,0
+CUST-11050,2022-04-25,56,One year,Basic,93.39,5340.27,,0
+CUST-11051,2023-05-20,43,Month-to-month,Basic,70.24,2920.82,,0
+CUST-11052,2024-01-07,35,Two year,Basic,71.21,2459.17,,0
+CUST-11053,2022-11-20,49,Month-to-month,Basic,54.41,2668.4,Too expensive,1
+CUST-11054,2026-06-19,5,One year,Pro,85.29,458.1,,0
+CUST-11055,2023-12-23,35,Month-to-month,Pro,141.28,5110.48,Poor support,1
+CUST-11056,2026-07-10,4,Month-to-month,Basic,105.43,439.05,,0
+CUST-11057,2025-10-24,13,Month-to-month,Enterprise,32.07,444.31,,0
+CUST-11058,2022-07-23,53,Two year,Basic,48.93,2449.9,,0
+CUST-11059,2023-05-25,42,Month-to-month,Basic,108.76,4256.27,,0
+CUST-11060,2022-08-19,52,Month-to-month,Pro,32.43,1716.71,,0
+CUST-11061,2022-02-22,58,One year,Basic,77.88,4865.6,,0
+CUST-11062,2023-01-14,47,Two year,Basic,82.09,3554.51,,0
+CUST-11063,2025-04-28,19,Month-to-month,Basic,129.22,2610.14,,0
+CUST-11064,2024-03-30,32,Two year,Pro,103.91,3196.75,,0
+CUST-11065,2026-07-25,4,One year,Basic,73.31,284.26,,0
+CUST-11066,2024-03-09,33,One year,Basic,36.58,1211.24,,0
+CUST-11067,2024-08-08,28,One year,Basic,141.12,3851.37,Poor support,1
+CUST-11068,2026-09-08,2,Month-to-month,Basic,101.27,199.72,,0
+CUST-11069,2022-12-25,47,One year,Basic,122.11,5478.39,,0
+CUST-11070,2026-02-27,9,Month-to-month,Basic,70.03,640.45,,0
+CUST-11071,2022-11-18,49,Month-to-month,Pro,46.83,2261.83,,0
+CUST-11072,2025-05-20,18,One year,Pro,72.76,1384.59,,0
+CUST-11073,2022-01-13,59,Two year,Basic,60.09,3745.65,,0
+CUST-11074,2023-03-28,44,Month-to-month,Pro,55.55,2374.3,,0
+CUST-11075,2024-10-23,25,Month-to-month,Basic,126.66,3229.32,,0
+CUST-11076,2024-05-20,30,One year,Basic,80.11,2502.87,,0
+CUST-11077,2022-02-23,58,Month-to-month,Basic,67.73,3860.21,,0
+CUST-11078,2022-08-21,52,Two year,Pro,95.95,5298.07,,0
+CUST-11079,2022-09-26,50,Month-to-month,Basic,148.65,7656.33,,0
+CUST-11080,2022-11-19,49,Month-to-month,Basic,51.64,2683.57,,0
+CUST-11081,2022-08-14,52,Month-to-month,Basic,138.67,6638.85,,0
+CUST-11082,2026-03-27,8,One year,Pro,99.36,737.74,,0
+CUST-11083,2024-07-27,28,Month-to-month,Enterprise,84.6,2398.35,Too expensive,1
+CUST-11084,2025-03-16,20,Month-to-month,Basic,79.17,1525.23,,0
+CUST-11085,2025-03-23,20,Month-to-month,Pro,63.74,1365.21,,0
+CUST-11086,2024-01-13,35,Month-to-month,Basic,135.9,4605.03,Switched competitor,1
+CUST-11087,2024-03-14,33,Two year,Basic,121.41,3726.87,,0
+CUST-11088,2022-03-25,57,Two year,Pro,32.25,1697.49,Too expensive,1
+CUST-11089,2026-10-19,1,Two year,Basic,59.37,61.35,Switched competitor,1
+CUST-11090,2024-12-09,24,One year,Enterprise,75.58,1820.91,,0
+CUST-11091,2023-09-28,38,Two year,Basic,83.13,2992.21,,0
+CUST-11092,2023-11-22,36,One year,Pro,33.34,1125.84,,0
+CUST-11093,2025-12-14,11,One year,Pro,142.3,1537.97,,0
+CUST-11094,2023-01-26,46,Month-to-month,Enterprise,115.16,5629.76,,0
+CUST-11095,2025-10-03,14,One year,Basic,78.35,1117.82,,0
+CUST-11096,2026-04-28,7,Month-to-month,Basic,66.75,470.99,Poor support,1
+CUST-11097,2024-12-20,23,Month-to-month,Pro,136.87,3038.95,Switched competitor,1
+CUST-11098,2024-07-12,29,Two year,Basic,148.67,4588.8,Switched competitor,1
+CUST-11099,2024-07-06,29,Two year,Pro,130.77,3977.87,Poor support,1
+CUST-11100,2022-06-12,54,One year,Basic,38.71,2001.56,Poor support,1
+CUST-11101,2023-04-24,43,Month-to-month,Pro,96.02,4310.7,,0
+CUST-11102,2022-08-11,52,Month-to-month,Basic,72.55,3620.02,Poor support,1
+CUST-11103,2024-02-20,33,Month-to-month,Pro,70.53,2393.84,,0
+CUST-11104,2024-08-10,28,Month-to-month,Basic,106.11,2796.15,,0
+CUST-11105,2023-04-17,44,Month-to-month,Basic,71.97,3200.23,Too expensive,1
+CUST-11106,2025-01-05,23,One year,Enterprise,52.29,1250.0,,0
+CUST-11107,2024-08-22,27,Month-to-month,Basic,54.36,1354.98,,0
+CUST-11108,2022-06-19,54,One year,Pro,44.67,2497.12,,0
+CUST-11109,2025-05-25,18,Two year,Enterprise,93.06,1654.51,,0
+CUST-11110,2025-04-17,19,Month-to-month,Pro,86.83,1746.14,Too expensive,1
+CUST-11111,2023-08-29,39,Month-to-month,Pro,134.92,5436.0,Switched competitor,1
+CUST-11112,2022-05-23,55,Two year,Basic,147.42,8000.32,Too expensive,1
+CUST-11113,2025-12-13,11,Month-to-month,Basic,74.25,845.42,,0
+CUST-11114,2023-03-21,45,One year,Basic,64.0,3103.69,,0
+CUST-11115,2025-06-05,18,One year,Enterprise,119.46,2254.72,,0
+CUST-11116,2026-08-17,3,One year,Enterprise,136.53,418.31,,0
+CUST-11117,2023-06-14,42,Month-to-month,Pro,113.13,4997.65,Switched competitor,1
+CUST-11118,2022-03-22,57,Month-to-month,Basic,137.2,7878.24,Switched competitor,1
+CUST-11119,2024-02-02,34,One year,Enterprise,87.09,3119.38,Switched competitor,1
+CUST-11120,2022-09-05,51,Month-to-month,Basic,146.08,7412.21,,0
+CUST-11121,2026-03-22,8,One year,Basic,51.24,422.43,,0
+CUST-11122,2023-09-16,39,Month-to-month,Basic,88.58,3186.27,,0
+CUST-11123,2023-04-26,43,One year,Basic,65.89,2869.17,Poor support,1
+CUST-11124,2022-03-03,57,One year,Pro,47.89,2780.05,,0
+CUST-11125,2023-11-21,36,Month-to-month,Enterprise,120.8,4207.01,,0
+CUST-11126,2022-04-24,56,One year,Pro,115.61,6436.63,,0
+CUST-11127,2022-01-02,59,Two year,Basic,113.71,6430.75,,0
+CUST-11128,2023-08-25,39,Month-to-month,Basic,98.68,3659.8,,0
+CUST-11129,2025-05-30,18,One year,Pro,131.28,2425.73,,0
+CUST-11130,2026-06-07,5,Two year,Basic,40.81,219.1,,0
+CUST-11131,2026-02-27,9,Two year,Pro,37.46,352.61,Poor support,1
+CUST-11132,2023-12-09,36,Month-to-month,Basic,49.67,1775.94,Poor support,1
+CUST-11133,2024-06-30,29,Month-to-month,Pro,126.91,3960.3,,0
+CUST-11134,2023-04-29,43,Month-to-month,Pro,119.78,5554.69,,0
+CUST-11135,2025-09-28,14,One year,Pro,134.04,1909.53,,0
+CUST-11136,2026-02-28,9,Month-to-month,Pro,87.01,809.98,,0
+CUST-11137,2023-05-24,42,One year,Basic,82.8,3305.01,,0
+CUST-11138,2026-09-20,2,One year,Basic,87.62,176.88,,0
+CUST-11139,2022-04-03,56,Month-to-month,Pro,133.56,7128.99,,0
+CUST-11140,2026-04-24,7,One year,Pro,35.71,254.14,,0
+CUST-11141,2024-07-12,29,Month-to-month,Pro,63.25,1745.24,,0
+CUST-11142,2025-11-18,12,Two year,Pro,31.68,381.23,,0
+CUST-11143,2026-05-15,6,Two year,Pro,111.82,683.19,,0
+CUST-11144,2022-05-04,55,One year,Pro,47.33,2417.91,,0
+CUST-11145,2022-12-31,47,Two year,Basic,51.58,2370.22,,0
+CUST-11146,2024-02-08,34,One year,Enterprise,55.58,1777.13,,0
+CUST-11147,2023-09-29,38,Month-to-month,Pro,59.29,2237.19,,0
+CUST-11148,2025-09-27,14,Two year,Basic,119.81,1655.17,,0
+CUST-11149,2025-05-29,18,Month-to-month,Pro,134.37,2332.95,,0
+CUST-11150,2022-09-20,51,Month-to-month,Basic,97.59,5090.46,,0
+CUST-11151,2023-09-22,38,One year,Basic,146.44,6001.37,,0
+CUST-11152,2022-03-25,57,One year,Basic,91.67,5032.7,Poor support,1
+CUST-11153,2022-11-22,49,One year,Basic,92.43,4407.32,,0
+CUST-11154,2023-06-09,42,Month-to-month,Pro,121.44,5483.22,,0
+CUST-11155,2023-12-06,36,One year,Basic,110.04,3786.84,,0
+CUST-11156,2026-06-03,6,Month-to-month,Pro,117.15,697.0,,0
+CUST-11157,2026-02-14,9,Month-to-month,Pro,123.32,1100.38,Switched competitor,1
+CUST-11158,2024-02-23,33,Month-to-month,Basic,60.21,1975.63,,0
+CUST-11159,2024-03-14,33,One year,Pro,119.75,3948.42,Poor support,1
+CUST-11160,2026-04-20,7,Month-to-month,Basic,93.06,650.25,,0
+CUST-11161,2026-07-10,4,Month-to-month,Pro,101.89,386.15,Too expensive,1
+CUST-11162,2022-11-14,49,Month-to-month,Basic,72.94,3766.85,,0
+CUST-11163,2024-12-23,23,One year,Pro,51.24,1094.94,,0
+CUST-11164,2025-01-03,23,Month-to-month,Basic,124.42,2893.5,Poor support,1
+CUST-11165,2024-02-10,34,One year,Basic,52.26,1822.24,,0
+CUST-11166,2026-09-02,3,One year,Pro,105.68,294.23,,0
+CUST-11167,2025-10-30,13,One year,Pro,140.86,1734.33,,0
+CUST-11168,2023-10-25,37,Month-to-month,Basic,105.64,4022.91,,0
+CUST-11169,2023-07-30,40,One year,Enterprise,31.85,1241.93,,0
+CUST-11170,2023-06-06,42,Month-to-month,Basic,35.25,1565.36,,0
+CUST-11171,2023-09-24,38,Month-to-month,Pro,115.89,4096.19,,0
+CUST-11172,2022-12-09,48,One year,Basic,73.68,3564.58,,0
+CUST-11173,2023-09-21,38,Month-to-month,Basic,124.34,5087.95,,0
+CUST-11174,2023-08-07,40,Two year,Enterprise,51.66,2035.02,,0
+CUST-11175,2025-08-23,15,One year,Pro,80.74,1136.05,Poor support,1
+CUST-11176,2025-05-09,19,Month-to-month,Enterprise,113.01,2249.24,,0
+CUST-11177,2025-05-01,19,Month-to-month,Basic,35.28,628.0,,0
+CUST-11178,2024-04-18,31,Month-to-month,Basic,34.72,993.95,,0
+CUST-11179,2023-06-27,41,One year,Basic,96.56,3820.43,,0
+CUST-11180,2024-04-03,32,Two year,Pro,36.2,1216.65,,0
+CUST-11181,2022-07-22,53,Two year,Pro,88.59,5051.45,,0
+CUST-11182,2023-06-04,42,Month-to-month,Basic,87.27,3894.46,,0
+CUST-11183,2026-09-18,2,Month-to-month,Pro,119.89,233.65,Poor support,1
+CUST-11184,2024-01-15,35,Month-to-month,Basic,69.99,2453.97,Switched competitor,1
+CUST-11185,2022-07-15,53,Two year,Basic,52.98,2707.4,Poor support,1
+CUST-11186,2022-10-22,50,Month-to-month,Basic,147.02,6908.79,,0
+CUST-11187,2025-02-17,21,Two year,Pro,51.43,1022.31,Poor support,1
+CUST-11188,2022-03-01,57,Month-to-month,Pro,92.12,5456.05,Switched competitor,1
+CUST-11189,2023-10-12,38,One year,Basic,50.31,1973.8,Too expensive,1
+CUST-11190,2022-01-18,59,Two year,Enterprise,136.0,8086.5,Switched competitor,1
+CUST-11191,2026-01-28,10,Two year,Pro,80.99,814.77,,0
+CUST-11192,2023-05-24,42,One year,Basic,84.88,3579.17,,0
+CUST-11193,2026-02-18,9,Month-to-month,Pro,92.3,858.19,Too expensive,1
+CUST-11194,2025-05-02,19,Month-to-month,Basic,143.29,2909.9,,0
+CUST-11195,2026-10-14,1,Month-to-month,Basic,106.43,105.68,Poor support,1
+CUST-11196,2025-05-09,19,Month-to-month,Pro,143.34,2909.28,,0
+CUST-11197,2026-06-09,5,Two year,Basic,99.83,531.72,,0
+CUST-11198,2023-11-15,37,One year,Pro,108.14,3956.93,,0
+CUST-11199,2022-04-13,56,Two year,Basic,92.49,5084.33,Switched competitor,1
