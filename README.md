@@ -4,5 +4,5 @@ My submissions for Prior Labs' **Advent of TabPFN-4** challenges.
 
 | Challenge | Folder | Status |
 |---|---|---|
-| Day 1: Go Big with TabPFN-4 | [`day-01-go-big-with-tabpfn-4/`](day-01-go-big-with-tabpfn-4/) | Completed ([`walkthrough.ipynb`](day-01-go-big-with-tabpfn-4/walkthrough.ipynb)) |
-| Impress the Grandmaster | [`day-02-impress-the-grandmaster/`](day-02-impress-the-grandmaster/) | Coming soon |
+| Go Big with TabPFN-4 | [`day-01-go-big-with-tabpfn-4/`](day-01-go-big-with-tabpfn-4/) | Completed ([`walkthrough.ipynb`](day-01-go-big-with-tabpfn-4/walkthrough.ipynb)) |
+| Impress the Grandmaster | [`day-02-impress-the-grandmaster/`](day-02-impress-the-grandmaster/) | Completed ([`README.md`](day-02-impress-the-grandmaster/README.md)) |

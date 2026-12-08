@@ -78,6 +78,7 @@ class AutofitDiscordBot(commands.Bot):
         self.report_server = ReportServer(
             backend, port=report_port, public_base_url=report_base_url
         )
+        self._last_scoreboard_sig: dict[str, tuple[Any, ...]] = {}
         self._register_commands()
 
     async def setup_hook(self) -> None:
@@ -310,10 +311,22 @@ class AutofitDiscordBot(commands.Bot):
                     wait=True,
                 )
                 slug_short = bundle.source.split("/")[-1][:30]
-                thread = await anchor.create_thread(
-                    name=f"kaggle-{slug_short}-{target[:20]}"[:100],
-                    auto_archive_duration=1440,
-                )
+                thread_name = f"kaggle-{slug_short}-{target[:20]}"[:100]
+                try:
+                    msg_obj = await channel.fetch_message(anchor.id)
+                    thread = await msg_obj.create_thread(
+                        name=thread_name,
+                        auto_archive_duration=1440,
+                    )
+                except Exception:  # noqa: BLE001
+                    try:
+                        thread = await channel.create_thread(
+                            name=thread_name,
+                            type=discord.ChannelType.public_thread,
+                            auto_archive_duration=1440,
+                        )
+                    except Exception:  # noqa: BLE001
+                        thread = channel
             elif isinstance(channel, discord.Thread):
                 thread = channel
                 await interaction.followup.send(
@@ -734,7 +747,7 @@ class AutofitDiscordBot(commands.Bot):
     # Background live poller
     # ------------------------------------------------------------------
 
-    @tasks.loop(seconds=5.0)
+    @tasks.loop(seconds=8.0)
     async def poll_sessions(self) -> None:
         for rec in self.store.active_records():
             try:
@@ -800,23 +813,35 @@ class AutofitDiscordBot(commands.Bot):
         if not isinstance(thread, (discord.Thread, discord.TextChannel)):
             return
 
-        # 1. Update pinned scoreboard embed
+        # 1. Update pinned scoreboard embed only when state actually changed (avoids Discord 429s)
         controls = st.get("control") or {}
-        sb_embed = build_scoreboard_embed(st, context=rec.context, is_mock=self.is_mock)
-        ctrl_view = SessionControlView(
-            self.backend,
-            rec.session_id,
-            paused=bool(st.get("paused")),
-            review_on=bool(controls.get("approval")),
-            finished=bool(st.get("finished")),
-            live_url=self.report_server.report_url(rec.session_id)
-            if st.get("finished")
-            else self.report_server.live_url(rec.session_id),
+        sig = (
+            st.get("state"),
+            st.get("phase"),
+            st.get("experiments_done"),
+            st.get("paused"),
+            bool(controls.get("approval")),
+            len(st.get("pending") or []),
+            st.get("llm_cost_usd"),
+            (st.get("last_said") or {}).get("text"),
+            st.get("finished"),
         )
-        if rec.scoreboard_message_id:
+        if rec.scoreboard_message_id and self._last_scoreboard_sig.get(rec.session_id) != sig:
+            sb_embed = build_scoreboard_embed(st, context=rec.context, is_mock=self.is_mock)
+            ctrl_view = SessionControlView(
+                self.backend,
+                rec.session_id,
+                paused=bool(st.get("paused")),
+                review_on=bool(controls.get("approval")),
+                finished=bool(st.get("finished")),
+                live_url=self.report_server.report_url(rec.session_id)
+                if st.get("finished")
+                else self.report_server.live_url(rec.session_id),
+            )
             try:
                 msg = await thread.fetch_message(rec.scoreboard_message_id)
                 await msg.edit(embed=sb_embed, view=ctrl_view)
+                self._last_scoreboard_sig[rec.session_id] = sig
             except discord.HTTPException:
                 pass
 
