@@ -38,7 +38,7 @@ class DatasetProfile:
     def suggested_drops(self) -> list[str]:
         """Columns recommended to drop before baseline."""
         ordered: list[str] = []
-        for col in [*self.suspected_id_cols, *self.constant_cols]:
+        for col in [*self.suspected_id_cols, *self.constant_cols, *self.suspected_leak_cols]:
             if col not in ordered and col != self.target:
                 ordered.append(col)
         return ordered

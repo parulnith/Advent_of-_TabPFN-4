@@ -34,6 +34,7 @@ def test_profile_binary_churn_detects_ids_constants_and_leaks(tmp_path: Path) ->
     assert "churn_reason" in prof.suspected_leak_cols
     assert "customer_id" in prof.suggested_drops
     assert "const_flag" in prof.suggested_drops
+    assert "churn_reason" in prof.suggested_drops
     assert "churn" not in prof.suggested_drops
 
 

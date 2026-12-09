@@ -81,7 +81,7 @@ def build_framing_embed(
         )
     if drop_columns:
         embed.add_field(
-            name="Auto-Dropped Columns (ID / Constant)",
+            name="Auto-Dropped Columns (ID / Constant / Leakage)",
             value=", ".join(f"`{c}`" for c in drop_columns),
             inline=False,
         )
