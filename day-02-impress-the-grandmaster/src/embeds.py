@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,23 @@ _COLOR_GOLD = 0xFEE75C
 _COLOR_ORANGE = 0xE67E22
 _COLOR_RED = 0xED4245
 _COLOR_GRAY = 0x95A5A6
+
+_ABS_PATH_RE = re.compile(
+    r"(?:(?<=^)|(?<=[\s(\['\"`:]))((?:/(?:Users|home|tmp|var|private|opt)/|[A-Za-z]:[\\/])[^\s)\]'\"`]+)"
+)
+
+
+def _redact_local_paths(text: str) -> str:
+    """Replace absolute local filesystem paths with just their filename."""
+
+    def _replace(match: re.Match[str]) -> str:
+        raw = match.group(1)
+        trimmed = raw.rstrip(".,;:")
+        suffix = raw[len(trimmed) :]
+        name = Path(trimmed.replace("\\", "/")).name or "file"
+        return f"`{name}`{suffix}"
+
+    return _ABS_PATH_RE.sub(_replace, text)
 
 
 def _fmt_score(val: object) -> str:
@@ -371,7 +389,7 @@ def build_prediction_alert_embed(
 
     embed = discord.Embed(
         title=f"🔮 Predictions Ready — {n_rows:,} Rows Scored",
-        description=str(pred_result.get("text") or f"Scored {n_rows:,} rows."),
+        description=_redact_local_paths(str(pred_result.get("text") or f"Scored {n_rows:,} rows.")),
         color=_COLOR_BLURPLE,
     )
 
@@ -628,13 +646,14 @@ def build_doctor_embed(doctor_payload: dict[str, Any]) -> discord.Embed:
     lines = []
     for chk in checks:
         icon = "✅" if chk.get("ok") else "❌"
-        line = f"{icon} {chk.get('detail', '')}"
+        detail = _redact_local_paths(str(chk.get("detail", "")))
+        line = f"{icon} {detail}"
         if not chk.get("ok") and chk.get("fix"):
-            line += f"\n↳ _{chk['fix']}_"
+            line += f"\n↳ _{_redact_local_paths(str(chk['fix']))}_"
         lines.append(line)
     embed = discord.Embed(
         title="🩺 Autofit Doctor",
-        description="\n".join(lines) or str(doctor_payload.get("text") or ""),
+        description="\n".join(lines) or _redact_local_paths(str(doctor_payload.get("text") or "")),
         color=_COLOR_GREEN if ok else _COLOR_RED,
     )
     return embed
