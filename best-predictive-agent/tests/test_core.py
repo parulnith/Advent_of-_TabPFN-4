@@ -71,11 +71,14 @@ def test_api_endpoints_and_csv_upload(monkeypatch):
     assert sh.status_code == 200
     assert len(sh.json()["catalog"]) > 10
 
-    chat = client.post("/api/chat", json={"question": "Which Tata EVs under 20 lakh have ARAI range over 400 km?"})
+    chat = client.post(
+        "/api/chat",
+        json={"question": "Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?"},
+    )
     assert chat.status_code == 200
     assert chat.json()["routing"]["route"] == "lookup"
 
-    amb = client.post("/api/chat", json={"question": "Does AC really reduce EV range in Indian summers?"})
+    amb = client.post("/api/chat", json={"question": "How much range does AC actually cost an EV in Indian summers?"})
     assert amb.status_code == 200
     assert amb.json()["routing"]["route"] == "ambiguous"
     assert amb.json()["answer"]

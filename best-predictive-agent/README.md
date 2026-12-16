@@ -15,9 +15,9 @@
 
 | Route | Example Dealership Question | What Happens |
 |---|---|---|
-| **Lookup** | *"Show me all Tata and MG EVs under 20 lakh with more than 400 km certified range"* | Runs a safe read-only DuckDB `SELECT` query (`app/agent.py`). TabPFN is **not** called. |
+| **Lookup** | *"Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?"* | Looks predictive, but asks about past recorded trips → runs a safe read-only DuckDB `SELECT` query (`app/agent.py`). TabPFN is **not** called. |
 | **Prediction / What-If** | *"A buyer wants a 3-year-old Tata Nexon EV Long Range for a 220 km Mumbai–Pune ghat trip in 42°C summer heat with 4 passengers and AC on — will it make it on one charge?"* | Runs TabPFN readiness & leakage checks (`energy_consumption_kWh_per_km` auto-dropped), then calls **Prior Labs TabPFN MCP** + `tabpfn-client` (`app/tabpfn_mcp.py`) for `p10–p90` range bounds and top factors. |
-| **Ambiguous** | *"Does running the AC in Indian summers really cut down EV range?"* | Automatically checks historical records **and** runs a controlled TabPFN AC On vs. Off comparison. |
+| **Ambiguous** | *"How much range does AC actually cost an EV in Indian summers?"* | Automatically checks historical records **and** runs a controlled TabPFN AC On vs. Off comparison. |
 | **Not in dataset** | *"What will the resale value of a Tata Nexon EV be after 3 years?"* | Refuses to let an LLM guess, explains what target is missing, and tells the user which CSV columns would be needed. |
 
 ---

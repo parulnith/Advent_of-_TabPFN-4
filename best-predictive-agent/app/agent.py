@@ -71,7 +71,14 @@ def run_lookup(question: str, historical_df: pd.DataFrame, showroom_df: pd.DataF
         q = question.lower()
         target_df = showroom_df if showroom_df is not None and not showroom_df.empty else historical_df
         sql = "SELECT make, model, variant, price_lakh_INR, ARAI_certified_range_km, typical_real_range_km FROM showroom ORDER BY price_lakh_INR LIMIT 12"
-        if "tata" in q or "mg" in q:
+        if "heavy traffic" in q or "lost the most" in q or "past trip" in q:
+            sql = (
+                "SELECT make, model, variant, ROUND(AVG(ARAI_certified_range_km - real_world_range_km), 1) AS avg_drop_km, "
+                "ROUND(AVG(real_world_range_km), 1) AS avg_real_km "
+                "FROM historical WHERE price_lakh_INR <= 20 AND traffic_condition = 2 "
+                "GROUP BY 1, 2, 3 ORDER BY avg_drop_km DESC LIMIT 8"
+            )
+        elif "tata" in q or "mg" in q:
             sql = (
                 "SELECT make, model, variant, price_lakh_INR, battery_capacity_kWh, ARAI_certified_range_km, typical_real_range_km "
                 "FROM showroom WHERE make IN ('Tata', 'MG') AND price_lakh_INR <= 20 AND ARAI_certified_range_km >= 400 "

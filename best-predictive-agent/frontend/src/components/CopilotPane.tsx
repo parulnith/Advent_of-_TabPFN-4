@@ -31,20 +31,20 @@ export function humanizeFeature(name: string): string {
 
 const EV_EXAMPLES = [
   {
-    label: "Compare Tata & MG EVs under ₹20 Lakh",
-    question: "Show me all Tata and MG EVs under 20 lakh with more than 400 km certified range",
+    label: "Which EVs under ₹20L lost the most range in heavy traffic?",
+    question: "Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?",
   },
   {
-    label: "Mumbai–Pune summer trip in Nexon EV?",
+    label: "Will a 3-yr Nexon EV make a 220 km summer ghat trip?",
     question:
       "A buyer wants a 3-year-old Tata Nexon EV Long Range for a 220 km Mumbai–Pune ghat trip in 42°C summer heat with 4 passengers and AC on — will it make it on one charge?",
   },
   {
-    label: "Does Indian summer AC cut EV range?",
-    question: "Does running the AC in Indian summers really cut down EV range?",
+    label: "How much range does AC actually cost in Indian summers?",
+    question: "How much range does AC actually cost an EV in Indian summers?",
   },
   {
-    label: "3-year resale value of Nexon EV?",
+    label: "What will a Nexon EV's resale value be in 3 years?",
     question: "What will the resale value of a Tata Nexon EV be after 3 years?",
   },
 ];

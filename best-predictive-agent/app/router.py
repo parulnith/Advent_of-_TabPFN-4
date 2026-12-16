@@ -63,16 +63,20 @@ def _rule_fallback(question: str, target_column: str | None = None) -> dict:
     what_if_words = ["what if", "if i ", "switch to", "lower speed", "turn off ac", "eco mode", "instead of"]
     pred_words = [
         "will ", "would ", "predict", "forecast", "estimate", "likely",
-        "chance", "can i make", "safely", "expected", "fair price", "risk",
+        "chance", "can i make", "safely", "expected", "fair price", "risk", "make it",
     ]
     lookup_words = [
         "how many", "which ", "list ", "show ", "average ", "median ",
         "count ", "top ", "cheapest", "highest", "under ", "above ", "most ",
+        "past trips", "recorded", "lost the most",
     ]
 
     is_what_if = any(w in q for w in what_if_words)
     p_hits = sum(1 for w in pred_words if w in q) + (2 if is_what_if else 0)
     l_hits = sum(1 for w in lookup_words if w in q)
+
+    if "past trip" in q or "recorded" in q or "lost the most" in q:
+        l_hits += 3
 
     if p_hits == 0 and l_hits == 0:
         return {
@@ -190,10 +194,10 @@ Available columns: {', '.join(columns)}.
 Predictable target column in this table: {target_desc}.
 
 Decide whether the user's question is:
-- "lookup": can be answered directly by filtering, counting, or aggregating existing rows in the table (e.g. "Which Tata EVs under 20 lakh have ARAI range > 400?", "What was the average range in Bangalore?").
-- "prediction": asks to predict or estimate '{target_desc}' for a specific new/unseen scenario or a "what if" change using the columns in this table (e.g. "Will my 3-year-old Nexon EV make a 260 km trip in 42C heat?", "What if I switch to Eco mode?").
+- "lookup": can be answered directly by filtering, counting, ranking, or aggregating existing/past rows in the table (including tricky past-trip questions like "Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?" or "What was the average range drop in Bangalore?"). Even if it mentions real-world range or traffic, asking what happened in past recorded trips is ALWAYS "lookup"!
+- "prediction": asks to predict or estimate '{target_desc}' for a specific new/unseen scenario, customer trip, or "what if" change using the columns in this table (e.g. "A buyer wants a 3-year-old Nexon EV for a 220 km trip in 42C heat — will it make it?", "What if I switch to Eco mode?").
 - "cannot_predict": looks like a prediction question (e.g. resale value in 3 years, battery fire risk, insurance cost, charging time, maintenance cost, stock price, weather tomorrow), BUT the target or required data is NOT in this dataset's columns or '{target_desc}'. Set `missing_data_needed` to 2-3 plain-English data columns the user would need to add to their CSV.
-- "ambiguous": broad general question that could reasonably mean EITHER past table stats OR a controlled TabPFN prediction for '{target_desc}' (e.g. "Does AC really kill EV range in Indian summers?").
+- "ambiguous": broad general question about a factor's effect that could reasonably mean EITHER past table averages OR a controlled TabPFN prediction for '{target_desc}' (e.g. "How much range does AC actually cost an EV in Indian summers?" or "Does AC really cut EV range?").
 
 Always set lookup_prob and prediction_prob so they sum to ~1.0 (for cannot_predict set prediction_prob ~0.95).
 Write `reason` in one short, plain-English sentence.
