@@ -119,7 +119,7 @@ def _rule_fallback(question: str, target_column: str | None = None) -> dict:
         "prediction_prob": 0.12,
         "is_ambiguous": False,
         "is_what_if": False,
-        "reason": "Answer already lives in the existing table, so a direct SQL lookup handles it.",
+        "reason": "Answer already lives in the existing table, so a direct pandas lookup handles it.",
         "clarification_options": [],
         "router_backend": "fallback_rules",
     }

@@ -1,28 +1,37 @@
-"""Agent logic: safe SQL lookups, natural-language trip extraction, and plain-English answers."""
+"""Agent logic: safe pure-pandas lookups, natural-language trip extraction, and plain-English answers."""
 
 from __future__ import annotations
 
 import os
 import re
-from typing import Any
+from typing import Any, Literal
 
-import duckdb
 import pandas as pd
 from google import genai
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.router import route_question
 from app.tabpfn_mcp import predict_with_tabpfn
 
-UNSAFE_SQL_RE = re.compile(
-    r"\b(DROP|DELETE|INSERT|UPDATE|ALTER|CREATE|REPLACE|TRUNCATE|COPY|ATTACH|DETACH|PRAGMA|CALL|READ_CSV|READ_PARQUET)\b",
-    re.IGNORECASE,
-)
+
+class FilterCond(BaseModel):
+    column: str
+    op: Literal["==", "!=", "<", "<=", ">", ">=", "in", "contains"]
+    value: str | float | int | None = None
+    values: list[str] = Field(default_factory=list)
 
 
-class LookupSQL(BaseModel):
-    sql: str
-    short_explanation: str
+class PandasLookupPlan(BaseModel):
+    table: Literal["historical", "showroom"] = "historical"
+    filters: list[FilterCond] = Field(default_factory=list)
+    computed_diff: list[str] = Field(default_factory=list)
+    group_by: list[str] = Field(default_factory=list)
+    metric_col: str | None = None
+    agg: Literal["mean", "median", "sum", "count", "min", "max"] | None = None
+    sort_by: str | None = None
+    ascending: bool = False
+    limit: int = 12
+    short_explanation: str = ""
 
 
 class TripExtraction(BaseModel):
@@ -46,52 +55,129 @@ class TripExtraction(BaseModel):
     what_if_traffic_condition: int | None = None
 
 
-def validate_readonly_sql(sql: str) -> str:
-    cleaned = sql.strip().rstrip(";").strip()
-    if ";" in cleaned:
-        raise ValueError("Multiple SQL statements are not allowed.")
-    upper = cleaned.upper()
-    if not (upper.startswith("SELECT ") or upper.startswith("WITH ")):
-        raise ValueError("Only read-only SELECT queries are allowed.")
-    if UNSAFE_SQL_RE.search(cleaned):
-        raise ValueError("Query contains a disallowed SQL keyword.")
-    return cleaned
+def execute_pandas_plan(
+    plan: PandasLookupPlan,
+    historical_df: pd.DataFrame,
+    showroom_df: pd.DataFrame | None = None,
+) -> tuple[pd.DataFrame, str]:
+    """Safely filter, group, and aggregate a DataFrame using validated column names only."""
+    use_showroom = plan.table == "showroom" and showroom_df is not None and not showroom_df.empty
+    df = (showroom_df if use_showroom else historical_df).copy()
+    table_name = "showroom" if use_showroom else "historical"
+    steps = [table_name]
+
+    for f in plan.filters:
+        if f.column not in df.columns:
+            raise ValueError(f"Unknown column '{f.column}' in {table_name}.")
+        col = df[f.column]
+        if f.op == "in":
+            targets = [str(v).lower() for v in (f.values or ([f.value] if f.value is not None else []))]
+            df = df[col.astype(str).str.lower().isin(targets)]
+            steps.append(f"[isin({f.column}, {targets})]")
+        elif f.op == "contains":
+            df = df[col.astype(str).str.lower().str.contains(str(f.value or "").lower(), na=False)]
+            steps.append(f"[{f.column}.contains({f.value!r})]")
+        else:
+            val = f.value
+            if pd.api.types.is_numeric_dtype(col) and isinstance(val, str):
+                val = float(val) if "." in val else int(val)
+            ops = {
+                "==": col == val,
+                "!=": col != val,
+                "<": col < val,
+                "<=": col <= val,
+                ">": col > val,
+                ">=": col >= val,
+            }
+            df = df[ops[f.op]]
+            steps.append(f"[{f.column} {f.op} {val!r}]")
+
+    if len(plan.computed_diff) == 2:
+        a, b = plan.computed_diff
+        if a not in df.columns or b not in df.columns:
+            raise ValueError(f"Unknown computed_diff column(s): {plan.computed_diff}")
+        df["range_drop_km"] = pd.to_numeric(df[a], errors="coerce") - pd.to_numeric(df[b], errors="coerce")
+        steps.append(f".assign(range_drop_km={a} - {b})")
+
+    for g in plan.group_by:
+        if g not in df.columns:
+            raise ValueError(f"Unknown group_by column '{g}'.")
+
+    metric_col = plan.metric_col
+    if metric_col and metric_col not in df.columns:
+        raise ValueError(f"Unknown metric column '{metric_col}'.")
+
+    if plan.group_by and metric_col and plan.agg:
+        res_df = df.groupby(plan.group_by, as_index=False)[metric_col].agg(plan.agg)
+        out_col = f"{plan.agg}_{metric_col}"
+        res_df = res_df.rename(columns={metric_col: out_col})
+        steps.append(f".groupby({plan.group_by})[{metric_col!r}].{plan.agg}()")
+        sort_col = plan.sort_by if (plan.sort_by in res_df.columns) else out_col
+    elif metric_col and plan.agg and not plan.group_by:
+        val = getattr(df[metric_col], plan.agg)()
+        res_df = pd.DataFrame([{f"{plan.agg}_{metric_col}": round(float(val), 2) if pd.notna(val) else None}])
+        steps.append(f"[{metric_col!r}].{plan.agg}()")
+        sort_col = None
+    else:
+        res_df = df
+        sort_col = plan.sort_by if (plan.sort_by in res_df.columns) else None
+
+    if sort_col and sort_col in res_df.columns and not res_df.empty:
+        res_df = res_df.sort_values(sort_col, ascending=plan.ascending)
+        steps.append(f".sort_values({sort_col!r}, ascending={plan.ascending})")
+
+    cap = min(max(int(plan.limit or 12), 1), 20)
+    res_df = res_df.head(cap).round(2).reset_index(drop=True)
+    steps.append(f".head({cap})")
+    return res_df, "".join(steps)
 
 
 def run_lookup(question: str, historical_df: pd.DataFrame, showroom_df: pd.DataFrame | None = None) -> dict[str, Any]:
-    """Answer a factual table question with a safe DuckDB SELECT query."""
+    """Answer a factual table question safely with pure pandas."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    con = duckdb.connect(":memory:")
-    con.register("historical", historical_df)
-    if showroom_df is not None and not showroom_df.empty:
-        con.register("showroom", showroom_df)
 
     if not api_key:
-        # Clean non-LLM fallback for basic showroom/table exploration before adding keys
         q = question.lower()
-        target_df = showroom_df if showroom_df is not None and not showroom_df.empty else historical_df
-        sql = "SELECT make, model, variant, price_lakh_INR, ARAI_certified_range_km, typical_real_range_km FROM showroom ORDER BY price_lakh_INR LIMIT 12"
-        if "heavy traffic" in q or "lost the most" in q or "past trip" in q:
-            sql = (
-                "SELECT make, model, variant, ROUND(AVG(ARAI_certified_range_km - real_world_range_km), 1) AS avg_drop_km, "
-                "ROUND(AVG(real_world_range_km), 1) AS avg_real_km "
-                "FROM historical WHERE price_lakh_INR <= 20 AND traffic_condition = 2 "
-                "GROUP BY 1, 2, 3 ORDER BY avg_drop_km DESC LIMIT 8"
+        has_showroom = showroom_df is not None and not showroom_df.empty
+        if has_showroom and ("heavy traffic" in q or "lost the most" in q or "past trip" in q):
+            plan = PandasLookupPlan(
+                table="historical",
+                filters=[
+                    FilterCond(column="price_lakh_INR", op="<=", value=20),
+                    FilterCond(column="traffic_condition", op="==", value=2),
+                ],
+                computed_diff=["ARAI_certified_range_km", "real_world_range_km"],
+                group_by=["make", "model", "variant"],
+                metric_col="range_drop_km",
+                agg="mean",
+                ascending=False,
+                limit=8,
             )
-        elif "tata" in q or "mg" in q:
-            sql = (
-                "SELECT make, model, variant, price_lakh_INR, battery_capacity_kWh, ARAI_certified_range_km, typical_real_range_km "
-                "FROM showroom WHERE make IN ('Tata', 'MG') AND price_lakh_INR <= 20 AND ARAI_certified_range_km >= 400 "
-                "ORDER BY ARAI_certified_range_km DESC"
+        elif has_showroom and ("tata" in q or "mg" in q):
+            plan = PandasLookupPlan(
+                table="showroom",
+                filters=[
+                    FilterCond(column="make", op="in", values=["Tata", "MG"]),
+                    FilterCond(column="price_lakh_INR", op="<=", value=20),
+                    FilterCond(column="ARAI_certified_range_km", op=">=", value=400),
+                ],
+                sort_by="ARAI_certified_range_km",
+                ascending=False,
+                limit=12,
             )
-        if target_df is historical_df:
-            sql = f"SELECT * FROM historical LIMIT 10"
-        res_df = con.execute(sql).fetchdf()
+        else:
+            plan = PandasLookupPlan(
+                table="showroom" if has_showroom else "historical",
+                sort_by="price_lakh_INR" if (has_showroom and "price_lakh_INR" in showroom_df.columns) else None,
+                ascending=True,
+                limit=10,
+            )
+        res_df, code = execute_pandas_plan(plan, historical_df, showroom_df)
         return {
-            "sql": sql,
+            "code": code,
             "rows": res_df.to_dict(orient="records"),
             "row_count": len(res_df),
-            "answer": f"Found {len(res_df)} matching rows in the table (add GEMINI_API_KEY for free-form SQL questions).",
+            "answer": f"Found {len(res_df)} matching rows in the table (add GEMINI_API_KEY for free-form questions).",
         }
 
     model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
@@ -101,36 +187,37 @@ def run_lookup(question: str, historical_df: pd.DataFrame, showroom_df: pd.DataF
     if showroom_df is not None and not showroom_df.empty:
         tables_desc += (
             f"\nTable `showroom` ({len(showroom_df)} unique EV variants) columns: {list(showroom_df.columns)}. "
-            "Use `showroom` when the user asks about EV models, prices in Lakh, battery sizes, or ARAI range; "
-            "use `historical` when the user asks about driving trips, AC, temperature, city roads, or averages."
+            "Use `showroom` for static EV models, prices, battery sizes, or ARAI specs; "
+            "use `historical` for past driving trips, traffic, AC, temperature, or range drop."
         )
 
-    prompt = f"""Write one valid DuckDB SELECT query to answer the user's question.
+    prompt = f"""Build a PandasLookupPlan to answer the user's question from the table.
 {tables_desc}
 Rules:
-- Read-only SELECT only (limit output to at most 20 rows).
-- Remember encodings in `historical`: ac_usage (0=Off, 1=On), terrain_type (0=Flat, 1=Mixed/Ghats, 2=Steep Hills), traffic_condition (0=Light, 1=Moderate, 2=Heavy Jam), driving_style (0=Eco, 1=Normal, 2=Sport).
-- Return clean, rounded numbers where helpful.
+- Only use exact column names from the chosen table.
+- Encodings in `historical`: ac_usage (0=Off, 1=On), terrain_type (0=Flat, 1=Mixed/Ghats, 2=Steep Hills), traffic_condition (0=Light, 1=Moderate, 2=Heavy Jam), driving_style (0=Eco, 1=Normal, 2=Sport).
+- If the user asks about "range lost" / "range drop", set computed_diff=['ARAI_certified_range_km', 'real_world_range_km'] and set metric_col='range_drop_km'.
+- For op='in', put choices in `values` (list of strings). For numeric comparisons, put a number in `value`.
+- Keep limit <= 20.
 
 Question: {question}"""
 
     resp = client.models.generate_content(
         model=model_name,
         contents=prompt,
-        config={"response_mime_type": "application/json", "response_schema": LookupSQL, "temperature": 0.0},
+        config={"response_mime_type": "application/json", "response_schema": PandasLookupPlan, "temperature": 0.0},
     )
-    parsed: LookupSQL = resp.parsed
-    safe_sql = validate_readonly_sql(parsed.sql)
-    res_df = con.execute(safe_sql).fetchdf()
-    rows = res_df.head(20).round(2).to_dict(orient="records")
+    parsed: PandasLookupPlan = resp.parsed
+    res_df, code = execute_pandas_plan(parsed, historical_df, showroom_df)
+    rows = res_df.to_dict(orient="records")
 
     summary_prompt = (
-        f"Question: {question}\nSQL run: {safe_sql}\nResults ({len(res_df)} rows): {rows[:12]}\n"
+        f"Question: {question}\nPandas run: {code}\nResults ({len(res_df)} rows): {rows[:12]}\n"
         "Answer the question in 2 short, clear plain-English sentences using only the exact numbers from Results."
     )
     text_resp = client.models.generate_content(model=model_name, contents=summary_prompt)
     return {
-        "sql": safe_sql,
+        "code": code,
         "rows": rows,
         "row_count": len(res_df),
         "answer": (text_resp.text or parsed.short_explanation).strip(),

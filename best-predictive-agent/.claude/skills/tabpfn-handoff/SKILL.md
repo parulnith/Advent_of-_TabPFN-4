@@ -6,7 +6,7 @@ description: Delegate any tabular prediction task (classification, regression) t
 # TabPFN handoff
 
 Before acting on any tabular question, route it into one of three paths:
-- **Lookup**: the answer already exists in the table (filtering, counts, averages) -> query via DuckDB/pandas and do NOT call TabPFN.
+- **Lookup**: the answer already exists in the table (filtering, counts, averages) -> query via pandas and do NOT call TabPFN.
 - **Prediction / What-If**: asks about an unseen scenario or changing a feature -> run the readiness & leakage checks, then hand off to TabPFN via MCP.
 - **Ambiguous**: could reasonably mean either -> pause and ask the user before guessing.
 

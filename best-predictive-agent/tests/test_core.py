@@ -1,4 +1,4 @@
-"""Tests for router ambiguity, DuckDB SQL safety, TabPFN readiness/leakage guard, and FastAPI routes."""
+"""Tests for router ambiguity, pure-pandas lookup safety, TabPFN readiness/leakage guard, and FastAPI routes."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from app.agent import validate_readonly_sql
+from app.agent import FilterCond, PandasLookupPlan, execute_pandas_plan
 from app.router import apply_ambiguity_gate, route_question
 from app.server import app
 from app.tabpfn_mcp import check_readiness
@@ -36,16 +36,31 @@ def test_readiness_detects_classification():
     assert report["task_type"] == "classification"
 
 
-def test_sql_safety_validator():
-    assert validate_readonly_sql("SELECT make, model FROM showroom LIMIT 5;") == "SELECT make, model FROM showroom LIMIT 5"
-    for bad in [
-        "DROP TABLE historical",
-        "DELETE FROM historical WHERE 1=1",
-        "SELECT * FROM read_csv('secret.csv')",
-        "SELECT 1; DROP TABLE historical",
-    ]:
-        with pytest.raises(ValueError):
-            validate_readonly_sql(bad)
+def test_pandas_lookup_plan_and_safety():
+    hist = pd.read_csv("data/india_ev/historical.csv")
+    plan = PandasLookupPlan(
+        table="historical",
+        filters=[
+            FilterCond(column="price_lakh_INR", op="<=", value=20),
+            FilterCond(column="traffic_condition", op="==", value=2),
+        ],
+        computed_diff=["ARAI_certified_range_km", "real_world_range_km"],
+        group_by=["make", "model"],
+        metric_col="range_drop_km",
+        agg="mean",
+        limit=5,
+    )
+    res_df, code = execute_pandas_plan(plan, hist)
+    assert len(res_df) == 5
+    assert "mean_range_drop_km" in res_df.columns
+    assert "groupby" in code
+
+    bad_plan = PandasLookupPlan(
+        table="historical",
+        filters=[FilterCond(column="nonexistent_col", op="==", value=1)],
+    )
+    with pytest.raises(ValueError):
+        execute_pandas_plan(bad_plan, hist)
 
 
 def test_router_ambiguity_gate_and_override():

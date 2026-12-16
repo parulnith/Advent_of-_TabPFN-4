@@ -57,7 +57,7 @@ function EmptyArchitectureGraph() {
       <div className="grid grid-cols-2 gap-2">
         <div className="p-2.5 rounded-xl border border-sky-200 bg-sky-50/60">
           <div className="font-semibold text-sky-900">Lookup</div>
-          <div className="text-[11px] text-sky-700">DuckDB SQL catalog</div>
+          <div className="text-[11px] text-sky-700">Pandas table lookup</div>
         </div>
         <div className="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60">
           <div className="font-semibold text-emerald-900">Prediction</div>
@@ -128,20 +128,20 @@ function LiveTraceGraph({ latest }: { latest: any }) {
 
       <Connector label={`routed → ${route.replace("_", " ")}`} />
 
-      {/* Node 3A: Lookup SQL */}
+      {/* Node 3A: Lookup Pandas */}
       {latest.lookup && (
         <div className="p-3 rounded-xl border border-sky-200 bg-white space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-sky-900 flex items-center gap-1.5">
               <Database className="w-3.5 h-3.5 text-sky-600" />
-              Catalog Lookup (DuckDB)
+              Catalog Lookup (Pandas)
             </span>
             <span className="text-[11px] text-sky-700">{latest.lookup.row_count} row(s)</span>
           </div>
           <details>
-            <summary className="cursor-pointer text-[11px] text-gray-500 hover:text-gray-800">Show SQL query</summary>
+            <summary className="cursor-pointer text-[11px] text-gray-500 hover:text-gray-800">Show pandas query</summary>
             <pre className="mt-1.5 p-2 rounded-lg bg-gray-900 text-gray-100 text-[10px] overflow-x-auto">
-              {latest.lookup.sql}
+              {latest.lookup.code || latest.lookup.sql}
             </pre>
           </details>
         </div>

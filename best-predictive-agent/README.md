@@ -15,7 +15,7 @@
 
 | Route | Example Dealership Question | What Happens |
 |---|---|---|
-| **Lookup** | *"Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?"* | Looks predictive, but asks about past recorded trips → runs a safe read-only DuckDB `SELECT` query (`app/agent.py`). TabPFN is **not** called. |
+| **Lookup** | *"Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?"* | Looks predictive, but asks about past recorded trips → runs a safe pure-pandas query (`app/agent.py`). TabPFN is **not** called. |
 | **Prediction / What-If** | *"A buyer wants a 3-year-old Tata Nexon EV Long Range for a 220 km Mumbai–Pune ghat trip in 42°C summer heat with 4 passengers and AC on — will it make it on one charge?"* | Runs TabPFN readiness & leakage checks (`energy_consumption_kWh_per_km` auto-dropped), then calls **Prior Labs TabPFN MCP** + `tabpfn-client` (`app/tabpfn_mcp.py`) for `p10–p90` range bounds and top factors. |
 | **Ambiguous** | *"How much range does AC actually cost an EV in Indian summers?"* | Automatically checks historical records **and** runs a controlled TabPFN AC On vs. Off comparison. |
 | **Not in dataset** | *"What will the resale value of a Tata Nexon EV be after 3 years?"* | Refuses to let an LLM guess, explains what target is missing, and tells the user which CSV columns would be needed. |
@@ -31,7 +31,7 @@ Built directly on top of [`egargari/tabpfn-agent`](https://github.com/egargari/t
 ```mermaid
 flowchart TD
     Q["User Question + Active CSV"] --> R["1. app/router.py\nGemini 2.5 Flash checks schema & target"]
-    R -->|"Lookup"| L["2a. app/agent.py\nRead-only DuckDB SQL query"]
+    R -->|"Lookup"| L["2a. app/agent.py\nSafe pure-pandas lookup"]
     R -->|"Prediction / What-If"| G["2b. app/tabpfn_mcp.py\nReadiness Check + Leakage Guard"]
     G --> M["Prior Labs TabPFN MCP\nprepare -> fit (cached) -> predict\n+ p10/p50/p90 & feature drivers"]
     R -->|"Ambiguous"| B["Runs Lookup + TabPFN"]
@@ -43,7 +43,7 @@ flowchart TD
 
 - **[`app/router.py`](app/router.py)** — classifies questions into `lookup`, `prediction`, `ambiguous`, or `cannot_predict`.
 - **[`app/tabpfn_mcp.py`](app/tabpfn_mcp.py)** — checks row/column limits and target leakage, calls Prior Labs' MCP server (`prepare_train_set_upload` → `fit` → `get_fit_status` → `prepare_test_set_upload` → `predict`) with caching, computes `p10–p90` quantiles + local feature drivers, and benchmarks against `HistGradientBoosting`.
-- **[`app/agent.py`](app/agent.py)** — executes read-only DuckDB lookups, extracts trip inputs from plain English, and writes grounded answers.
+- **[`app/agent.py`](app/agent.py)** — executes safe pure-pandas lookups, extracts trip inputs from plain English, and writes grounded answers.
 - **[`app/server.py`](app/server.py)** & **[`frontend/`](frontend/)** — FastAPI backend + calm React UI with an optional right-side **Flow Graph** and **Tools & Keys** drawer (Upload CSV, Benchmark & `report.md`, MCP & Skill inspector, local `.env` key setup).
 
 ---
