@@ -31,20 +31,20 @@ export function humanizeFeature(name: string): string {
 
 const EV_EXAMPLES = [
   {
-    label: "Which EVs under ₹20L lost the most range in heavy traffic?",
-    question: "Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?",
+    label: "Worst EV under ₹20L in heavy traffic vs. brochure?",
+    question: "Which EV under 20 lakh has been the worst performer in heavy traffic compared to its brochure range?",
   },
   {
-    label: "Will a 3-yr Nexon EV make a 220 km summer ghat trip?",
+    label: "Can we promise 220 km Mumbai–Pune in a 3-yr Nexon EV?",
     question:
-      "A buyer wants a 3-year-old Tata Nexon EV Long Range for a 220 km Mumbai–Pune ghat trip in 42°C summer heat with 4 passengers and AC on — will it make it on one charge?",
+      "A customer is buying a 3-year-old Tata Nexon EV Long Range for a 220 km Mumbai–Pune ghat trip in 42°C heat with 4 people and AC — should we promise them one-charge arrival?",
   },
   {
     label: "How much range does AC actually cost in Indian summers?",
     question: "How much range does AC actually cost an EV in Indian summers?",
   },
   {
-    label: "What will a Nexon EV's resale value be in 3 years?",
+    label: "What will a Nexon EV's resale value be after 3 years?",
     question: "What will the resale value of a Tata Nexon EV be after 3 years?",
   },
 ];
@@ -188,6 +188,12 @@ export default function CopilotPane({
             <span className="text-xs text-gray-400 truncate">&ldquo;{latest.question}&rdquo;</span>
             <RoutePill route={latest.routing?.route} />
           </div>
+
+          {latest.routing?.reason && (
+            <p className="text-xs text-gray-500 -mt-2">
+              <strong className="font-medium text-gray-600">Why this path:</strong> {latest.routing.reason}
+            </p>
+          )}
 
           <p className="text-[15px] leading-relaxed text-gray-800">{latest.answer}</p>
 

@@ -139,7 +139,9 @@ def run_lookup(question: str, historical_df: pd.DataFrame, showroom_df: pd.DataF
     if not api_key:
         q = question.lower()
         has_showroom = showroom_df is not None and not showroom_df.empty
-        if has_showroom and ("heavy traffic" in q or "lost the most" in q or "past trip" in q):
+        if has_showroom and (
+            "heavy traffic" in q or "lost the most" in q or "past trip" in q or "worst performer" in q or "brochure" in q
+        ):
             plan = PandasLookupPlan(
                 table="historical",
                 filters=[
@@ -196,7 +198,7 @@ def run_lookup(question: str, historical_df: pd.DataFrame, showroom_df: pd.DataF
 Rules:
 - Only use exact column names from the chosen table.
 - Encodings in `historical`: ac_usage (0=Off, 1=On), terrain_type (0=Flat, 1=Mixed/Ghats, 2=Steep Hills), traffic_condition (0=Light, 1=Moderate, 2=Heavy Jam), driving_style (0=Eco, 1=Normal, 2=Sport).
-- If the user asks about "range lost" / "range drop", set computed_diff=['ARAI_certified_range_km', 'real_world_range_km'] and set metric_col='range_drop_km'.
+- If the user asks about "range lost", "range drop", or "worst performer compared to its brochure range", set computed_diff=['ARAI_certified_range_km', 'real_world_range_km'] and set metric_col='range_drop_km'.
 - For op='in', put choices in `values` (list of strings). For numeric comparisons, put a number in `value`.
 - Keep limit <= 20.
 

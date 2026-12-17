@@ -88,7 +88,7 @@ def test_api_endpoints_and_csv_upload(monkeypatch):
 
     chat = client.post(
         "/api/chat",
-        json={"question": "Which EVs under 20 lakh lost the most real-world range in heavy traffic in our past trips?"},
+        json={"question": "Which EV under 20 lakh has been the worst performer in heavy traffic compared to its brochure range?"},
     )
     assert chat.status_code == 200
     assert chat.json()["routing"]["route"] == "lookup"
