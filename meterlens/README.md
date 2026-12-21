@@ -1,6 +1,10 @@
 # MeterLens
 
-I built [MeterLens](https://meterlens-discom.vercel.app) to check smart meter readings and forecast electricity use. It uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
+[MeterLens](https://meterlens-discom.vercel.app) helps power utilities investigate meter faults and forecast electricity use. An LLM routes questions about past readings to pandas and sends prediction tasks to TabPFN through MCP.
+
+![The LLM routes “last 14 days” to pandas for a lookup and “next 14 days” to TabPFN through MCP for a forecast.](docs/routing.png)
+
+MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
 ## Run locally
 
