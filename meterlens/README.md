@@ -23,9 +23,9 @@ For a meter check, ask "Which single-phase meters were idle, lost supply togethe
 
 ## Dataset
 
-I used the [State Grid Corporation of China dataset](https://github.com/henryRDlab/ElectricityTheftDetection) as a reference for daily electricity use. I wanted to see whether current was still flowing when a meter stopped recording energy, so I drew on my metering experience to simulate half-hourly voltage, current and energy readings for 1,000 meters.
+For the lookups and forecasts in the video, I simulated 90 days of readings for 1,000 electricity meters. The utility records I worked with were confidential, so I drew on my experience in automated metering and used the [State Grid Corporation of China dataset](https://github.com/henryRDlab/ElectricityTheftDetection) as a reference for daily electricity use. I needed more detail to investigate possible faults, so I simulated voltage, current and energy readings every 30 minutes. I also generated three years of summaries and maintenance records for the forecasts.
 
-For the separate lab sample, I added voltage dips and current spikes to [published three-phase measurements](https://zenodo.org/records/17107426).
+For the **Reading checks** feature, I also used [three-phase voltage and current measurements from a university laboratory](https://zenodo.org/records/17107426). I added voltage dips and current spikes to some of those readings so TabPFN could learn to spot them.
 
 ## Run locally
 
