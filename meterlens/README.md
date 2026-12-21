@@ -1,6 +1,8 @@
 # MeterLens
 
-[Watch the demo on YouTube](https://youtu.be/39Vl9bBAdpE) · [Try MeterLens](https://meterlens-discom.vercel.app/)
+[![Watch the MeterLens demo on YouTube](static/video.svg)](https://youtu.be/39Vl9bBAdpE)
+
+[Try MeterLens](https://meterlens-discom.vercel.app/) · [Watch on YouTube](https://youtu.be/39Vl9bBAdpE)
 
 I built MeterLens with help from the ChatGPT agent. MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
@@ -17,11 +19,22 @@ For a prediction, the LLM proposes what to predict and which inputs to use. Mete
 
 For a meter check, ask "Which single-phase meters were idle, lost supply together or showed possible meter faults?" Select **M-1111** and compare voltage, current and energy. Then ask "Which single-phase meters are likely to need replacement next month?"
 
-## Where the readings come from
+## Dataset
 
-The meter records I worked with were confidential. I drew on my experience in automated metering and looked at several public sources. The [State Grid Corporation of China dataset](https://github.com/henryRDlab/ElectricityTheftDetection) gives daily consumption, but I needed to see voltage and current on each phase every half hour.
+The utility records I worked with were confidential. When I looked for public data, I found the [State Grid Corporation of China dataset](https://github.com/henryRDlab/ElectricityTheftDetection). It shows how much electricity each consumer used each day. To investigate a meter that stopped recording energy at 12:30, I also needed to know whether it still had voltage and whether current was flowing at that time.
 
-I simulated 1,000 meters with 90 days of detailed readings, three years of summaries and a history of meter replacements. The separate reading sample uses [measurements from a university lab](https://zenodo.org/records/17107426). I added voltage dips and current spikes to those readings so you can try identifying them.
+I drew on my experience in automated metering to simulate those situations. All 1,000 accounts in the main demo are fictional. No customer records from my former employer or the Chinese dataset are included.
+
+| Records | What they contain |
+| --- | --- |
+| Connections | 512 single-phase and 488 three-phase connections. Each account includes the declared use, the approved load in kW and the current limit per phase in amperes. |
+| Half-hour readings | From March 3 to May 31, 2025, each meter has 48 readings a day. That gives 4.32 million records with voltage and current for each connected phase and energy used in kWh. |
+| Historical summaries | From June 2022 through May 2025, monthly records track each meter's age, consumption, idle days and warning signs. Daily totals for the network include peak demand, energy use and simulated weather. |
+| Service history | Simulated service visits distinguish repairs, supply interruptions, scheduled upgrades and confirmed defects. Only a defect requiring replacement counts as a failure for the maintenance forecast. |
+
+**Why the readings matter.** A home can use no electricity while the supply is on. On meter M-1111, the current keeps flowing even after the meter stops recording energy. That combination gives the team a reason to inspect the meter. It cannot establish theft or confirm a fault on its own.
+
+**Separate lab sample.** The reading sample uses [published university laboratory measurements](https://zenodo.org/records/17107426) of voltage and current on three phases. I added voltage dips and current spikes to selected readings. A "reference" reading is one I left unchanged. The labels describe these edits, not findings from field inspections.
 
 ## Run locally
 
@@ -40,4 +53,4 @@ cp .env.example .env
 
 Set `GEMINI_API_KEY` in `.env` using your [Google AI Studio key](https://aistudio.google.com/apikey). Start the app with `.venv/bin/python app.py` and open [MeterLens locally](http://127.0.0.1:5057/).
 
-Use the sample or upload a CSV. Questions use your Gemini quota. For predictions, [connect your Prior Labs account](http://127.0.0.1:5057/connect) and return to the app.
+Questions use your Gemini quota. For predictions, [connect your Prior Labs account](http://127.0.0.1:5057/connect) and return to the app.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360">
+<title>Watch MeterLens on YouTube. The last 14 days are a lookup. The next 14 days are a forecast.</title>
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#0c2c30"/><stop offset="1" stop-color="#124840"/></linearGradient>
+<linearGradient id="fill" x2="0" y2="1"><stop stop-color="#5ce7ba" stop-opacity=".32"/><stop offset="1" stop-color="#5ce7ba" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1080" height="360" rx="20" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#fff">
+<text x="48" y="65" font-size="18" letter-spacing="3" font-weight="bold" fill="#86e6c9">METERLENS</text>
+<g font-weight="bold" font-size="48" letter-spacing="-1.4">
+<text x="46" y="143">When should an</text>
+<text x="46" y="201">agent predict?</text></g>
+<rect x="48" y="256" width="65" height="45" rx="13" fill="#ff243c"/>
+<path d="M74 267v23l19-11.5Z" fill="white"/>
+<text x="130" y="287" font-size="22" font-weight="bold">Watch the demo</text>
+<g stroke="#d6fff5" opacity=".14"><path d="M532 113H1032M532 164H1032M532 215H1032M532 266H1032"/></g>
+<path d="M532 212L552 193 571 201 590 152 609 177 628 166 647 219 666 232 685 188 704 202 723 120 742 146 761 139 782 175V266H532Z" fill="url(#fill)"/>
+<g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M532 212L552 193 571 201 590 152 609 177 628 166 647 219 666 232 685 188 704 202 723 120 742 146 761 139 782 175" stroke="#72f1c8"/>
+<path d="M782 175L801 208 820 194 839 158 858 169 877 125 896 149 915 172 934 206 953 185 972 193 991 123 1010 142 1032 111" stroke="#ffd492" stroke-dasharray="8 9"/>
+<path d="M782 85V266" stroke="#b0ccc4" stroke-width="1.5" stroke-dasharray="4 6"/></g>
+<circle cx="782" cy="175" r="7" fill="white"/>
+<g text-anchor="middle" font-size="22" font-weight="bold">
+<text x="650" y="66" fill="#72f1c8">Last 14 days</text><text x="913" y="66" fill="#ffd492">Next 14 days</text>
+<g font-size="19" font-weight="normal"><text x="650" y="300">Lookup</text><text x="913" y="300">TabPFN forecast</text></g></g></g></svg>
