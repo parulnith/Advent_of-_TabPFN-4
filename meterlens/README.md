@@ -6,7 +6,7 @@
 
 MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
-My first job was in the automated metering department of a power distribution utility. Each meter manufacturer had its own software, so I'd switch programs depending on the make of the meter, load the readings and check the voltage and current on each phase by hand.
+I used to work at a power distribution utility in the automated metering department. Each meter manufacturer had its own software, so I'd switch programs depending on the make of the meter, load the readings and check the voltage and current on each phase by hand.
 
 The software could tell me how much electricity a consumer had used over the last 14 days. But what if I wanted to know how much they were likely to use over the next 14 days? The first answer was already in the records. The second needed a forecast. I thought, why can't I ask both questions in the same place?
 
