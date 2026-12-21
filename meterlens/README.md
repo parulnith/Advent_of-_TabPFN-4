@@ -4,7 +4,7 @@
 
 [Try MeterLens](https://meterlens-discom.vercel.app/) · [Watch on YouTube](https://youtu.be/39Vl9bBAdpE)
 
-I built MeterLens with help from the ChatGPT agent. MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
+MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
 In my first job in automated metering, I spent a lot of time checking voltage and current readings by hand. If a meter stopped recording energy, we needed to see what was happening on each phase. Planning which meters might need replacing next month was a different question. I built MeterLens so a metering team could do both in one place.
 
