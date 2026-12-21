@@ -21,20 +21,9 @@ For a meter check, ask "Which single-phase meters were idle, lost supply togethe
 
 ## Dataset
 
-The utility records I worked with were confidential. When I looked for public data, I found the [State Grid Corporation of China dataset](https://github.com/henryRDlab/ElectricityTheftDetection). It shows how much electricity each consumer used each day. To investigate a meter that stopped recording energy at 12:30, I also needed to know whether it still had voltage and whether current was flowing at that time.
+I used the [State Grid Corporation of China dataset](https://github.com/henryRDlab/ElectricityTheftDetection) as a reference for daily electricity use. I wanted to see whether current was still flowing when a meter stopped recording energy, so I drew on my metering experience to simulate half-hourly voltage, current and energy readings for 1,000 meters.
 
-I drew on my experience in automated metering to simulate those situations. All 1,000 accounts in the main demo are fictional. No customer records from my former employer or the Chinese dataset are included.
-
-| Records | What they contain |
-| --- | --- |
-| Connections | 512 single-phase and 488 three-phase connections. Each account includes the declared use, the approved load in kW and the current limit per phase in amperes. |
-| Half-hour readings | From March 3 to May 31, 2025, each meter has 48 readings a day. That gives 4.32 million records with voltage and current for each connected phase and energy used in kWh. |
-| Historical summaries | From June 2022 through May 2025, monthly records track each meter's age, consumption, idle days and warning signs. Daily totals for the network include peak demand, energy use and simulated weather. |
-| Service history | Simulated service visits distinguish repairs, supply interruptions, scheduled upgrades and confirmed defects. Only a defect requiring replacement counts as a failure for the maintenance forecast. |
-
-**Why the readings matter.** A home can use no electricity while the supply is on. On meter M-1111, the current keeps flowing even after the meter stops recording energy. That combination gives the team a reason to inspect the meter. It cannot establish theft or confirm a fault on its own.
-
-**Separate lab sample.** The reading sample uses [published university laboratory measurements](https://zenodo.org/records/17107426) of voltage and current on three phases. I added voltage dips and current spikes to selected readings. A "reference" reading is one I left unchanged. The labels describe these edits, not findings from field inspections.
+For the separate lab sample, I added voltage dips and current spikes to [published three-phase measurements](https://zenodo.org/records/17107426).
 
 ## Run locally
 
