@@ -1,4 +1,4 @@
-"""Fetch pinned course companion and prepare the chronological lab benchmark."""
+"""Prepare the TabPFN agent, lab readings and simulated meters."""
 
 from pathlib import Path
 import subprocess
@@ -59,7 +59,6 @@ raw = pd.read_excel(source).sort_values("Timestamp")
 df = raw[["Timestamp", "volt_A", "volt_B", "volt_C", "I_A", "I_B", "I_C"]].copy()
 df.columns = ["timestamp", "vr", "vy", "vb", "ir", "iy", "ib"]
 df.insert(0, "meter_id", "LAB")
-df.to_csv(out / "original.csv", index=False)
 rng = np.random.default_rng(42)
 df["anomaly_type"] = "reference"
 # One observation per original timestamp. Reference means unchanged, not inspected.
@@ -72,15 +71,9 @@ for i in rng.choice(len(df), size=len(df) // 2, replace=False):
         col = rng.choice(["ir", "iy", "ib"])
         df.loc[i, col] += rng.uniform(0.6, 2.2)
         df.loc[i, "anomaly_type"] = "current spike"
-df.iloc[320:].to_csv(out / "test.csv", index=False)
 df.loc[df.index[320:], "anomaly_type"] = ""
 df.to_csv(out / "demo.csv", index=False, float_format="%.5f")
 
-from feeder import make_feeder, make_large_sample
+from agent.fleet import generate
 
-make_feeder().to_csv(out / "feeder.csv", index=False)
-
-make_large_sample(out)
-
-from fleet import generate
 generate(out)

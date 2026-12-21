@@ -2,9 +2,9 @@
 from dataclasses import dataclass
 import numpy as np
 import pandas as pd
-import fleet
-from profiles import wiring
-from hosted import HostedClassifier, HostedRegressor
+from agent import fleet
+from agent.profiles import wiring
+from agent.hosted import HostedClassifier, HostedRegressor
 
 REDUCE = {"max": np.max, "min": np.min, "mean": np.mean, "sum": np.sum, "std": np.std}
 LIMITS = {"sanctioned_kw":"kw", "phase_limit_a":"max_current"}

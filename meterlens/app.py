@@ -2,15 +2,15 @@ from time import perf_counter
 import json
 from flask import Flask, request, render_template, jsonify, send_file
 import requests
-from meter import MeterAgent, read, PREDICTIONS, connection_records
-from hosted import HandoffError, SignInRequired
+from agent.meter import MeterAgent, read, PREDICTIONS, connection_records
+from agent.hosted import HandoffError, SignInRequired
 
-from records import records
+from agent.records import records
 
 app = Flask(__name__)
 app.register_blueprint(records)
-import prior_auth
-import fleet
+from agent import prior_auth
+from agent import fleet
 
 prior_auth.install(app)
 app.config.update(
@@ -58,7 +58,7 @@ def api():
             df = fleet.snapshot()
             df.attrs["fleet_days"] = fleet.DAYS
         else:
-            df = read(source or ("data/feeder.csv" if not prior_auth.CLOUD and request.form.get("source") == "feeder" else "data/demo.csv"))
+            df = read(source or "data/demo.csv")
         result = df.drop_duplicates("meter_id") if sample else df
         route = "Preview"
         answer = "Select a question or ask your own."

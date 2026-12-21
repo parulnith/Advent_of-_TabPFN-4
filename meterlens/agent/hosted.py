@@ -12,9 +12,9 @@ import numpy as np
 import pandas as pd
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
-import prior_auth
+from agent import prior_auth
 
-COURSE = Path(__file__).resolve().parent / ".deps/tabpfn-agent"
+COURSE = Path(__file__).resolve().parent.parent / ".deps/tabpfn-agent"
 SERVER = json.loads((COURSE / ".mcp.json").read_text())["mcpServers"]["tabpfn"]["url"]
 if SERVER != prior_auth.SERVER:
     raise RuntimeError("Unexpected MCP endpoint")
@@ -292,10 +292,6 @@ class HostedClassifier:
                 session, pd.DataFrame(values, columns=self.features)
             )
         )
-
-
-if __name__ == "__main__":
-    print(run(tools))
 
 
 def regression_values(payload, count):

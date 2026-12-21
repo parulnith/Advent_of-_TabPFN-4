@@ -208,7 +208,7 @@ def capacity_review(df,action):
         raise ValueError("Provide one positive "+limit+" value per meter.")
     sample = df.attrs.get("fleet_days")==90
     if sample:
-        import fleet
+        from agent import fleet
         raw=fleet.readings()
         cap=cap.groupby(df.meter_id).first().loc[fleet.IDS].to_numpy()
         values = raw[:,:,:,3:6].max(3) if phase else raw[:,:,:,6]*2

@@ -1,9 +1,9 @@
 """Chronological tables for fleet planning, service events and daily consumption."""
 import numpy as np
 import pandas as pd
-import fleet
-import dynamic
-from hosted import HostedClassifier, HostedRegressor
+from agent import fleet
+from agent import dynamic
+from agent.hosted import HostedClassifier, HostedRegressor
 
 NETWORK="high_c weekend holiday month_number day prior_peak prior_energy".split()
 SERVICE="age_months kwh dropouts self_checks repairs stalled_intervals idle_days shared_intervals".split()

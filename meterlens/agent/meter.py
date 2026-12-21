@@ -1,5 +1,5 @@
-from profiles import EXTRA, wiring
-import operations
+from agent.profiles import EXTRA, wiring
+from agent import operations
 from pathlib import Path
 from dotenv import dotenv_values
 import os, json, re, time
@@ -7,8 +7,8 @@ from types import SimpleNamespace as NS
 import pandas as pd
 import numpy as np
 import requests
-import dynamic
-from hosted import HostedClassifier, COURSE
+from agent import dynamic
+from agent.hosted import HostedClassifier, COURSE
 
 V = ["vr", "vy", "vb"]
 I = ["ir", "iy", "ib"]
@@ -164,7 +164,7 @@ TARGETS = {
 
 
 def setting(name, default=None):
-    local = dotenv_values(Path(__file__).with_name(".env"), interpolate=False)
+    local = dotenv_values(Path(__file__).resolve().parents[1] / ".env", interpolate=False)
     return os.getenv(name) or local.get(name) or default
 
 
@@ -548,7 +548,7 @@ class MeterAgent:
             value=f"an estimated chance of {chance}" if self.trace["task"]=="classification" else f'{r.estimate:.2f} {self.trace["unit"]}'
             return f'For the next {self.spec["horizon_days"]} days, I ranked {len(self.result):,} meters by {self.trace["description"]}. {r.meter_id} ranks first with {value}.'
         if name in ("overload","upgrade"):
-            from profiles import capacity_review
+            from agent.profiles import capacity_review
             self.result,self.history=capacity_review(df,name)
             self.result=self.result.head(self.limit or len(self.result))
             return f"{len(self.result)} connections for review."
@@ -558,7 +558,7 @@ class MeterAgent:
             self.chart=dict(kind="network",unit="MW",dates=self.result.timestamp.str[5:].tolist(),values=[self.result.peak_mw.tolist()])
             return f"The 1,000 connections are expected to use {self.result.energy_mwh.sum():,.1f} MWh in June. The highest simultaneous demand is expected on {r.timestamp} at {r.peak_mw:.2f} MW, using the simulated temperature outlook."
         if name in ("phase_check","inspection"):
-            from profiles import phase_checks
+            from agent.profiles import phase_checks
             self.result = phase_checks(df)
             if name=="inspection" and not self.result.empty:
                 self.result=(self.result.sort_values(["intervals","meter_id"],ascending=[False,True])
@@ -568,7 +568,7 @@ class MeterAgent:
                 return "No sustained missing-phase events were found on three-phase connections."
             return f"{len(self.result)} phase events need review. Readings alone cannot confirm theft or a fault."
         if name in ("missing", "maximum"):
-            from forecast import predict
+            from agent.forecast import predict
             self.result, self.chart = predict(name, self.trace)
             return "I estimated the missing 14:00–18:00 consumption for each meter." if name=="missing" else "Each meter’s expected peak demand between 18:00 and midnight is based on readings through 14:00."
         if name == "registered":
@@ -592,7 +592,7 @@ class MeterAgent:
                 if df.empty: raise ValueError("No residential connections found.")
             if "kwh" not in df:
                 raise ValueError("This file needs half-hourly kwh readings.")
-            from profiles import daily_intervals
+            from agent.profiles import daily_intervals
 
             results = []
             for _, group in df.groupby("meter_id"):

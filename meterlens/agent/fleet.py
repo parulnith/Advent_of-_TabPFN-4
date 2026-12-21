@@ -4,7 +4,7 @@ import gzip
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).parent / "data"
+ROOT = Path(__file__).parent.parent / "data"
 START = "2025-03-03"
 FIELDS = ["vr", "vy", "vb", "ir", "iy", "ib", "kwh"]
 N, DAYS = 1000, 90
@@ -76,7 +76,7 @@ def generate(out=ROOT):
     rng = np.random.default_rng(1701)
     h = np.arange(48)/2
     weekend = (DATES.weekday.to_numpy() >= 5)[:,None]
-    import history
+    from agent import history
     climate=history.weather(pd.date_range(DATES[-1]+pd.Timedelta(days=1)-pd.DateOffset(years=3),DATES[-1]))
     weather=(climate.measured_c.to_numpy()[-DAYS:,None]-32)*.024
     data = np.empty((N,DAYS,48,7),dtype="float32") if out is None else np.lib.format.open_memmap(out/"fleet.npy", mode="w+", dtype="float32",

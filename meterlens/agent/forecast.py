@@ -1,8 +1,8 @@
 """Rolling historical examples and final-day holdout for two half-hour regressions."""
 import numpy as np
 import pandas as pd
-import fleet
-from hosted import HostedRegressor
+from agent import fleet
+from agent.hosted import HostedRegressor
 
 WINDOWS = {"missing": (28, 36, "interval_kwh"), "maximum": (36, 48, "interval_kw")}
 
