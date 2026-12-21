@@ -6,11 +6,13 @@
 
 MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
-In my first job in automated metering, I spent a lot of time checking voltage and current readings by hand. If a meter stopped recording energy, we needed to see what was happening on each phase. Planning which meters might need replacing next month was a different question. I built MeterLens so a metering team could do both in one place.
+In my first job in automated metering, each make of meter came with its own software. Depending on who made the meter, I'd open a different program, load the readings and check the voltage and current on each phase by hand.
 
-For a new question, the LLM gets the question and a summary of the data. It can ask for clarification. For routine checks, pandas filters and totals the readings locally. That saves us from sending millions of readings to the LLM or calling TabPFN for a simple lookup.
+The software could tell me how much electricity a consumer had used over the last 14 days. But what if I wanted to know how much they were likely to use over the next 14 days? The first answer was already in the records. The second needed a forecast. I thought, why can't I ask both questions in the same place?
 
-For a prediction, the LLM proposes what to predict and which inputs to use. MeterLens checks the plan, prepares the CSVs and calls TabPFN through MCP. Open **Technical details** to see which route it took and why.
+That's why I built MeterLens. An LLM reads the question and a summary of the data. If the question is unclear, it asks a follow-up. For a lookup, pandas works through the readings locally, so there's no need to send millions of rows to the LLM or call TabPFN.
+
+For a forecast, the LLM proposes what to predict and which inputs to use. MeterLens checks the plan, prepares the CSVs and calls TabPFN through MCP. Open **Technical details** to see which route it took and why.
 
 ## Try changing one word
 
