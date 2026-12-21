@@ -30,6 +30,11 @@ def protect(app):
                        "meterlens-discom.vercel.app") if h])
     @app.before_request
     def require_login():
+        # A deployment can opt into temporary public access. Default to private.
+        if (request.host == "meterlens-discom.vercel.app"
+                and os.getenv("METERLENS_PUBLIC_DEMO") == "1"
+                and time.time() < 1801436400):  # 1 February 2027, midnight CET
+            return
         auth=request.authorization
         if not password or not auth or auth.type!="basic" or auth.username!="meterlens" or not secrets.compare_digest((auth.password or "").encode(),password.encode()):
             return Response("Sign in to MeterLens",401,{"WWW-Authenticate":'Basic realm="MeterLens"'})
