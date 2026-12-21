@@ -8,9 +8,9 @@ MeterLens uses the handoff instructions and MCP configuration from the [TabPFN d
 
 I used to work at a power distribution utility in the automated metering department. Each meter manufacturer had its own software, so I had to switch between programs to review readings. I could look up past electricity use, but I couldn't forecast future demand.
 
-Then I thought, why not bring both tasks into one application?
+MeterLens gives utility metering teams one place to review past readings and forecast electricity demand using plain language.
 
-I built MeterLens so metering teams could ask both kinds of questions in plain language. An LLM reads the question and a summary of the data. If the question is unclear, it asks a follow-up. For a lookup, pandas works through the readings locally, so there's no need to send millions of rows to the LLM or call TabPFN.
+An LLM reads the question and a summary of the data. If the question is unclear, it asks a follow-up. For a lookup, pandas works through the readings locally, so there's no need to send millions of rows to the LLM or call TabPFN.
 
 For a forecast, the LLM proposes what to predict and which inputs to use. MeterLens checks the plan, prepares the CSVs and calls TabPFN through MCP. Open **Technical details** to see which route it took and why.
 
