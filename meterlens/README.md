@@ -1,7 +1,5 @@
 # MeterLens
 
-[Try MeterLens](https://meterlens-discom.vercel.app/)
-
 MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
 I used to work at a power distribution utility in the automated metering department. Each meter manufacturer had its own software, so I had to switch between programs to review readings. I could look up past electricity use, but I couldn't forecast future demand.
@@ -22,6 +20,8 @@ An LLM reads your question and a summary of the data. If the request is unclear,
 Open **Technical details** to see which route MeterLens took and why.
 
 [![Watch the MeterLens demo on YouTube](static/video.svg)](https://youtu.be/39Vl9bBAdpE)
+
+You can [try the demo here](https://meterlens-discom.vercel.app/).
 
 ## Dataset
 
