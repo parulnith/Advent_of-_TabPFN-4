@@ -1,6 +1,6 @@
 # MeterLens
 
-I built [MeterLens](https://meterlens-discom.vercel.app) to check smart meter readings and forecast electricity use, drawing on [Tuana Çelik’s predictive agents workshop](https://github.com/TuanaCelik/predictive-agents-workshop).
+I built [MeterLens](https://meterlens-discom.vercel.app) to check smart meter readings and forecast electricity use. It uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
 ## Run locally
 

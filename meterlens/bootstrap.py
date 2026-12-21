@@ -15,7 +15,7 @@ if not repo.exists():
         [
             "git",
             "clone",
-            "https://github.com/TuanaCelik/tabpfn-agent.git",
+            "https://github.com/egargari/tabpfn-agent.git",
             str(repo),
         ],
         check=True,
