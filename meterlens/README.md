@@ -1,8 +1,6 @@
 # MeterLens
 
-[![Watch the MeterLens demo on YouTube](static/video.svg)](https://youtu.be/39Vl9bBAdpE)
-
-[Try MeterLens](https://meterlens-discom.vercel.app/) · [Watch on YouTube](https://youtu.be/39Vl9bBAdpE)
+[Try MeterLens](https://meterlens-discom.vercel.app/)
 
 MeterLens uses the handoff instructions and MCP configuration from the [TabPFN data science agent](https://github.com/egargari/tabpfn-agent).
 
@@ -10,16 +8,20 @@ I used to work at a power distribution utility in the automated metering departm
 
 MeterLens gives utility metering teams one place to review past readings and forecast electricity demand using plain language.
 
-An LLM reads the question and a summary of the data. If the question is unclear, it asks a follow-up. For a lookup, pandas works through the readings locally, so there's no need to send millions of rows to the LLM or call TabPFN.
+[![MeterLens showing voltage, current and recorded energy for M-1111 alongside the chat](static/meterlens-demo.png)](https://meterlens-discom.vercel.app/)
 
-For a forecast, the LLM proposes what to predict and which inputs to use. MeterLens checks the plan, prepares the CSVs and calls TabPFN through MCP. Open **Technical details** to see which route it took and why.
+## How it works
 
-## Try changing one word
+An LLM reads your question and a summary of the data. If the request is unclear, it asks a follow-up. Here's how it handles two nearly identical questions.
 
-* Show me the electricity consumption for each consumer over the **last** 14 days.
-* Show me the electricity consumption for each consumer over the **next** 14 days.
+| Question | What MeterLens does |
+| --- | --- |
+| Show me the electricity consumption for each consumer over the **last** 14 days. | **Lookup.** MeterLens uses pandas to add up each consumer's recorded usage locally. |
+| Show me the electricity consumption for each consumer over the **next** 14 days. | **Forecast.** The LLM selects the target and inputs. MeterLens checks the plan, prepares the CSVs and calls TabPFN through MCP. |
 
-For a meter check, ask "Which single-phase meters were idle, lost supply together or showed possible meter faults?" Select **M-1111** and compare voltage, current and energy. Then ask "Which single-phase meters are likely to need replacement next month?"
+Open **Technical details** to see which route MeterLens took and why.
+
+[![Watch the MeterLens demo on YouTube](static/video.svg)](https://youtu.be/39Vl9bBAdpE)
 
 ## Dataset
 
