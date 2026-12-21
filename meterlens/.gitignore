@@ -1,0 +1,23 @@
+.venv/
+.deps/
+.env
+__pycache__/
+data/
+*.xlsx
+.DS_Store
+reports/
+
+.release/
+.vercel/
+.meterlens-password
+
+# Local recordings, generated assets and secrets
+video/
+.env.*
+!.env.example
+*.mov
+*.mp4
+*.wav
+*.pem
+*.key
+.ruff_cache/

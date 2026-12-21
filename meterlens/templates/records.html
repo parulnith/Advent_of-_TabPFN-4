@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeterLens · {{ sheets[sheet] }} · {{ meter }}</title>
+<link rel="stylesheet" href="/static/style.css?v=24">
+<style>
+body{font-variant-numeric:tabular-nums}
+nav{height:auto;min-height:60px;flex-wrap:wrap;gap:10px}
+nav a{margin-left:auto;background:#e0f6ec;color:#065749;text-decoration:none;padding:8px 13px;border-radius:8px;font-weight:600;font-size:14px}
+article{width:min(1340px,94%);margin:24px auto}
+h1{font:600 24px/1.3 system-ui;letter-spacing:-.6px}
+p{font-size:14px;margin:6px 0}
+form{border:0;background:transparent;padding:0;display:flex;flex-wrap:wrap;margin:14px 0;gap:10px;align-items:end;box-shadow:none}
+label{font-size:13px;color:#425f59;display:grid;gap:4px}
+form input,form select{font-size:15px;color:#143739;padding:7px 10px}
+.tabs{display:flex;gap:6px;overflow:auto;margin:18px 0 12px}
+.tabs a{padding:8px 12px;border-radius:8px;text-decoration:none;white-space:nowrap;color:#385953;background:#e7efeb;font-size:14px}
+.tabs [aria-current]{background:#096a59;color:white}
+.gridbox{border:1px solid #d5e3dc;border-radius:12px;max-height:58vh;overflow:auto;background:white;margin:10px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid #e2ebe7}
+th{position:sticky;top:0;background:#e3f0ea;color:#254d46;z-index:1}
+tr:nth-child(even){background:#f8fbfa}
+tr:hover{background:#ecf8f3}
+tr>*:first-child{text-align:left;position:sticky;left:0;background:#eef5f1}
+th:first-child{z-index:2}
+td a{color:#006857;font-weight:600}
+</style></head>
+<body><header><nav><strong>MeterLens</strong><span>Data</span>
+<a href="{{ url_for('records.workbook',meter=meter) }}">Download Excel ↓</a></nav></header>
+<article>
+<h1>Synthetic meter data</h1>
+<p>Half-hour readings from 3 March to 31 May 2025 · Monthly and network history from June 2022 to May 2025</p>
+<div class="tabs">
+{% for key,title in sheets.items() %}
+<a href="{{ url_for('records.browse',sheet=key,meter=meter,day=day) }}" {% if sheet==key %}aria-current="page"{% endif %}>{{ title }}</a>
+{% endfor %}
+</div>
+<form method="get">
+<input type="hidden" name="sheet" value="{{ sheet }}">
+<label>Meter<select name="meter" onchange="this.form.submit()">
+{% for m in meters %}<option {% if m==meter %}selected{% endif %}>{{ m }}</option>{% endfor %}
+</select></label>
+{% if sheet=='readings' %}
+<label>Reading date<input name="day" type="date" min="{{ days[0] }}" max="{{ days[-1] }}" value="{{ day }}" required></label>
+<button>Show day</button>
+{% else %}<input type="hidden" name="day" value="{{ day }}">{% endif %}
+</form>
+<p>{{ meter }} · {{ info['Registered use']|capitalize }} · {{ info['Connection'] }} ({{ info['Phases'] }}) · {{ info['Sanctioned kW'] }} kW sanctioned</p>
+<small>{{ count }} rows · {% if sheet in ('network','connections') %}All meters{% else %}{{ meter }}{% endif %}
+{% if sheet=='readings' and info['Connection']=='Single-phase' %} · Unused channels are stored as zeros. Only phase {{ info['Phases'] }} is connected.{% endif %}</small>
+<div class="gridbox"><table><thead><tr>{% for col in fields %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for val in row %}<td>{% if sheet=='connections' and loop.first %}<a href="{{ url_for('records.browse',meter=val,day=day) }}">{{ val }}</a>{% else %}{{ val }}{% endif %}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ fields|length }}">No service events recorded for this meter.</td></tr>{% endfor %}</tbody></table></div>
+<small>Excel includes all 90 days for {{ meter }}, its monthly and service history, the connection list and network demand.</small>
+</article></body></html>

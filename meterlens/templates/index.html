@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeterLens · Reading explorer</title>
+<link rel="stylesheet" href="/static/style.css?v=27"><script defer src="/static/app.js?v=27"></script></head>
+<body>
+<header><nav>
+<strong><svg width="39" height="30" viewBox="0 0 39 30" aria-hidden="true"><path stroke="#92efd3" stroke-width="3" stroke-linejoin="round" fill="none" d="M1 16h8l5-12 8 22 6-17 4 7h6"/></svg>MeterLens</strong>
+<div class="line"><a id="viewData" href="/data" target="_blank" rel="noopener" hidden>View data ↗</a><span id="source"></span><button id="reset" hidden>Return to fleet</button><button id="upload">↑ &nbsp;Upload CSV</button><input hidden id="file" type="file" accept=".csv"></div>
+</nav></header>
+<main>
+<div id="output" class="workspace">
+<div class="panelHead line spread"><h1 id="viewName">Meter overview</h1><div class="line"><span class="tag" id="route"></span><button id="home" hidden>All meters</button></div></div>
+<div id="inspector" class="line">
+<select id="picker" aria-label="Choose a meter or reading"></select>
+<span id="index"></span><button id="prev" aria-label="Previous reading">←</button><button id="next" aria-label="Next reading">→</button>
+</div>
+<div id="contract" hidden>
+  <div id="contractFacts"></div>
+  <details id="loadHelp"><summary>What is sanctioned load?</summary>
+    <p>The power approved for this connection, in kW. Compare it with peak demand in kW. Energy use over time is measured in kWh.</p>
+  </details>
+</div>
+<div class="answer overview">
+<div hidden><small id="sample"></small><h2 id="headline"></h2><p id="answer"></p></div>
+<div id="counts"></div>
+<div id="daySummary" hidden aria-live="polite">
+  <div><span>Daily consumption</span><strong id="energyDay"></strong></div>
+  <div><span>Peak demand</span><strong id="peakDay"></strong></div>
+  <div><span>Sanctioned load</span><strong id="approvedDay"></strong></div>
+  <small id="dayNote"></small>
+</div>
+<div id="plot">
+<div class="line spread"><h3 id="chartTitle">Load profile</h3><div class="switch" role="group" aria-label="Meter chart"><button id="combined" hidden>All three</button><button id="load" hidden>Load</button><button id="current">Current</button><button id="voltage">Voltage</button></div></div>
+<div id="chart"></div>
+<div class="line spread"><div class="line" id="legend"></div><small id="range"></small></div>
+<div id="why" hidden></div><p class="hint" id="chartHint"></p></div>
+
+</div>
+<div id="phasePanel">
+<div class="line spread"><h3>Phase readings</h3><small id="readingTime"></small></div>
+<div id="bars"></div>
+<div id="finding"></div>
+</div>
+<details id="evidence"><summary>Check this result</summary>
+<details id="model" hidden><summary id="modelTitle">Readings used</summary>
+<p id="method"></p><h3 id="featureTitle"></h3><dl id="inputs"></dl></details>
+<details id="trace" hidden>
+<summary>Technical details</summary>
+<figure id="flow" hidden>
+  <div class="origin">Question <span aria-hidden="true">→</span> <strong>LLM</strong></div>
+  <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+    <path class="lookup" d="M50 0 V12 H25 V29"/>
+    <path class="prediction" d="M50 0 V12 H75 V29"/>
+  </svg>
+  <div class="branches">
+    <div class="lookup"><strong>Lookup</strong><span>pandas</span></div>
+    <div class="prediction"><strong>Prediction</strong><span id="predictionLabel">TabPFN MCP</span></div>
+  </div>
+  <ol id="predictionSteps" hidden>
+    <li><strong>LLM selects the target and features</strong>
+      <span>Based on the question and available columns</span>
+      <span id="targetLabel"></span><span id="featureLabel"></span>
+    </li>
+    <li><strong>MeterLens validates the plan and prepares CSVs</strong>
+      <span id="csvLabel"></span>
+    </li>
+    <li><strong>TabPFN MCP</strong><span id="mcpLabel"></span></li>
+  </ol>
+  <figcaption>Reason <span id="routeReason"></span></figcaption>
+</figure>
+<div id="steps"></div>
+</details>
+
+<div id="data"><button id="save">Export results ↓</button></div></details>
+</div>
+<section id="chat">
+<div class="panelHead line spread"><h2><span class="pulse" aria-hidden="true">∿</span> Ask MeterLens</h2><button id="clear">New chat</button></div>
+<div id="thread" role="log" aria-label="Conversation" aria-live="polite">
+<div id="intro">
+<h3>What would you like to check?</h3>
+<p>Choose a question or ask your own. I’ll show the readings behind each answer.</p>
+<div id="starters"></div>
+</div>
+<div id="messages"></div>
+<div id="waiting" role="status" hidden>Checking the readings…</div>
+</div>
+<div class="composer">
+<div id="connection" hidden><a href="/connect" target="_blank" rel="noopener">Connect Prior Labs</a> · Then return here and send again.</div>
+<label id="permission" hidden><input id="hosted" type="checkbox"> Allow Prior Labs to process this file’s measurements and historical labels for predictions.</label>
+<div id="error" role="alert"></div>
+<div id="tools" class="line spread"><select id="capabilities" aria-label="Capabilities">
+<option value="">Capabilities</option>
+<optgroup label="Demand planning">
+<option value="summer" data-q="Forecast daily peak demand and total consumption across all meters for the next summer month.">Plan next month’s summer demand</option>
+<option value="maximum" data-q="Forecast maximum demand this evening.">Forecast each meter’s evening peak</option>
+</optgroup>
+<optgroup label="Connection and phase checks">
+<option value="connections" data-q="Show connection types, registered use and sanctioned load for each meter.">View connections and sanctioned load</option>
+<option value="overload" data-q="Which connections exceeded a phase current limit?">Check for overloaded phases</option>
+<option value="upgrade" data-q="Which connections exceeded sanctioned load and need an upgrade review?">Review sanctioned load for upgrades</option>
+<option value="single_status" data-q="Which single-phase meters were idle, lost supply together or showed possible meter faults?">Check single-phase readings</option>
+<option value="single_replacements" data-q="Which single-phase meters are likely to need replacement next month?">Forecast single-phase replacements</option>
+<option value="maintenance" data-q="How many meters are likely to fail next month?">Plan next month’s replacements</option>
+<option value="replaced" data-q="How many meters were replaced for confirmed defects last month?">Count last month’s defect replacements</option>
+<option value="phase_check" data-q="Which meters show persistent missing phase readings or possible meter faults?">Investigate a missing phase</option>
+<option value="voltage" data-q="How many readings have a phase below 225 V?">Find readings below 225 V</option>
+<option value="zero" data-q="How many readings have zero current on any phase?">Find zero current on connected phases</option>
+<option value="imbalance" data-q="Rank the top 10 readings by measured phase current imbalance.">Check three-phase current imbalance</option>
+</optgroup>
+<optgroup label="Inspections and tariff checks">
+<option value="usage" data-q="Which residential meters have the highest daytime share for a commercial use review?">Review daytime use on domestic tariffs</option>
+<option value="inspection" data-q="Which meters should I inspect first for possible theft or a meter fault?">Inspect for possible theft or meter faults</option>
+<option value="registered" data-q="Which meters are registered as commercial?">Find commercial registrations</option>
+</optgroup>
+<optgroup label="Consumption records">
+<option value="history_energy" data-q="How much did each consumer use in the last 14 days?">Total the last 14 days per meter</option>
+<option value="daytime" data-q="What share of energy does each meter use from 08:00 to 18:00?">Check daytime energy share</option>
+<option value="missing" data-q="Estimate missing consumption from 14:00 to 18:00.">Estimate missing readings, 14:00–18:00</option>
+</optgroup>
+<optgroup id="readingTasks" label="Reading checks · Separate sample">
+<option value="predict" data-q="Which readings look normal and which show voltage dips or current spikes?">Check all readings for unusual changes</option>
+<option value="dips" data-q="Which readings are likely to be voltage dips?">Identify likely voltage dips</option>
+<option value="spikes" data-q="Which readings are likely to be current spikes?">Identify likely current spikes</option>
+<option value="prioritize" data-q="Which 10 readings should I inspect first?">Prioritize unusual readings</option>
+</optgroup>
+</select>
+<span id="focus"></span></div>
+<form><textarea aria-label="Question" id="q" maxlength="600" required rows="2" placeholder="Ask about consumption, demand or service…"></textarea><button id="submit" aria-label="Send question">↑</button></form>
+<small id="privacy">Questions go to an external AI service. Leave out customer details.</small>
+</div>
+</section>
+</main></body></html>
